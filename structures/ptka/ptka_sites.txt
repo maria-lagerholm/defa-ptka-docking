@@ -1,0 +1,30 @@
+# Three surfaces of PtkA (UniProt P96716), in PtkA residue numbering.
+# Derived by superposing the AlphaFold model of PtkA on the CapB kinase domain
+# of PDB 2VED (CapA1-CapB2 chimera, S. aureus, unphosphorylated K55M octamer,
+# ADP + Mg bound; Olivares-Illana et al., PLoS Biol 2008, 6:e143).
+# Sequence alignment CapB(2VED, 226 aa) vs PtkA(237 aa): 225 aligned columns,
+# 98 identical = 43.6 per cent. Superposition: 202 Ca pairs, RMSD 0.82 A.
+# Checkpoint: CapB Y225, the tyrosine that sits in the neighbouring subunit's
+# active site, maps onto PtkA Y228, the autophosphorylation site measured by
+# Mijakovic et al. (EMBO J 2003). The alignment is therefore correct at the tail.
+
+ATP_POCKET   10 11 14 52 55 56 57 58 59 60 61 83 88 161 215 216
+# residues within 4.5 A of the transplanted ADP/Mg. Contains the Walker A
+# P-loop G56-E57-G58-K59-S60-T61 and the Walker B aspartate D161.
+# Of the five residues named by Shi et al. 2024 (19, 59, 88, 91, 94) only
+# K59 and T88 line the nucleotide. T19, T91 and F94 do not.
+
+SUBSTRATE_SITE   54 55 59 83 85 86 163 164 166 167 194
+# where the C-terminal Tyr tail of the NEIGHBOURING subunit lies in the
+# 2VED octamer, i.e. the trans-autophosphorylation site. Shares K59 and D83
+# with the ATP pocket, as a substrate tyrosine reaching the gamma-phosphate must.
+
+ACTIVATOR_SITE   1 2 3 4 5 16 25 28 29 31 32 35 36 61 62 182 185 187 188 189 190 191 192 195 196 199 209 210 211 212 213 214 215 216 217 219 220 221 224 225
+# footprint of the CapA1 activator domain (the structural equivalent of the
+# TkmA cytoplasmic activation domain) on the kinase. About 40 residues.
+# Overlaps the ATP pocket only at its edge (61, 215, 216).
+
+TYR_CLUSTER   225 227 228
+# PtkA autophosphorylation sites (Mijakovic et al. 2003 for Y228; Y225/Y227
+# from later work). S223 is the PrkC site. In the ring the cluster of one
+# subunit occupies the SUBSTRATE_SITE of its neighbour.

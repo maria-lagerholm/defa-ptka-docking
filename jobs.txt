@@ -1,0 +1,29 @@
+Docking jobs submitted 2026-11-30
+
+ClusPro, cluspro.bu.edu, guest route (jobs are public), receptor ptka/ptka_AF_chainA.pdb chain A, ligand chain B, defaults
+1485948  origDefA_PtkA   af_control/defa_AF_chainB.pdb
+1485949  ocs90_c1_PtkA   ocs90/defa_ocs90_cluster1_dock.pdb
+1485950  ocs90_c2_PtkA   ocs90/defa_ocs90_cluster2_dock.pdb
+1485951  ocs90_c3_PtkA   ocs90/defa_ocs90_cluster3_dock.pdb
+1485952  cys90_c1_PtkA   cys90/defa_cys90_cluster1_dock.pdb
+1485953  cys90_c2_PtkA   cys90/defa_cys90_cluster2_dock.pdb
+1485954  cys90_c3_PtkA   cys90/defa_cys90_cluster3_dock.pdb
+
+HDOCK, http://hdock.phys.hust.edu.cn/data/<id>, same receptor, defaults, no e mail given
+6b0de85667400  hdock_orig_PtkA  af_control/defa_AF_chainB.pdb
+6b0de8644616a  hdock_c1_PtkA    ocs90/defa_ocs90_cluster1_dock.pdb
+6b0de86dd87aa  hdock_c2_PtkA    ocs90/defa_ocs90_cluster2_dock.pdb
+6b0de876e1ba6  hdock_c3_PtkA    ocs90/defa_ocs90_cluster3_dock.pdb
+
+ClusPro, 2026-12-01: the three ocs90 jobs 1485949 to 1485951 ended with "error on local system" (the server accepts only the 20 standard amino acids).
+Resubmitted with the copies in which residue 90 is plain cysteine:
+1486044  ocs90_c1_PtkA_asCys  ocs90/defa_ocs90_cluster1_dock_cys90.pdb
+1486045  ocs90_c2_PtkA_asCys  ocs90/defa_ocs90_cluster2_dock_cys90.pdb
+1486046  ocs90_c3_PtkA_asCys  ocs90/defa_ocs90_cluster3_dock_cys90.pdb
+
+HDOCK, 2026-12-01: all four jobs finished; ten models of each are in the folders hdock_*_PtkA, scores in contacts.txt there.
+
+HDOCK, 2026-12-01, cys90 cluster representatives:
+6b0eb0be6a8e4  hdock_cys90_c1_PtkA  cys90/defa_cys90_cluster1_dock.pdb
+6b0eb0c7760e0  hdock_cys90_c2_PtkA  cys90/defa_cys90_cluster2_dock.pdb
+6b0eb0d090100  hdock_cys90_c3_PtkA  cys90/defa_cys90_cluster3_dock.pdb
