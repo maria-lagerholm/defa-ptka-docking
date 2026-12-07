@@ -108,3 +108,6 @@ HDOCK, ligand type protein, no site, no e mail given
 6b16af1d3bbbb  hdock_ocs90_mini_PtkA   paper_variants/defa_ocs90_mini.pdb
 6b16af21d8b46  hdock_orig_dcter_PtkA   paper_variants/defa_orig_dcter.pdb
 6b16af258dd9b  hdock_orig_mini_PtkA    paper_variants/defa_orig_mini.pdb
+HADDOCK, 2026-12-07: job 6282535 finished all three runs. The ten best refined models of each are in
+haddock_c1_PtkA, haddock_cys90_c1_PtkA and haddock_orig_PtkA.
+HDOCK, 2026-12-07: the four jobs of the shortened forms finished. Both forms still take the activator site.

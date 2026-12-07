@@ -1,0 +1,66 @@
+
+== results/haddock_cys90_c1_PtkA/model_1.pdb    -> activator site (3 residues)
+  DefA interface: 40,43,44,45,66,84,89,95,97,104,152,155,159,160
+  PtkA interface: 21,22,27,30,38,72,217,224,225,226,227,228,229,230,231,232
+  activator site: 217,224,225
+  Tyr cluster:    225,227,228
+
+== results/haddock_cys90_c1_PtkA/model_10.pdb    -> activator site (11 residues)  [PAPER-LIKE: a claimed DefA residue reaches the pocket]
+  DefA interface: 5,8,9,41,42,94,95,96,143,144,149,151,152,153
+  PtkA interface: 187,188,189,190,191,192,214,216,217,218,221,222,225
+  ATP pocket:     216
+  activator site: 187,188,189,190,191,192,214,216,217,221,225
+  Tyr cluster:    225
+  DefA->ATP pocket pairs: ASN95-GLY216
+
+== results/haddock_cys90_c1_PtkA/model_2.pdb    -> activator site (8 residues)
+  DefA interface: 4,5,8,9,10,12,15,40,41,93,94,95,96,97,143,153
+  PtkA interface: 10,187,188,191,192,216,217,218,220,221,222,223
+  ATP pocket:     10,216
+  activator site: 187,188,191,192,216,217,220,221
+  DefA->ATP pocket pairs: PRO94-GLY216; ASP153-ARG10
+
+== results/haddock_cys90_c1_PtkA/model_3.pdb    -> activator site (1 residues)
+  DefA interface: 1,3,4,5,30,33,36,37,41,43,62,64,65,66,67,68,69
+  PtkA interface: 21,22,27,30,31,33,38,72,73,74,121,122,228,229,232
+  activator site: 31
+  Tyr cluster:    228
+
+== results/haddock_cys90_c1_PtkA/model_4.pdb    -> activator site (2 residues)
+  DefA interface: 1,3,36,37,40,41,43,44,62,64,65,66,67,68,69,70,116
+  PtkA interface: 27,31,33,34,35,37,38,41,72,73,75,226,227,228,229,232
+  activator site: 31,35
+  Tyr cluster:    227,228
+
+== results/haddock_cys90_c1_PtkA/model_5.pdb    -> activator site (9 residues)  [PAPER-LIKE: a claimed DefA residue reaches the pocket]
+  DefA interface: 5,36,40,41,43,44,45,62,63,64,94,95,97,125,152,160
+  PtkA interface: 28,31,35,187,214,216,217,218,219,222,223,225,226,227,228
+  ATP pocket:     216
+  activator site: 28,31,35,187,214,216,217,219,225
+  Tyr cluster:    225,227,228
+  DefA->ATP pocket pairs: GLU152-GLY216
+
+== results/haddock_cys90_c1_PtkA/model_6.pdb    -> activator site (2 residues)
+  DefA interface: 33,36,40,41,62,63,64,65,66,67,68,69,112,113,114,116,120
+  PtkA interface: 22,27,28,31,33,34,38,72,73,74,121,122,227,228,232,233,234
+  activator site: 28,31
+  Tyr cluster:    227,228
+
+== results/haddock_cys90_c1_PtkA/model_7.pdb    -> activator site (3 residues)
+  DefA interface: 36,40,41,43,45,62,63,64,65,66,67,68,69,70,71,114,116
+  PtkA interface: 28,31,33,34,35,38,73,74,75,226,227,228,232
+  activator site: 28,31,35
+  Tyr cluster:    227,228
+
+== results/haddock_cys90_c1_PtkA/model_8.pdb    -> activator site (10 residues)  [PAPER-LIKE: a claimed DefA residue reaches the pocket]
+  DefA interface: 5,8,9,10,12,15,41,91,93,94,96,141,143,152,153
+  PtkA interface: 10,187,188,189,190,191,192,216,217,218,220,221,222
+  ATP pocket:     10,216
+  activator site: 187,188,189,190,191,192,216,217,220,221
+  DefA->ATP pocket pairs: PRO94-GLY216; GLU152-ARG10; ASP153-ARG10
+
+== results/haddock_cys90_c1_PtkA/model_9.pdb    -> activator site (4 residues)
+  DefA interface: 40,41,43,62,63,64,66,157,159
+  PtkA interface: 192,199,221,222,225,227,228,229
+  activator site: 192,199,221,225
+  Tyr cluster:    225,227,228

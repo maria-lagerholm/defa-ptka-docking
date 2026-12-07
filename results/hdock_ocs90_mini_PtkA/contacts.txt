@@ -1,0 +1,75 @@
+
+== results/hdock_ocs90_mini_PtkA/model_1.pdb    -> activator site (6 residues)
+  DefA interface: 60,61,62,71,73,88,89,90,91,92,93,94,95,96,97,113,114,125,128,132,133,136,137,155
+  PtkA interface: 1,3,4,7,10,86,87,90,91,97,98,131,188,189,216,218
+  ATP pocket:     10,216
+  substrate site: 86
+  activator site: 1,3,4,188,189,216
+  Shi et al. set: 91   (only 59 and 88 of these line the nucleotide)
+  DefA->ATP pocket pairs: VAL60-ARG10; VAL61-ARG10; GLU62-ARG10; ARG113-GLY216
+
+== results/hdock_ocs90_mini_PtkA/model_10.pdb    -> activator site (4 residues)
+  DefA interface: 59,69,89,90,91,92,93,94,95,96,97,113,114,136,139,141,152
+  PtkA interface: 1,4,7,85,86,87,90,91,96,97,129,131,132,133,189,191,194
+  substrate site: 85,86,194
+  activator site: 1,4,189,191
+  Shi et al. set: 91   (only 59 and 88 of these line the nucleotide)
+
+== results/hdock_ocs90_mini_PtkA/model_2.pdb    -> ATP pocket (5 residues)
+  DefA interface: 62,69,74,87,89,90,91,92,93,94,95,96,97,113,114,115,125,132,133,136,152,155
+  PtkA interface: 3,4,6,7,10,11,13,14,20,56,86,87,88,189,218,221,224,231
+  ATP pocket:     10,11,14,56,88
+  substrate site: 86
+  activator site: 3,4,189,221,224
+  Shi et al. set: 88   (only 59 and 88 of these line the nucleotide)
+  DefA->ATP pocket pairs: LEU91-ARG10; LEU91-MET11; LEU91-ASN14; LEU91-THR88; SER92-GLY56; PRO94-THR88; HIS132-ARG10; GLU133-ARG10
+
+== results/hdock_ocs90_mini_PtkA/model_3.pdb    -> activator site (2 residues)
+  DefA interface: 60,61,62,63,64,65,67,69,70,84,85,86,87,90,93,97,99,124,125,128,150,154,155
+  PtkA interface: 18,21,22,27,30,31,33,34,35,37,38,72,73,74,75,119,120,121,122,227,228
+  activator site: 31,35
+  Tyr cluster:    227,228
+
+== results/hdock_ocs90_mini_PtkA/model_4.pdb    -> activator site (9 residues)
+  DefA interface: 60,62,67,69,71,112,113,114,116,118
+  PtkA interface: 24,27,28,31,32,34,35,38,208,209,210,211,212,213,227,228
+  activator site: 28,31,32,35,209,210,211,212,213
+  Tyr cluster:    227,228
+
+== results/hdock_ocs90_mini_PtkA/model_5.pdb    -> activator site (10 residues)
+  DefA interface: 83,93,95,96,141,143,144,145,146,147,148,149,150,151,154
+  PtkA interface: 28,31,35,38,192,199,208,209,210,211,212,214,227
+  activator site: 28,31,35,192,199,209,210,211,212,214
+  Tyr cluster:    227
+
+== results/hdock_ocs90_mini_PtkA/model_6.pdb    -> activator site (11 residues)
+  DefA interface: 60,62,63,64,65,67,69,70,71,91,94,95,97,113,125,152,155
+  PtkA interface: 27,30,31,34,37,38,187,188,190,191,192,195,212,214,217,220,226,227,228
+  activator site: 31,187,188,190,191,192,195,212,214,217,220
+  Tyr cluster:    227,228
+
+== results/hdock_ocs90_mini_PtkA/model_7.pdb    -> activator site (4 residues)
+  DefA interface: 59,60,61,62,63,69,89,90,91,92,93,94,95,97,125,129,132,133,136,141
+  PtkA interface: 1,2,3,4,6,7,10,13,85,86,87,88,90,91,97,98,129,130,131
+  ATP pocket:     10,88
+  substrate site: 85,86
+  activator site: 1,2,3,4
+  Shi et al. set: 88,91   (only 59 and 88 of these line the nucleotide)
+  DefA->ATP pocket pairs: ALA59-ARG10; VAL60-ARG10; SER92-THR88
+
+== results/hdock_ocs90_mini_PtkA/model_8.pdb    -> ATP pocket (4 residues)
+  DefA interface: 60,61,62,69,71,74,91,92,94,97,113,114,115,116,125,132,133,136,137,138,139,140,155
+  PtkA interface: 3,6,7,10,11,13,14,19,20,56,86,189,218,219,224,231
+  ATP pocket:     10,11,14,56
+  substrate site: 86
+  activator site: 3,189,219,224
+  Shi et al. set: 19   (only 59 and 88 of these line the nucleotide)
+  DefA->ATP pocket pairs: LEU91-ARG10; LEU91-MET11; LEU91-ASN14; SER92-GLY56; HIS132-ARG10; GLU133-ARG10; HIS136-ARG10
+
+== results/hdock_ocs90_mini_PtkA/model_9.pdb    -> substrate site (4 residues)
+  DefA interface: 59,60,69,73,91,92,93,94,112,113,114,133,135,136,139,140,141,144
+  PtkA interface: 3,7,10,55,56,85,86,132,133,134,136,137,167,168,169,189
+  ATP pocket:     10,55,56
+  substrate site: 55,85,86,167
+  activator site: 3,189
+  DefA->ATP pocket pairs: LEU91-PRO55; LEU91-GLY56; SER92-ARG10; PHE93-ARG10
