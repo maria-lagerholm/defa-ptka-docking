@@ -1,0 +1,73 @@
+
+== results/origDefA_noends_PtkA/model.000.00.pdb    -> substrate site (5 residues)
+  DefA interface: 36,37,39,40,41,43,44,45,62,63,64,65,66,68,69,84,85,86,87,97,99,104,124,125,150
+  PtkA interface: 3,4,6,7,10,55,85,86,87,97,131,132,133,166,167,168
+  ATP pocket:     10,55
+  substrate site: 55,85,86,166,167
+  activator site: 3,4
+  DefA->ATP pocket pairs: LEU40-ARG10; GLU41-ARG10; TYR97-PRO55
+
+== results/origDefA_noends_PtkA/model.000.01.pdb    -> activator site (6 residues)
+  DefA interface: 36,39,40,41,42,43,44,45,46,62,63,64,65,66,87,88,89,90,91,93,95,96,97,125,132
+  PtkA interface: 1,2,3,4,5,6,7,10,13,55,56,86,189
+  ATP pocket:     10,55,56
+  substrate site: 55,86
+  activator site: 1,2,3,4,5,189
+  DefA->ATP pocket pairs: ILE63-ARG10; GLY64-ARG10; ASP65-PRO55; ASP65-GLY56; ASP66-PRO55; ASP66-GLY56
+
+== results/origDefA_noends_PtkA/model.000.02.pdb    -> substrate site (3 residues)
+  DefA interface: 36,40,41,43,45,61,62,63,64,65,66,67,68,69,70,71,87,97,118,119,125,126
+  PtkA interface: 1,3,4,7,8,55,85,86,87,90,91,95,96,97,130,131,133
+  ATP pocket:     55
+  substrate site: 55,85,86
+  activator site: 1,3,4
+  Shi et al. set: 91   (only 59 and 88 of these line the nucleotide)
+  DefA->ATP pocket pairs: GLU41-PRO55
+
+== results/origDefA_noends_PtkA/model.000.03.pdb    -> activator site (4 residues)  [PAPER-LIKE: a claimed DefA residue reaches the pocket]
+  DefA interface: 9,41,42,43,45,87,88,89,90,91,93,94,95,96,97,98,99,125,128,132,148,150
+  PtkA interface: 1,2,3,4,6,7,10,11,13,86,87,88,91,96,98
+  ATP pocket:     10,11,88
+  substrate site: 86
+  activator site: 1,2,3,4
+  Shi et al. set: 88,91   (only 59 and 88 of these line the nucleotide)
+  DefA->ATP pocket pairs: GLU41-ARG10; MET42-ARG10; ASP43-ARG10; ASN95-MET11; ASN95-THR88
+
+== results/origDefA_noends_PtkA/model.000.04.pdb    -> activator site (14 residues)
+  DefA interface: 33,36,37,40,43,62,63,64,65,66,67,68,69,84,86,87,97,105,121,123,125,126,128
+  PtkA interface: 28,31,32,35,36,38,39,41,192,210,211,212,213,214,217,220,222,223,225,227,228,229
+  activator site: 28,31,32,35,36,192,210,211,212,213,214,217,220,225
+  Tyr cluster:    225,227,228
+
+== results/origDefA_noends_PtkA/model.000.05.pdb    -> activator site (8 residues)
+  DefA interface: 29,33,36,37,40,41,43,45,62,63,64,65,66,67,68,69,97,114,116,123,124,125,126
+  PtkA interface: 27,28,30,31,33,34,35,38,41,42,199,208,211,212,214,217,222,226,227,228
+  activator site: 28,31,35,199,211,212,214,217
+  Tyr cluster:    227,228
+
+== results/origDefA_noends_PtkA/model.000.06.pdb    -> activator site (10 residues)
+  DefA interface: 5,37,40,41,42,43,63,64,65,84,87,89,94,95,96,97,125,128,146,147,148,149,150
+  PtkA interface: 27,28,30,31,34,35,38,39,42,192,199,208,209,211,212,214,217,226,227,228
+  activator site: 28,31,35,192,199,209,211,212,214,217
+  Tyr cluster:    227,228
+
+== results/origDefA_noends_PtkA/model.000.07.pdb    -> activator site (2 residues)
+  DefA interface: 5,6,40,41,42,43,44,45,62,63,64,85,87,88,89,90,91,94,95,97,99,125,128,129,132,148,150
+  PtkA interface: 22,27,30,31,33,34,37,38,73,222,225,226,228,229,230,231,232,233
+  activator site: 31,225
+  Tyr cluster:    225,228
+
+== results/origDefA_noends_PtkA/model.000.08.pdb    -> activator site (6 residues)
+  DefA interface: 36,43,44,45,62,63,64,65,66,67,68,87,88,89,97,116,121,125,126,128
+  PtkA interface: 1,2,3,4,6,7,10,11,56,86,88,189,191,218
+  ATP pocket:     10,11,56,88
+  substrate site: 86
+  activator site: 1,2,3,4,189,191
+  Shi et al. set: 88   (only 59 and 88 of these line the nucleotide)
+  DefA->ATP pocket pairs: ILE63-ARG10; ILE63-MET11; GLY64-MET11; GLY64-THR88; ASP65-ARG10; ASP65-GLY56; ASP66-ARG10; ASP66-GLY56; ARG67-GLY56; GLY68-GLY56; PHE125-ARG10; LEU126-ARG10
+
+== results/origDefA_noends_PtkA/model.000.09.pdb    -> activator site (9 residues)
+  DefA interface: 37,40,41,42,43,63,64,65,66,67,68,87,88,90,91,93,94,95,97,124,125
+  PtkA interface: 31,34,35,38,192,214,217,218,219,220,221,222,223,225,226,227,228
+  activator site: 31,35,192,214,217,219,220,221,225
+  Tyr cluster:    225,227,228
