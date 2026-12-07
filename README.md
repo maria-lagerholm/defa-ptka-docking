@@ -42,7 +42,11 @@ Each number is the count of models whose verdict is the activator site.
 | Boltz-2 | 5 of 5 | 5 of 5 | no such input |
 | AlphaFold 3 | cannot build OCS | 1 of 5 | no such input |
 
-Four programs, covering all three principles, put DefA on the activator site. AlphaFold 3 does not. With whole DefA it puts DefA on PtkA 87 to 96 in 5 of 5 models, with a confidence in the pair of 0.69 to 0.72. Step 12 of the notebook gives the full comparison and the reading of it.
+Four programs, covering all three principles, give the verdict activator site. AlphaFold 3 does not.
+
+The four do not agree on a placement. The verdict fires when a model touches any residue of a broad region, and no PtkA residue lies in the interface of three of the four methods. HDOCK and HADDOCK share residues 217, 222 and 228; ClusPro and Boltz-2 share 1, 3, 4 and 7; the two pairs share nothing. Cell 12.4 of the notebook gives the lists.
+
+AlphaFold 3 does not place DefA there. With whole DefA it puts DefA on PtkA 87 to 96 in 5 of 5 models, with a confidence in the pair of 0.69 to 0.72. Step 12 of the notebook gives the full comparison and the reading of it.
 
 ## How to run
 
