@@ -97,3 +97,14 @@ ClusPro, 2026-12-07: jobs 1487467 to 1487469 (without the loose ends) finished. 
 
 AlphaFold 3, 2026-12-07: the four jobs ran on alphafoldserver.com. The five models of each are in results/af3_*, converted to PDB by scripts/cif_to_pdb.py.
 HADDOCK, 2026-12-07: run_ocs90 finished. Its ten best refined models by HADDOCK score are in results/haddock_c1_PtkA.
+
+2026-12-07, forms of DefA measured by Shi et al. scripts/paper_variants.py writes DefA 1 to 155 (dcter, their delta Cter keeps Glu152)
+and DefA 59 to 155 (mini), from the ocs90 shape and from the AlphaFold control. Both bind PtkA in their yeast two hybrid and neither inhibits it.
+scripts/shi_pairs.py tests every model for the four contacts the paper names (DefA E152 to PtkA T88 and T91, DefA Y150 to PtkA T19 and F94).
+No model of any method holds one of them.
+
+HDOCK, ligand type protein, no site, no e mail given
+6b16af190a6ed  hdock_ocs90_dcter_PtkA  paper_variants/defa_ocs90_dcter.pdb
+6b16af1d3bbbb  hdock_ocs90_mini_PtkA   paper_variants/defa_ocs90_mini.pdb
+6b16af21d8b46  hdock_orig_dcter_PtkA   paper_variants/defa_orig_dcter.pdb
+6b16af258dd9b  hdock_orig_mini_PtkA    paper_variants/defa_orig_mini.pdb
