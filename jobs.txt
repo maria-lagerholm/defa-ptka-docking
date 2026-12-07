@@ -88,3 +88,8 @@ ptka_defa_noends, ptka_defa_ocs90_noends
 2026-12-07, results without the loose ends. HDOCK: the three jobs finished, models in hdock_*_noends_PtkA.
 Boltz-2: job 6278931 finished, the six prediction folders were fetched into results/boltz (models are not in git, contacts.txt of each is).
 ClusPro, 2026-12-07: jobs 1487393 (ocs90 shape) and 1487394 (cys90 shape) finished. The ten Balanced models of each are in ocs90_c1_PtkA and cys90_c1_PtkA.
+
+2026-12-07, two more methods.
+AlphaFold 3: af3/af3_jobs.json holds four jobs for alphafoldserver.com (plain sequence, with and without the ends, with and without ADP and Mg). Not yet submitted, the server needs a Google sign in.
+HADDOCK3 2026.12.0 on Arrhenius, job 6282535, folder defa-ptka/haddock. Three runs without given contacts (random restraints, 5000 rigid models, 200 refined):
+run_ocs90 (ocs90 shape with residue 90 as cysteine, HADDOCK has no topology for OCS), run_cys90, run_orig (AlphaFold control). Settings in haddock/.
