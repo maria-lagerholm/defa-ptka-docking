@@ -16,17 +16,11 @@ Every unit and special word of this page is explained here once.
 
 | Unit | Meaning |
 | --- | --- |
-| nm | nanometre, a length. One nm is a millionth of a millimetre. Distances between atoms are given in nm. |
 | A or Å | ångström, a length. 1 A is 0.1 nm. Structure files and docking programs use it. |
 | Å² | square ångström, an area. A square with sides of 1 A. |
-| ns | nanosecond, a time. One ns is a billionth of a second. |
-| ps | picosecond, a time. 1000 ps make 1 ns. |
-| K | kelvin, a temperature. 310.15 K is 37 °C, the temperature of the body. |
 
 | Word | Meaning |
 | --- | --- |
-| residue | one amino acid in the protein chain. Cys90 is the cysteine at position 90. |
-| side chain | the group of atoms that hangs off the chain and differs between the amino acids. |
 | docking | a calculation that places two proteins against each other to find where they bind. |
 | rigid docking | docking in which both proteins keep their shape and only their position changes. |
 | receptor, ligand | the two partners of a docking. Here PtkA is the receptor and DefA the ligand. |
@@ -47,7 +41,6 @@ Every unit and special word of this page is explained here once.
 | OCS | the code for cysteine sulfonic acid, cysteine with three oxygen atoms on its sulfur. |
 | ADP, Mg | adenosine diphosphate and a magnesium ion, which sit in the ATP pocket of a kinase. |
 | PDB file | a text file with the positions of all atoms of a structure. |
-| chain | one protein molecule in a PDB file, named by a letter. PtkA is chain A and DefA is chain B. |
 
 ## Contents
 
