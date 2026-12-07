@@ -1,14 +1,24 @@
 # Docking iron free DefA to PtkA
 
-Three docking methods applied to the same pair of proteins, and their results set side by side. DefA is the peptide deformylase of *Bacillus subtilis* (UniProt P94462), PtkA the tyrosine kinase (UniProt P96716). The question is where DefA binds on PtkA, and whether it covers the ATP pocket.
+Five docking programs applied to the same pair of proteins, and their results set side by side. DefA is the peptide deformylase of *Bacillus subtilis* (UniProt P94462), PtkA the tyrosine kinase (UniProt P96716). The question is where DefA binds on PtkA, and whether it covers the ATP pocket.
 
-| Method | Principle | Where it runs |
-| --- | --- | --- |
-| ClusPro | rigid shape fitting | web browser |
-| HDOCK | template search, then rigid fitting | web browser |
-| Boltz-2 | prediction from the two sequences | the cluster Arrhenius |
+| Method | Principle | Where it runs | Reference |
+| --- | --- | --- | --- |
+| ClusPro | rigid shape fitting | web browser | [Kozakov et al. (2017)](https://doi.org/10.1038/nprot.2016.169) |
+| HDOCK | template search, then rigid shape fitting | web browser | [Yan et al. (2020)](https://doi.org/10.1038/s41596-020-0312-x) |
+| HADDOCK | flexible docking, the surfaces move where they touch | the cluster Arrhenius | [van Zundert et al. (2016)](https://doi.org/10.1016/j.jmb.2015.09.014) |
+| Boltz-2 | prediction of the complex from the two sequences | the cluster Arrhenius | a preprint only |
+| AlphaFold 3 | prediction of the complex from the two sequences | its own web server | [Abramson et al. (2024)](https://doi.org/10.1038/s41586-024-07487-w) |
 
-The three rest on different principles, so a site found by all three is not the product of one shared assumption. A site found by one method only is a property of that method until another finds it too.
+The five programs rest on three principles.
+
+Rigid shape fitting keeps both proteins stiff. The program slides and turns one against the other in millions of placements, scores each by how well the surfaces meet, and keeps the best. HDOCK adds a first step. It searches the known structures for a complex of similar proteins and uses it as a guide when it finds one.
+
+Flexible docking lets the side chains, and some backbone, move where the two proteins touch. It tests whether the answer of the rigid programs survives when the surfaces can adapt. HADDOCK normally uses contacts that the user supplies. We supply none, so it picks random patches of the two surfaces.
+
+Prediction from the two sequences uses a trained network and no structure at all. The network writes out the complex directly. Boltz-2 and AlphaFold 3 are two such networks, trained separately by different groups.
+
+A site found under all three principles is not the product of one shared assumption. A site found by one program only is a property of that program until another finds it too. Boltz-2 and AlphaFold 3 share a principle, so they do not count as two independent answers, and here they disagree with each other.
 
 ## Units and words
 
@@ -37,8 +47,9 @@ Every unit and special word of this page is explained here once.
 | tail, loose ends | residues 151 to 160 and 1 to 4 of DefA, which move freely in the simulations. |
 | AlphaFold | a program that predicts the fold of a protein from its sequence. |
 | ClusPro, HDOCK | two web servers for rigid docking. |
-| Boltz-2 | a program that predicts the structure of a complex from the sequences alone. |
-| ipTM, pLDDT | two scores of confidence that Boltz-2 gives its own models. Higher is more confident. |
+| HADDOCK | a program for flexible docking. It runs on the cluster. |
+| Boltz-2, AlphaFold 3 | two programs that predict the structure of a complex from the sequences alone. |
+| ipTM, pLDDT | two scores of confidence that Boltz-2 and AlphaFold 3 give their own models. Higher is more confident. |
 | OCS | the code for cysteine sulfonic acid, cysteine with three oxygen atoms on its sulfur. |
 | ADP, Mg | adenosine diphosphate and a magnesium ion, which sit in the ATP pocket of a kinase. |
 | PDB file | a text file with the positions of all atoms of a structure. |
@@ -50,13 +61,14 @@ Every unit and special word of this page is explained here once.
 | `defa_ptka_docking.ipynb` | every step as cells with one task in each, namely the files to upload, the scoring, the cluster commands and the comparison |
 | `structures` | PtkA, the DefA control and the cluster representatives of three models |
 | `results` | the models of each docking job, with their scores in `contacts.txt` |
+| `af3` | the job file `af3_jobs.json` that is uploaded to the AlphaFold Server |
 | `scripts` | the Python helpers the steps call |
 | `jobs.txt` | the record of which job was submitted where, and when |
 | `known_hosts` | the public key of the Arrhenius login node |
 
 ## The sulfonated cysteine
 
-Cys90 of DefA is oxidised to sulfonic acid in the main model, written as the residue OCS. ClusPro accepts only the 20 standard amino acids and rejects it, so ClusPro receives the copies ending in `_dock_cys90.pdb`, in which residue 90 is plain cysteine. HDOCK keeps OCS and receives the `_dock.pdb` files. Boltz-2 receives the sequence of DefA as letters and no structure. The letter at position 90 stays C, for cysteine. Three extra lines in the input file tell Boltz-2 to build the oxidised residue OCS at position 90 in place of plain cysteine.
+Cys90 of DefA is oxidised to sulfonic acid in the main model, written as the residue OCS. ClusPro accepts only the 20 standard amino acids and rejects it, so ClusPro receives the copies ending in `_dock_cys90.pdb`, in which residue 90 is plain cysteine. HDOCK keeps OCS and receives the `_dock.pdb` files. HADDOCK has no parameters for OCS either, so it receives the same `_dock_cys90.pdb` copies as ClusPro. Boltz-2 receives the sequence of DefA as letters and no structure. The letter at position 90 stays C, for cysteine. Three extra lines in the input file tell Boltz-2 to build the oxidised residue OCS at position 90 in place of plain cysteine. The AlphaFold Server offers a fixed list of modified residues, and cysteine sulfonic acid is not on it, so AlphaFold 3 runs the plain sequence only.
 
 Residue 90 lies inside the protein.
 
@@ -71,11 +83,25 @@ The script `scripts/surface.py` computes these numbers from `structures/ocs90/de
 
 In the ten HDOCK models of the `ocs90` shape, residue 90 lies 5.4 to 17.5 A from the nearest PtkA atom, while a contact needs about 4 A.
 
+## What came out
+
+Each number is the count of models whose verdict is the activator site. Every input is docked with the loose ends, residues 1 to 4 and 151 to 160, and without them.
+
+| Method | `ocs90`, with ends | `ocs90`, without | `cys90`, with ends | `cys90`, without | control, with ends | control, without |
+| --- | --- | --- | --- | --- | --- | --- |
+| HDOCK | 8 of 10 | 9 of 10 | 9 of 10 | 8 of 10 | 10 of 10 | 9 of 10 |
+| ClusPro | 8 of 10 | 9 of 10 | 9 of 10 | 8 of 10 | 9 of 10 | 8 of 10 |
+| HADDOCK | 8 of 10 | not run | 10 of 10 | not run | 5 of 10 | not run |
+| Boltz-2 | 5 of 5 | 4 of 5 | 5 of 5 | 4 of 5 | no such input | no such input |
+| AlphaFold 3 | cannot build OCS | cannot build OCS | 1 of 5 | 0 of 5 | no such input | no such input |
+
+Four programs, covering all three principles, put DefA on the activator site. AlphaFold 3 does not. With whole DefA it puts DefA on the stretch of PtkA from residue 87 to 96 in 5 of 5 models, with a confidence in the pair of 0.69 to 0.72. Step 12 of the notebook gives the full comparison and the reading of it.
+
 ## How to run
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/maria-lagerholm/defa-ptka-docking/blob/main/defa_ptka_docking.ipynb)
 
-The notebook runs in Google Colab. The two web servers are driven by hand. Boltz-2 runs on Arrhenius over one SSH connection.
+The notebook runs in Google Colab. ClusPro, HDOCK and the AlphaFold Server are driven by hand in a browser. Boltz-2 and HADDOCK run on Arrhenius over one SSH connection.
 
 ### Have ready
 
