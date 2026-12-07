@@ -25,7 +25,7 @@ The three rest on different principles, so a site found by all three is not the 
 
 Cys90 of DefA is oxidised to sulfonic acid in the main model, written as the residue OCS. ClusPro accepts only the 20 standard amino acids and rejects it, so ClusPro receives the copies ending in `_dock_cys90.pdb`, in which residue 90 is plain cysteine. HDOCK keeps OCS and receives the `_dock.pdb` files. Boltz-2 receives the sequence of DefA as letters and no structure. The letter at position 90 stays C, for cysteine. Three extra lines in the input file tell Boltz-2 to build the oxidised residue OCS at position 90 in place of plain cysteine.
 
-The substitution does not touch the interface. The two files are the same apart from the three sulfonate oxygens of residue 90. Every other atom has identical coordinates in both, so no atom is moved. Residue 90 lies inside the protein and not on its surface. A count of the neighbours shows this. 192 atoms of DefA lie within 10 A of the oxygen OD1 of residue 90. Only 27 atoms lie within 10 A of Gly160, the last residue of the tail, which sticks out into the water. A residue with so many neighbours on all sides is covered by the rest of the protein, so PtkA cannot touch it. In the ten HDOCK models of the `ocs90` shape, residue 90 lies 5.4 to 17.5 A from the nearest PtkA atom, and a contact needs about 4 A.
+Residue 90 lies inside the protein and not on its surface. 192 atoms of DefA lie within 10 A of the oxygen OD1 of residue 90. A residue with so many neighbours on all sides is covered by the rest of the protein, so PtkA cannot touch it. In the ten HDOCK models of the `ocs90` shape, residue 90 lies 5.4 to 17.5 A from the nearest PtkA atom, while a contact needs about 4 A.
 
 ## How to run
 
