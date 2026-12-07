@@ -10,6 +10,45 @@ Three docking methods applied to the same pair of proteins, and their results se
 
 The three rest on different principles, so a site found by all three is not the product of one shared assumption. A site found by one method only is a property of that method until another finds it too.
 
+## Units and words
+
+Every unit and special word of this page is explained here once.
+
+| Unit | Meaning |
+| --- | --- |
+| nm | nanometre, a length. One nm is a millionth of a millimetre. Distances between atoms are given in nm. |
+| A or Å | ångström, a length. 1 A is 0.1 nm. Structure files and docking programs use it. |
+| Å² | square ångström, an area. A square with sides of 1 A. |
+| ns | nanosecond, a time. One ns is a billionth of a second. |
+| ps | picosecond, a time. 1000 ps make 1 ns. |
+| K | kelvin, a temperature. 310.15 K is 37 °C, the temperature of the body. |
+
+| Word | Meaning |
+| --- | --- |
+| residue | one amino acid in the protein chain. Cys90 is the cysteine at position 90. |
+| side chain | the group of atoms that hangs off the chain and differs between the amino acids. |
+| docking | a calculation that places two proteins against each other to find where they bind. |
+| rigid docking | docking in which both proteins keep their shape and only their position changes. |
+| receptor, ligand | the two partners of a docking. Here PtkA is the receptor and DefA the ligand. |
+| model | one placement of DefA on PtkA that a method proposes. Each job gives several, ranked from best to worst. |
+| contact | two atoms, one from each protein, that lie within 4 A of each other. |
+| interface | all residues of the two proteins that are in contact. |
+| ATP pocket | the hollow of PtkA that holds ATP, the molecule from which the kinase takes a phosphate group. |
+| substrate site | the place on PtkA where the tyrosine tail of the next PtkA molecule lies to receive a phosphate group. |
+| activator site | the place on PtkA where its activator protein TkmA binds. |
+| Lys59 | a lysine in the ATP pocket of PtkA. A model that touches it reaches deep into the pocket. |
+| control | a job whose input is the plain AlphaFold model of DefA, for comparison. |
+| shape | the centre of the largest cluster of a simulation, the form DefA holds most of the time. |
+| tail, loose ends | residues 151 to 160 and 1 to 4 of DefA, which move freely in the simulations. |
+| AlphaFold | a program that predicts the fold of a protein from its sequence. |
+| ClusPro, HDOCK | two web servers for rigid docking. |
+| Boltz-2 | a program that predicts the structure of a complex from the sequences alone. |
+| ipTM, pLDDT | two scores of confidence that Boltz-2 gives its own models. Higher is more confident. |
+| OCS | the code for cysteine sulfonic acid, cysteine with three oxygen atoms on its sulfur. |
+| ADP, Mg | adenosine diphosphate and a magnesium ion, which sit in the ATP pocket of a kinase. |
+| PDB file | a text file with the positions of all atoms of a structure. |
+| chain | one protein molecule in a PDB file, named by a letter. PtkA is chain A and DefA is chain B. |
+
 ## Contents
 
 | Path | What it holds |
@@ -25,7 +64,7 @@ The three rest on different principles, so a site found by all three is not the 
 
 Cys90 of DefA is oxidised to sulfonic acid in the main model, written as the residue OCS. ClusPro accepts only the 20 standard amino acids and rejects it, so ClusPro receives the copies ending in `_dock_cys90.pdb`, in which residue 90 is plain cysteine. HDOCK keeps OCS and receives the `_dock.pdb` files. Boltz-2 receives the sequence of DefA as letters and no structure. The letter at position 90 stays C, for cysteine. Three extra lines in the input file tell Boltz-2 to build the oxidised residue OCS at position 90 in place of plain cysteine.
 
-Residue 90 lies inside the protein and not on its surface. Its side chain shows 1.1 Å² of surface to the water, against 144.6 Å² for Gly160 at the end of the tail. Å² is a unit of area, a square with sides of 1 A. A circle with the radius of a water molecule, 1.4 A, covers 6.2 Å², so less than one water molecule can touch the side chain. The numbers are computed from `structures/ocs90/defa_ocs90_cluster1_dock.pdb` by the method of [Shrake and Rupley (1973)](https://doi.org/10.1016/0022-2836%2873%2990011-9) in Biopython. A side chain that water cannot reach is covered by the rest of the protein, so PtkA cannot touch it. In the ten HDOCK models of the `ocs90` shape, residue 90 lies 5.4 to 17.5 A from the nearest PtkA atom, while a contact needs about 4 A.
+Residue 90 lies inside the protein and not on its surface. Its side chain shows 1.1 Å² of surface to the water, against 144.6 Å² for Gly160 at the end of the tail. A circle with the radius of a water molecule, 1.4 A, covers 6.2 Å², so less than one water molecule can touch the side chain. The numbers are computed from `structures/ocs90/defa_ocs90_cluster1_dock.pdb` by the method of [Shrake and Rupley (1973)](https://doi.org/10.1016/0022-2836%2873%2990011-9) in Biopython. A side chain that water cannot reach is covered by the rest of the protein, so PtkA cannot touch it. In the ten HDOCK models of the `ocs90` shape, residue 90 lies 5.4 to 17.5 A from the nearest PtkA atom, while a contact needs about 4 A.
 
 ## How to run
 
