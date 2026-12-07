@@ -63,6 +63,8 @@ def convert(src, dst, cys90=False):
 for m in MODELS:
     for n in (1, 2, 3):
         src = os.path.join(HERE, m, "defa_%s_cluster%d.pdb" % (m, n))
+        if not os.path.exists(src):
+            continue
         convert(src, src.replace(".pdb", "_dock.pdb"))
         if m == "ocs90":
             convert(src, src.replace(".pdb", "_dock_cys90.pdb"), cys90=True)

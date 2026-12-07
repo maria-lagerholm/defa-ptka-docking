@@ -27,3 +27,60 @@ HDOCK, 2026-12-01, cys90 cluster representatives:
 6b0eb0be6a8e4  hdock_cys90_c1_PtkA  cys90/defa_cys90_cluster1_dock.pdb
 6b0eb0c7760e0  hdock_cys90_c2_PtkA  cys90/defa_cys90_cluster2_dock.pdb
 6b0eb0d090100  hdock_cys90_c3_PtkA  cys90/defa_cys90_cluster3_dock.pdb
+
+2026-12-06, new ocs90 shapes. The three ocs90 runs were joined and clustered on the core backbone
+(residues 5 to 62 and 68 to 150, gromos, 0.15 nm). The centres are frames of ocs90_r3 at 21.98 ns (cluster 1,
+1054 of 1201 frames), of ocs90_r2 at 168.98 ns (cluster 2, 126 frames) and of ocs90_r3 at 82.98 ns (cluster 3, 21 frames).
+The earlier ocs90 jobs used the centres of the first run alone, and their results are removed.
+
+ClusPro, guest route, receptor chain A, ligand chain B, server cpu, defaults
+1487260  ocs90_c1_PtkA_asCys  ocs90/defa_ocs90_cluster1_dock_cys90.pdb
+1487261  ocs90_c2_PtkA_asCys  ocs90/defa_ocs90_cluster2_dock_cys90.pdb
+1487262  ocs90_c3_PtkA_asCys  ocs90/defa_ocs90_cluster3_dock_cys90.pdb
+
+HDOCK, http://hdock.phys.hust.edu.cn/data/<id>, ligand type protein, no site, no e mail given
+6b15b608e6324  hdock_c1_PtkA  ocs90/defa_ocs90_cluster1_dock.pdb
+6b15b616123cc  hdock_c2_PtkA  ocs90/defa_ocs90_cluster2_dock.pdb
+6b15b61f0eb2f  hdock_c3_PtkA  ocs90/defa_ocs90_cluster3_dock.pdb
+
+HDOCK, 2026-12-06: the three jobs finished the same evening. Ten models of each are in hdock_c1_PtkA to hdock_c3_PtkA, scores in contacts.txt there.
+ClusPro, 2026-12-06: jobs 1487260 and 1487262 finished the same evening. The ten Balanced models of each are in ocs90_c1_PtkA and ocs90_c3_PtkA. Job 1487261 was still running at 22:15.
+
+2026-12-07, shapes from five runs of each model. The five runs of a model were joined and clustered on the core backbone
+(residues 5 to 62 and 68 to 150, gromos, 0.15 nm, 2001 frames).
+ocs90: cluster 1 holds 1824 frames, its centre is the frame of ocs90_r5 at 55.46 ns. Cluster 2 holds 164 frames, all of ocs90_r2,
+its centre is the frame of ocs90_r2 at 168.99 ns, the same file as cluster 2 of 2026-12-06. Clusters 3 to 6 hold 13 frames and are not docked.
+cys90: one cluster holds all 2001 frames, its centre is the frame of cys90_r5 at 94.46 ns.
+The results for the centres of 2026-12-06 that no longer apply (ocs90 shapes 1 and 3) were moved out of the repository.
+
+ClusPro, 2026-12-07: job 1487261 (ocs90 shape 2) finished. The ten Balanced models are in ocs90_c2_PtkA.
+
+ClusPro, guest route, receptor chain A, ligand chain B, server cpu, defaults
+1487393  ocs90_c1_PtkA_asCys  ocs90/defa_ocs90_cluster1_dock_cys90.pdb
+1487394  cys90_c1_PtkA        cys90/defa_cys90_cluster1_dock.pdb
+
+HDOCK, http://hdock.phys.hust.edu.cn/data/<id>, ligand type protein, no site, no e mail given
+6b1668cb6fe39  hdock_c1_PtkA        ocs90/defa_ocs90_cluster1_dock.pdb
+6b1668cf927df  hdock_cys90_c1_PtkA  cys90/defa_cys90_cluster1_dock.pdb
+
+ClusPro, 2026-12-07: the ten Balanced models of the control job 1485948 (AlphaFold DefA) were fetched into origDefA_PtkA.
+
+2026-12-07, decision: the rare second shape of ocs90 (cluster 2, 164 frames, ocs90_r2 only) is not part of the docking.
+Its structure files and the folders hdock_c2_PtkA and ocs90_c2_PtkA were moved out of the repository.
+It gave the activator site in 6 of 10 HDOCK models and 7 of 10 ClusPro models.
+
+2026-12-07, test without the loose ends. scripts/remove_ends.py writes copies of the DefA files with residues 5 to 150 only
+(names end in _noends.pdb, residue numbers kept). Reason: Kozakov et al. 2017, Nat Protoc 12:255, doi 10.1038/nprot.2016.169.
+
+ClusPro, guest route, receptor chain A, ligand chain B, server cpu, defaults
+1487467  origDefA_noends_PtkA   af_control/defa_AF_chainB_noends.pdb
+1487468  ocs90_c1_noends_PtkA   ocs90/defa_ocs90_cluster1_dock_cys90_noends.pdb
+1487469  cys90_c1_noends_PtkA   cys90/defa_cys90_cluster1_dock_noends.pdb
+
+HDOCK, ligand type protein, no site, no e mail given
+6b16907f0ee1a  hdock_orig_noends_PtkA       af_control/defa_AF_chainB_noends.pdb
+6b1690834e551  hdock_c1_noends_PtkA         ocs90/defa_ocs90_cluster1_dock_noends.pdb
+6b169087898b0  hdock_cys90_c1_noends_PtkA   cys90/defa_cys90_cluster1_dock_noends.pdb
+
+Boltz-2 on Arrhenius, job 6278931, two new inputs with DefA residues 5 to 150 (OCS at position 86 of the shorter chain):
+ptka_defa_noends, ptka_defa_ocs90_noends
