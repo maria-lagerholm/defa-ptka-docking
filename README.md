@@ -58,12 +58,11 @@ Every unit and special word of this page is explained here once.
 
 Cys90 of DefA is oxidised to sulfonic acid in the main model, written as the residue OCS. ClusPro accepts only the 20 standard amino acids and rejects it, so ClusPro receives the copies ending in `_dock_cys90.pdb`, in which residue 90 is plain cysteine. HDOCK keeps OCS and receives the `_dock.pdb` files. Boltz-2 receives the sequence of DefA as letters and no structure. The letter at position 90 stays C, for cysteine. Three extra lines in the input file tell Boltz-2 to build the oxidised residue OCS at position 90 in place of plain cysteine.
 
-Residue 90 lies inside the protein and not on its surface. To test this, think of a ball the size of a water molecule that rolls over the whole protein. The area of a residue that the ball can touch is its open surface. A residue on the outside has a large open surface. A residue inside has almost none, because other residues cover it.
+Residue 90 lies inside the protein.
 
 | Residue | Where it lies | Open surface |
 | --- | --- | --- |
 | Gly160, the free end of the tail | outside, in the water | 144.6 Å² |
-| Residue 90, whole | inside | 16.4 Å² |
 | Residue 90, side chain alone (the sulfur and its three oxygens) | inside | 1.1 Å² |
 
 The side chain of residue 90 has about one hundredth of the open surface of Gly160. Water cannot reach it, and PtkA cannot touch it either.
