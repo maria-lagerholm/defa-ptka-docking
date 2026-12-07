@@ -143,6 +143,10 @@ Every cell does one task. The text above a cell says what it does. The text belo
 21. Run Step 10 to watch the queue. The job is finished when `squeue` shows only its heading and the message file ends with `Number of failed examples: 0`.
 22. Run Step 11 to fetch the models and score them.
 
+### Step 11b, AlphaFold 3 on its web server
+
+AlphaFold 3 is the published method that predicts a complex from the sequences ([Abramson et al., 2024](https://doi.org/10.1038/s41586-024-07487-w)). Run cell 11b.1, which writes `af3_jobs.json` with four jobs. Upload that file at [alphafoldserver.com](https://alphafoldserver.com) after signing in with a Google account, submit the four drafts and download the results as the list under 11b.2 says. Then run cells 11b.3 and 11b.4. The server cannot build the oxidised Cys90, so these jobs use the plain sequence.
+
 ### Step 12, compare
 
 23. Run Step 12. It prints one row for each job. The row gives how many models put a residue of the ATP pocket in the interface, whether the best ranked model does, how many touch Lys59, and how many put the DefA tail 156 to 160 in the pocket.
