@@ -4,3 +4,8 @@ __pycache__/
 .ipynb_checkpoints/
 .DS_Store
 boltz/
+haddock/
+af3/*.zip
+results/af3_*/*.cif
+results/af3_*/*.pdb
+results/af3_*/*.json

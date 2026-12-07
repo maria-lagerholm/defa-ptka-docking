@@ -147,6 +147,10 @@ Every cell does one task. The text above a cell says what it does. The text belo
 
 AlphaFold 3 is the published method that predicts a complex from the sequences ([Abramson et al., 2024](https://doi.org/10.1038/s41586-024-07487-w)). Run cell 11b.1, which writes `af3_jobs.json` with four jobs. Upload that file at [alphafoldserver.com](https://alphafoldserver.com) after signing in with a Google account, submit the four drafts and download the results as the list under 11b.2 says. Then run cells 11b.3 and 11b.4. The server cannot build the oxidised Cys90, so these jobs use the plain sequence.
 
+### Step 11c, HADDOCK on the cluster
+
+HADDOCK is a docking program that lets the two proteins move where they touch ([van Zundert et al., 2016](https://doi.org/10.1016/j.jmb.2015.09.014)). It runs on Arrhenius and needs the Miniforge install of Step 8. Run the cells 11c.1 to 11c.5 to install it and submit the three jobs, which take about 25 min each. Then run 11c.6 and 11c.7 to fetch and score the ten best models of each job.
+
 ### Step 12, compare
 
 23. Run Step 12. It prints one row for each job. The row gives how many models put a residue of the ATP pocket in the interface, whether the best ranked model does, how many touch Lys59, and how many put the DefA tail 156 to 160 in the pocket.

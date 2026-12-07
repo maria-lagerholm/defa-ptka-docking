@@ -1,0 +1,36 @@
+
+== results/af3_ptka_defa/fold_ptka_defa_model_0.pdb    -> ATP pocket (3 residues)
+  DefA interface: 15,17,18,19,20,21,22,23,57,74,76,109,110,111,115,116,117,138
+  PtkA interface: 7,10,12,14,87,88,90,91,94,95,96,119,131
+  ATP pocket:     10,14,88
+  Shi et al. set: 88,91,94   (only 59 and 88 of these line the nucleotide)
+  DefA->ATP pocket pairs: PRO17-ARG10; ALA18-ARG10; GLU19-ARG10; THR22-THR88; GLU76-ASN14
+
+== results/af3_ptka_defa/fold_ptka_defa_model_1.pdb    -> ATP pocket (1 residues)
+  DefA interface: 21,22,74,76,109,110,111,115,116,117,138,140
+  PtkA interface: 10,87,90,91,94,95,96,119
+  ATP pocket:     10
+  Shi et al. set: 91,94   (only 59 and 88 of these line the nucleotide)
+  DefA->ATP pocket pairs: ASP138-ARG10; VAL140-ARG10
+
+== results/af3_ptka_defa/fold_ptka_defa_model_2.pdb    -> ATP pocket (2 residues)
+  DefA interface: 17,18,20,21,22,23,57,74,76,109,110,111,115,116,117,137,138
+  PtkA interface: 8,10,87,88,90,91,94,95,96,131
+  ATP pocket:     10,88
+  Shi et al. set: 88,91,94   (only 59 and 88 of these line the nucleotide)
+  DefA->ATP pocket pairs: PRO17-ARG10; ALA18-ARG10; THR22-THR88; ARG57-ARG10; LEU137-ARG10; ASP138-ARG10
+
+== results/af3_ptka_defa/fold_ptka_defa_model_3.pdb    -> ATP pocket (2 residues)
+  DefA interface: 17,20,21,22,23,57,74,76,109,110,111,115,116,117
+  PtkA interface: 10,12,87,88,90,91,94,95,96,119,131
+  ATP pocket:     10,88
+  Shi et al. set: 88,91,94   (only 59 and 88 of these line the nucleotide)
+  DefA->ATP pocket pairs: PRO17-ARG10; THR22-THR88
+
+== results/af3_ptka_defa/fold_ptka_defa_model_4.pdb    -> activator site (5 residues)
+  DefA interface: 17,20,21,22,23,45,57,63,74,75,76,88,89,90,91,97,98,99,100,102,109,111,115,116,117,125,128,131,132,134,135,136,138,140,141,142,144,145,146,159
+  PtkA interface: 1,2,3,4,5,6,7,8,9,10,12,14,87,90,91,94,95,96,131
+  ATP pocket:     10,14
+  activator site: 1,2,3,4,5
+  Shi et al. set: 91,94   (only 59 and 88 of these line the nucleotide)
+  DefA->ATP pocket pairs: PRO17-ARG10; GLU76-ASN14; ASP138-ARG10

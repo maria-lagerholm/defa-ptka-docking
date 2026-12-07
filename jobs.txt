@@ -94,3 +94,6 @@ AlphaFold 3: af3/af3_jobs.json holds four jobs for alphafoldserver.com (plain se
 HADDOCK3 2026.12.0 on Arrhenius, job 6282535, folder defa-ptka/haddock. Three runs without given contacts (random restraints, 5000 rigid models, 200 refined):
 run_ocs90 (ocs90 shape with residue 90 as cysteine, HADDOCK has no topology for OCS), run_cys90, run_orig (AlphaFold control). Settings in haddock/.
 ClusPro, 2026-12-07: jobs 1487467 to 1487469 (without the loose ends) finished. Models in origDefA_noends_PtkA, ocs90_c1_noends_PtkA and cys90_c1_noends_PtkA.
+
+AlphaFold 3, 2026-12-07: the four jobs ran on alphafoldserver.com. The five models of each are in results/af3_*, converted to PDB by scripts/cif_to_pdb.py.
+HADDOCK, 2026-12-07: run_ocs90 finished. Its ten best refined models by HADDOCK score are in results/haddock_c1_PtkA.

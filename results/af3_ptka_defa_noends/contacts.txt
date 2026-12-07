@@ -1,0 +1,31 @@
+
+== results/af3_ptka_defa_noends/fold_ptka_defa_noends_model_0.pdb    -> substrate site (7 residues)
+  DefA interface: 39,40,41,59,60,83,91,93,120,121,146
+  PtkA interface: 13,54,55,85,86,87,97,131,133,166,167,168,194
+  ATP pocket:     55
+  substrate site: 54,55,85,86,166,167,194
+  DefA->ATP pocket pairs: TYR93-PRO55
+
+== results/af3_ptka_defa_noends/fold_ptka_defa_noends_model_1.pdb    -> substrate site (5 residues)
+  DefA interface: 38,39,40,41,59,80,83,93,100,120,121
+  PtkA interface: 55,56,85,86,131,132,133,136,166,167,169
+  ATP pocket:     55,56
+  substrate site: 55,85,86,166,167
+  DefA->ATP pocket pairs: MET38-PRO55; ASP39-PRO55; ASP39-GLY56
+
+== results/af3_ptka_defa_noends/fold_ptka_defa_noends_model_2.pdb    -> substrate site (2 residues)
+  DefA interface: 39,60,83,85,91,93,95,121,146
+  PtkA interface: 85,86,106,108,131,133,134,136,137
+  substrate site: 85,86
+
+== results/af3_ptka_defa_noends/fold_ptka_defa_noends_model_3.pdb    -> substrate site (2 residues)
+  DefA interface: 39,41,60,61,83,84,85,90,91,93,95,121,146
+  PtkA interface: 85,86,106,108,131,132,133,134,136,137,138,168,169
+  substrate site: 85,86
+
+== results/af3_ptka_defa_noends/fold_ptka_defa_noends_model_4.pdb    -> ATP pocket (1 residues)
+  DefA interface: 39,41,59,60,62,81,82,83,93,95,121
+  PtkA interface: 10,85,87,106,108,130,131,133
+  ATP pocket:     10
+  substrate site: 85
+  DefA->ATP pocket pairs: ASP62-ARG10
