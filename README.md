@@ -79,7 +79,7 @@ Residue 90 lies inside the protein.
 
 The side chain of residue 90 has about one hundredth of the open surface of Gly160. Water cannot reach it, and PtkA cannot touch it either.
 
-The script `scripts/surface.py` computes these numbers from `structures/ocs90/defa_ocs90_cluster1_dock.pdb`, and cell 2.4 of the notebook runs it. It uses the rolling ball method of [Shrake and Rupley (1973)](https://doi.org/10.1016/0022-2836%2873%2990011-9) as built into the Python package Biopython.
+The script `scripts/surface.py` computes these numbers from `structures/ocs90/defa_ocs90_cluster1_dock.pdb`, and cell 2.3 of the notebook runs it. It uses the rolling ball method of [Shrake and Rupley (1973)](https://doi.org/10.1016/0022-2836%2873%2990011-9) as built into the Python package Biopython.
 
 In the ten HDOCK models of the `ocs90` shape, residue 90 lies 5.4 to 17.5 A from the nearest PtkA atom, while a contact needs about 4 A.
 
