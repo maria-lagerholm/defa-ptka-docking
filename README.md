@@ -26,6 +26,7 @@ Every unit and special word of this page is explained here once.
 | receptor, ligand | the two partners of a docking. Here PtkA is the receptor and DefA the ligand. |
 | model | one placement of DefA on PtkA that a method proposes. Each job gives several, ranked from best to worst. |
 | contact | two atoms, one from each protein, that lie within 4 A of each other. |
+| open surface | the area of a residue that a water molecule can touch. Large for a residue on the outside, near zero for one inside. |
 | interface | all residues of the two proteins that are in contact. |
 | ATP pocket | the hollow of PtkA that holds ATP, the molecule from which the kinase takes a phosphate group. |
 | substrate site | the place on PtkA where the tyrosine tail of the next PtkA molecule lies to receive a phosphate group. |
@@ -57,7 +58,19 @@ Every unit and special word of this page is explained here once.
 
 Cys90 of DefA is oxidised to sulfonic acid in the main model, written as the residue OCS. ClusPro accepts only the 20 standard amino acids and rejects it, so ClusPro receives the copies ending in `_dock_cys90.pdb`, in which residue 90 is plain cysteine. HDOCK keeps OCS and receives the `_dock.pdb` files. Boltz-2 receives the sequence of DefA as letters and no structure. The letter at position 90 stays C, for cysteine. Three extra lines in the input file tell Boltz-2 to build the oxidised residue OCS at position 90 in place of plain cysteine.
 
-Residue 90 lies inside the protein and not on its surface. Its side chain shows 1.1 Å² of surface to the water, against 144.6 Å² for Gly160 at the end of the tail. A circle with the radius of a water molecule, 1.4 A, covers 6.2 Å², so less than one water molecule can touch the side chain. The numbers are computed from `structures/ocs90/defa_ocs90_cluster1_dock.pdb` by the method of [Shrake and Rupley (1973)](https://doi.org/10.1016/0022-2836%2873%2990011-9) in Biopython. A side chain that water cannot reach is covered by the rest of the protein, so PtkA cannot touch it. In the ten HDOCK models of the `ocs90` shape, residue 90 lies 5.4 to 17.5 A from the nearest PtkA atom, while a contact needs about 4 A.
+Residue 90 lies inside the protein and not on its surface. To test this, think of a ball the size of a water molecule that rolls over the whole protein. The area of a residue that the ball can touch is its open surface. A residue on the outside has a large open surface. A residue inside has almost none, because other residues cover it.
+
+| Residue | Where it lies | Open surface |
+| --- | --- | --- |
+| Gly160, the free end of the tail | outside, in the water | 144.6 Å² |
+| Residue 90, whole | inside | 16.4 Å² |
+| Residue 90, side chain alone (the sulfur and its three oxygens) | inside | 1.1 Å² |
+
+The side chain of residue 90 has about one hundredth of the open surface of Gly160. Water cannot reach it, and PtkA cannot touch it either.
+
+The script `scripts/surface.py` computes these numbers from `structures/ocs90/defa_ocs90_cluster1_dock.pdb`, and cell 2.4 of the notebook runs it. It uses the rolling ball method of [Shrake and Rupley (1973)](https://doi.org/10.1016/0022-2836%2873%2990011-9) as built into the Python package Biopython.
+
+In the ten HDOCK models of the `ocs90` shape, residue 90 lies 5.4 to 17.5 A from the nearest PtkA atom, while a contact needs about 4 A.
 
 ## How to run
 
