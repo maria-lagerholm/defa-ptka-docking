@@ -87,3 +87,4 @@ ptka_defa_noends, ptka_defa_ocs90_noends
 
 2026-12-07, results without the loose ends. HDOCK: the three jobs finished, models in hdock_*_noends_PtkA.
 Boltz-2: job 6278931 finished, the six prediction folders were fetched into results/boltz (models are not in git, contacts.txt of each is).
+ClusPro, 2026-12-07: jobs 1487393 (ocs90 shape) and 1487394 (cys90 shape) finished. The ten Balanced models of each are in ocs90_c1_PtkA and cys90_c1_PtkA.
