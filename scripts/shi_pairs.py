@@ -31,8 +31,6 @@ for folder in sorted(glob.glob("results/*/")) + sorted(glob.glob("results/boltz/
     if not paths:
         continue
     name = folder.replace("results/", "").rstrip("/")
-    sequence_based = name.startswith("af3_") or name.startswith("boltz/")
-    shift = 4 if ("noends" in name and sequence_based) else 0
     hits = [0] * len(PAIRS)
     any_hit = 0
     for path in paths:
@@ -41,7 +39,7 @@ for folder in sorted(glob.glob("results/*/")) + sorted(glob.glob("results/boltz/
         for i in range(len(PAIRS)):
             want_defa, want_ptka = PAIRS[i]
             for number_d, point_d in defa:
-                if number_d + shift != want_defa:
+                if number_d != want_defa:
                     continue
                 for number_p, point_p in ptka:
                     if number_p == want_ptka and close(point_d, point_p):

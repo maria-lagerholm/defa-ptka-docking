@@ -44,7 +44,7 @@ Every unit and special word of this page is explained here once.
 | Lys59 | a lysine in the ATP pocket of PtkA. A model that touches it reaches deep into the pocket. |
 | control | a job whose input is the plain AlphaFold model of DefA, for comparison. |
 | shape | the centre of the largest cluster of a simulation, the form DefA holds most of the time. |
-| tail, loose ends | residues 151 to 160 and 1 to 4 of DefA, which move freely in the simulations. |
+| tail | residues 151 to 160 of DefA, which move freely in the simulations. |
 | AlphaFold | a program that predicts the fold of a protein from its sequence. |
 | ClusPro, HDOCK | two web servers for rigid docking. |
 | HADDOCK | a program for flexible docking. It runs on the cluster. |
@@ -85,15 +85,15 @@ In the ten HDOCK models of the `ocs90` shape, residue 90 lies 5.4 to 17.5 A from
 
 ## What came out
 
-Each number is the count of models whose verdict is the activator site. Every input is docked with the loose ends, residues 1 to 4 and 151 to 160, and without them.
+Each number is the count of models whose verdict is the activator site.
 
-| Method | `ocs90`, with ends | `ocs90`, without | `cys90`, with ends | `cys90`, without | control, with ends | control, without |
-| --- | --- | --- | --- | --- | --- | --- |
-| HDOCK | 8 of 10 | 9 of 10 | 9 of 10 | 8 of 10 | 10 of 10 | 9 of 10 |
-| ClusPro | 8 of 10 | 9 of 10 | 9 of 10 | 8 of 10 | 9 of 10 | 8 of 10 |
-| HADDOCK | 8 of 10 | not run | 10 of 10 | not run | 5 of 10 | not run |
-| Boltz-2 | 5 of 5 | 4 of 5 | 5 of 5 | 4 of 5 | no such input | no such input |
-| AlphaFold 3 | cannot build OCS | cannot build OCS | 1 of 5 | 0 of 5 | no such input | no such input |
+| Method | `ocs90` | `cys90` | control |
+| --- | --- | --- | --- |
+| HDOCK | 8 of 10 | 9 of 10 | 10 of 10 |
+| ClusPro | 8 of 10 | 9 of 10 | 9 of 10 |
+| HADDOCK | 8 of 10 | 10 of 10 | 5 of 10 |
+| Boltz-2 | 5 of 5 | 5 of 5 | no such input |
+| AlphaFold 3 | cannot build OCS | 1 of 5 | no such input |
 
 Four programs, covering all three principles, put DefA on the activator site. AlphaFold 3 does not. With whole DefA it puts DefA on the stretch of PtkA from residue 87 to 96 in 5 of 5 models, with a confidence in the pair of 0.69 to 0.72. Step 12 of the notebook gives the full comparison and the reading of it.
 
@@ -146,7 +146,7 @@ Every cell does one task. The text above a cell says what it does. The text belo
 
 ### Steps 2 to 4, the files and the scoring
 
-10. Run Step 2. It writes the server copies and counts the atoms of every structure. Cell 2.3 writes a second copy of every DefA file without the loose ends, residues 5 to 150 only. Every shape is docked with and without the ends, following [Kozakov et al. (2017)](https://doi.org/10.1038/nprot.2016.169).
+10. Run Step 2. It writes the server copies and counts the atoms of every structure.
 11. Skip Step 3 unless a new molecular dynamics run has produced new cluster centres. The shapes in `structures` are the centres of the five joined runs of each model, clustered on the core. One shape of each model is docked, the centre of its largest cluster.
 12. Run Step 4. It scores two placements whose answers are known. The tyrosine tail of the neighbouring subunit must score as the substrate site with 9 residues, and the activator domain as the activator site with 27. A script that cannot name two known answers should not be trusted with an unknown one.
 

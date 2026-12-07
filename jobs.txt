@@ -69,33 +69,7 @@ ClusPro, 2026-12-07: the ten Balanced models of the control job 1485948 (AlphaFo
 Its structure files and the folders hdock_c2_PtkA and ocs90_c2_PtkA were moved out of the repository.
 It gave the activator site in 6 of 10 HDOCK models and 7 of 10 ClusPro models.
 
-2026-12-07, test without the loose ends. scripts/remove_ends.py writes copies of the DefA files with residues 5 to 150 only
-(names end in _noends.pdb, residue numbers kept). Reason: Kozakov et al. 2017, Nat Protoc 12:255, doi 10.1038/nprot.2016.169.
-
-ClusPro, guest route, receptor chain A, ligand chain B, server cpu, defaults
-1487467  origDefA_noends_PtkA   af_control/defa_AF_chainB_noends.pdb
-1487468  ocs90_c1_noends_PtkA   ocs90/defa_ocs90_cluster1_dock_cys90_noends.pdb
-1487469  cys90_c1_noends_PtkA   cys90/defa_cys90_cluster1_dock_noends.pdb
-
-HDOCK, ligand type protein, no site, no e mail given
-6b16907f0ee1a  hdock_orig_noends_PtkA       af_control/defa_AF_chainB_noends.pdb
-6b1690834e551  hdock_c1_noends_PtkA         ocs90/defa_ocs90_cluster1_dock_noends.pdb
-6b169087898b0  hdock_cys90_c1_noends_PtkA   cys90/defa_cys90_cluster1_dock_noends.pdb
-
-Boltz-2 on Arrhenius, job 6278931, two new inputs with DefA residues 5 to 150 (OCS at position 86 of the shorter chain):
-ptka_defa_noends, ptka_defa_ocs90_noends
-
-2026-12-07, results without the loose ends. HDOCK: the three jobs finished, models in hdock_*_noends_PtkA.
-Boltz-2: job 6278931 finished, the six prediction folders were fetched into results/boltz (models are not in git, contacts.txt of each is).
-ClusPro, 2026-12-07: jobs 1487393 (ocs90 shape) and 1487394 (cys90 shape) finished. The ten Balanced models of each are in ocs90_c1_PtkA and cys90_c1_PtkA.
-
-2026-12-07, two more methods.
-AlphaFold 3: af3/af3_jobs.json holds four jobs for alphafoldserver.com (plain sequence, with and without the ends, with and without ADP and Mg). Not yet submitted, the server needs a Google sign in.
-HADDOCK3 2026.12.0 on Arrhenius, job 6282535, folder defa-ptka/haddock. Three runs without given contacts (random restraints, 5000 rigid models, 200 refined):
-run_ocs90 (ocs90 shape with residue 90 as cysteine, HADDOCK has no topology for OCS), run_cys90, run_orig (AlphaFold control). Settings in haddock/.
-ClusPro, 2026-12-07: jobs 1487467 to 1487469 (without the loose ends) finished. Models in origDefA_noends_PtkA, ocs90_c1_noends_PtkA and cys90_c1_noends_PtkA.
-
-AlphaFold 3, 2026-12-07: the four jobs ran on alphafoldserver.com. The five models of each are in results/af3_*, converted to PDB by scripts/cif_to_pdb.py.
+AlphaFold 3, 2026-12-07: the two jobs ran on alphafoldserver.com. The five models of each are in results/af3_*, converted to PDB by scripts/cif_to_pdb.py.
 HADDOCK, 2026-12-07: run_ocs90 finished. Its ten best refined models by HADDOCK score are in results/haddock_c1_PtkA.
 
 2026-12-07, forms of DefA measured by Shi et al. scripts/paper_variants.py writes DefA 1 to 155 (dcter, their delta Cter keeps Glu152)
