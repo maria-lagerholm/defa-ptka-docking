@@ -39,8 +39,6 @@ for folder in sys.argv[1:]:
     if not os.path.exists(path):
         continue
     job = os.path.basename(folder)
-    if "dcter" in job or "mini" in job:
-        continue
     models_of.setdefault(method_of(job), []).extend(read_models(path))
 
 often = {}

@@ -9,3 +9,7 @@ af3/*.zip
 results/af3_*/*.cif
 results/af3_*/*.pdb
 results/af3_*/*.json
+upload/
+upload_hdock/
+*.zip
+results/controls/

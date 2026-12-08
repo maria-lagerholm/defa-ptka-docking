@@ -1,87 +1,29 @@
-Docking jobs submitted 2026-11-30
+Docking jobs whose models are in results. PtkA is structures/ptka/ptka_AF_chainA.pdb in every job.
 
-ClusPro, cluspro.bu.edu, guest route (jobs are public), receptor ptka/ptka_AF_chainA.pdb chain A, ligand chain B, defaults
-1485948  origDefA_PtkA   af_control/defa_AF_chainB.pdb
-1485949  ocs90_c1_PtkA   ocs90/defa_ocs90_cluster1_dock.pdb
-1485950  ocs90_c2_PtkA   ocs90/defa_ocs90_cluster2_dock.pdb
-1485951  ocs90_c3_PtkA   ocs90/defa_ocs90_cluster3_dock.pdb
-1485952  cys90_c1_PtkA   cys90/defa_cys90_cluster1_dock.pdb
-1485953  cys90_c2_PtkA   cys90/defa_cys90_cluster2_dock.pdb
-1485954  cys90_c3_PtkA   cys90/defa_cys90_cluster3_dock.pdb
+The two DefA shapes are the centres of cluster 1 of the five joined runs of each model
+(core backbone, residues 5 to 62 and 68 to 150, gromos, 0.15 nm, 2001 frames).
+ocs90: cluster 1 holds 1824 frames, its centre is the frame of ocs90_r5 at 55.46 ns.
+cys90p: one cluster holds all 2001 frames.
+The control is the AlphaFold model of DefA, structures/af_control/defa_AF_chainB.pdb.
 
-HDOCK, http://hdock.phys.hust.edu.cn/data/<id>, same receptor, defaults, no e mail given
-6b0de85667400  hdock_orig_PtkA  af_control/defa_AF_chainB.pdb
-6b0de8644616a  hdock_c1_PtkA    ocs90/defa_ocs90_cluster1_dock.pdb
-6b0de86dd87aa  hdock_c2_PtkA    ocs90/defa_ocs90_cluster2_dock.pdb
-6b0de876e1ba6  hdock_c3_PtkA    ocs90/defa_ocs90_cluster3_dock.pdb
+ClusPro, cluspro.bu.edu, guest route (jobs are public), receptor chain A, ligand chain B, server cpu, defaults.
+The server accepts only the 20 standard amino acids, so the ocs90 shape goes in with plain cysteine at position 90.
+1485948  2026-11-30  origDefA_PtkA   af_control/defa_AF_chainB.pdb
+1487393  2026-12-07  ocs90_c1_PtkA   ocs90/defa_ocs90_cluster1_dock_cys90.pdb
+1487721  2026-12-08  cys90p_c1_PtkA  cys90p/defa_cys90p_cluster1_dock.pdb
+The ten Balanced models of each job are in the folder of that name.
 
-ClusPro, 2026-12-01: the three ocs90 jobs 1485949 to 1485951 ended with "error on local system" (the server accepts only the 20 standard amino acids).
-Resubmitted with the copies in which residue 90 is plain cysteine:
-1486044  ocs90_c1_PtkA_asCys  ocs90/defa_ocs90_cluster1_dock_cys90.pdb
-1486045  ocs90_c2_PtkA_asCys  ocs90/defa_ocs90_cluster2_dock_cys90.pdb
-1486046  ocs90_c3_PtkA_asCys  ocs90/defa_ocs90_cluster3_dock_cys90.pdb
+HDOCK, http://hdock.phys.hust.edu.cn/data/<id>, ligand type protein, no site, no e mail given.
+6b0de85667400  2026-11-30  hdock_orig_PtkA       af_control/defa_AF_chainB.pdb
+6b1668cb6fe39  2026-12-07  hdock_c1_PtkA         ocs90/defa_ocs90_cluster1_dock.pdb
+6b17d0ee8b5ad  2026-12-08  hdock_cys90p_c1_PtkA  cys90p/defa_cys90p_cluster1_dock.pdb
+The ten top ranked models of each job are in the folder of that name.
 
-HDOCK, 2026-12-01: all four jobs finished; ten models of each are in the folders hdock_*_PtkA, scores in contacts.txt there.
+HADDOCK, Arrhenius, settings of cell 11c.3.
+6282535  2026-12-07  run_ocs90 and run_orig  haddock_c1_PtkA and haddock_orig_PtkA
+6344082  2026-12-08  run_cys90p              haddock_cys90p_c1_PtkA
+The ten best refined models by HADDOCK score of each run are in the folder named.
 
-HDOCK, 2026-12-01, cys90 cluster representatives:
-6b0eb0be6a8e4  hdock_cys90_c1_PtkA  cys90/defa_cys90_cluster1_dock.pdb
-6b0eb0c7760e0  hdock_cys90_c2_PtkA  cys90/defa_cys90_cluster2_dock.pdb
-6b0eb0d090100  hdock_cys90_c3_PtkA  cys90/defa_cys90_cluster3_dock.pdb
+Boltz-2, Arrhenius, job 6278931 of 2026-12-07, the four inputs of cell 9.3. Scores in results/boltz/*/contacts.txt.
 
-2026-12-06, new ocs90 shapes. The three ocs90 runs were joined and clustered on the core backbone
-(residues 5 to 62 and 68 to 150, gromos, 0.15 nm). The centres are frames of ocs90_r3 at 21.98 ns (cluster 1,
-1054 of 1201 frames), of ocs90_r2 at 168.98 ns (cluster 2, 126 frames) and of ocs90_r3 at 82.98 ns (cluster 3, 21 frames).
-The earlier ocs90 jobs used the centres of the first run alone, and their results are removed.
-
-ClusPro, guest route, receptor chain A, ligand chain B, server cpu, defaults
-1487260  ocs90_c1_PtkA_asCys  ocs90/defa_ocs90_cluster1_dock_cys90.pdb
-1487261  ocs90_c2_PtkA_asCys  ocs90/defa_ocs90_cluster2_dock_cys90.pdb
-1487262  ocs90_c3_PtkA_asCys  ocs90/defa_ocs90_cluster3_dock_cys90.pdb
-
-HDOCK, http://hdock.phys.hust.edu.cn/data/<id>, ligand type protein, no site, no e mail given
-6b15b608e6324  hdock_c1_PtkA  ocs90/defa_ocs90_cluster1_dock.pdb
-6b15b616123cc  hdock_c2_PtkA  ocs90/defa_ocs90_cluster2_dock.pdb
-6b15b61f0eb2f  hdock_c3_PtkA  ocs90/defa_ocs90_cluster3_dock.pdb
-
-HDOCK, 2026-12-06: the three jobs finished the same evening. Ten models of each are in hdock_c1_PtkA to hdock_c3_PtkA, scores in contacts.txt there.
-ClusPro, 2026-12-06: jobs 1487260 and 1487262 finished the same evening. The ten Balanced models of each are in ocs90_c1_PtkA and ocs90_c3_PtkA. Job 1487261 was still running at 22:15.
-
-2026-12-07, shapes from five runs of each model. The five runs of a model were joined and clustered on the core backbone
-(residues 5 to 62 and 68 to 150, gromos, 0.15 nm, 2001 frames).
-ocs90: cluster 1 holds 1824 frames, its centre is the frame of ocs90_r5 at 55.46 ns. Cluster 2 holds 164 frames, all of ocs90_r2,
-its centre is the frame of ocs90_r2 at 168.99 ns, the same file as cluster 2 of 2026-12-06. Clusters 3 to 6 hold 13 frames and are not docked.
-cys90: one cluster holds all 2001 frames, its centre is the frame of cys90_r5 at 94.46 ns.
-The results for the centres of 2026-12-06 that no longer apply (ocs90 shapes 1 and 3) were moved out of the repository.
-
-ClusPro, 2026-12-07: job 1487261 (ocs90 shape 2) finished. The ten Balanced models are in ocs90_c2_PtkA.
-
-ClusPro, guest route, receptor chain A, ligand chain B, server cpu, defaults
-1487393  ocs90_c1_PtkA_asCys  ocs90/defa_ocs90_cluster1_dock_cys90.pdb
-1487394  cys90_c1_PtkA        cys90/defa_cys90_cluster1_dock.pdb
-
-HDOCK, http://hdock.phys.hust.edu.cn/data/<id>, ligand type protein, no site, no e mail given
-6b1668cb6fe39  hdock_c1_PtkA        ocs90/defa_ocs90_cluster1_dock.pdb
-6b1668cf927df  hdock_cys90_c1_PtkA  cys90/defa_cys90_cluster1_dock.pdb
-
-ClusPro, 2026-12-07: the ten Balanced models of the control job 1485948 (AlphaFold DefA) were fetched into origDefA_PtkA.
-
-2026-12-07, decision: the rare second shape of ocs90 (cluster 2, 164 frames, ocs90_r2 only) is not part of the docking.
-Its structure files and the folders hdock_c2_PtkA and ocs90_c2_PtkA were moved out of the repository.
-It gave the activator site in 6 of 10 HDOCK models and 7 of 10 ClusPro models.
-
-AlphaFold 3, 2026-12-07: the two jobs ran on alphafoldserver.com. The five models of each are in results/af3_*, converted to PDB by scripts/cif_to_pdb.py.
-HADDOCK, 2026-12-07: run_ocs90 finished. Its ten best refined models by HADDOCK score are in results/haddock_c1_PtkA.
-
-2026-12-07, forms of DefA measured by Shi et al. scripts/paper_variants.py writes DefA 1 to 155 (dcter, their delta Cter keeps Glu152)
-and DefA 59 to 155 (mini), from the ocs90 shape and from the AlphaFold control. Both bind PtkA in their yeast two hybrid and neither inhibits it.
-scripts/shi_pairs.py tests every model for the four contacts the paper names (DefA E152 to PtkA T88 and T91, DefA Y150 to PtkA T19 and F94).
-No model of any method holds one of them.
-
-HDOCK, ligand type protein, no site, no e mail given
-6b16af190a6ed  hdock_ocs90_dcter_PtkA  paper_variants/defa_ocs90_dcter.pdb
-6b16af1d3bbbb  hdock_ocs90_mini_PtkA   paper_variants/defa_ocs90_mini.pdb
-6b16af21d8b46  hdock_orig_dcter_PtkA   paper_variants/defa_orig_dcter.pdb
-6b16af258dd9b  hdock_orig_mini_PtkA    paper_variants/defa_orig_mini.pdb
-HADDOCK, 2026-12-07: job 6282535 finished all three runs. The ten best refined models of each are in
-haddock_c1_PtkA, haddock_cys90_c1_PtkA and haddock_orig_PtkA.
-HDOCK, 2026-12-07: the four jobs of the shortened forms finished. Both forms still take the activator site.
+AlphaFold 3, alphafoldserver.com, 2026-12-07, the two jobs of af3/af3_jobs.json. Scores in results/af3_*/contacts.txt.

@@ -17,7 +17,7 @@ The five rest on three principles. A site found under all three is not the produ
 | Path | What it holds |
 | --- | --- |
 | `defa_ptka_docking.ipynb` | every step as cells with one task in each |
-| `structures` | PtkA, the DefA control and the cluster representatives |
+| `structures` | PtkA, the DefA control and the two docked shapes, `ocs90` and `cys90p` |
 | `results` | the models of each docking job, with their scores in `contacts.txt` |
 | `af3` | the job file `af3_jobs.json` for the AlphaFold Server |
 | `scripts` | the Python helpers the steps call |
@@ -26,7 +26,7 @@ The five rest on three principles. A site found under all three is not the produ
 
 ## The sulfonated cysteine
 
-Cys90 is oxidised to sulfonic acid in the `ocs90` model, the residue OCS. ClusPro and HADDOCK have no parameters for it and receive the `_dock_cys90.pdb` copies, in which residue 90 is plain cysteine. HDOCK keeps OCS. Boltz-2 builds it from a line in its input. AlphaFold 3 cannot build it and runs the plain sequence.
+Two shapes of iron free DefA are docked. Both come from the [molecular dynamics repository](https://github.com/maria-lagerholm/defa-ptka-md), where they differ in the oxidation of Cys90 alone. In `cys90p` Cys90 is unchanged. In `ocs90` it is oxidised to sulfonic acid, the residue OCS. ClusPro and HADDOCK have no parameters for it and receive the `_dock_cys90.pdb` copies, in which residue 90 is plain cysteine. HDOCK keeps OCS. Boltz-2 builds it from a line in its input. AlphaFold 3 cannot build it and runs the plain sequence.
 
 The substitution does not touch the interface. The side chain of residue 90 has an open surface of 1.1 Å², against 144.6 Å² for Gly160 at the free end of the tail, and in the ten HDOCK models of the `ocs90` shape it lies 5.4 to 17.5 A from the nearest PtkA atom, where a contact needs about 4 A.
 
@@ -34,19 +34,19 @@ The substitution does not touch the interface. The side chain of residue 90 has 
 
 Each number is the count of models whose verdict is the activator site.
 
-| Method | `ocs90` | `cys90` | control |
+| Method | `ocs90` | `cys90p` | control |
 | --- | --- | --- | --- |
 | HDOCK | 8 of 10 | 9 of 10 | 10 of 10 |
 | ClusPro | 8 of 10 | 9 of 10 | 9 of 10 |
-| HADDOCK | 8 of 10 | 10 of 10 | 5 of 10 |
+| HADDOCK | 8 of 10 | 9 of 10 | 5 of 10 |
 | Boltz-2 | 5 of 5 | 5 of 5 | no such input |
 | AlphaFold 3 | cannot build OCS | 1 of 5 | no such input |
 
 Four programs, covering all three principles, give the verdict activator site. AlphaFold 3 does not.
 
-The four do not agree on a placement. The verdict fires when a model touches any residue of a broad region, and no PtkA residue lies in the interface of three of the four methods. HDOCK and HADDOCK share residues 217, 222 and 228; ClusPro and Boltz-2 share 1, 3, 4 and 7; the two pairs share nothing. Cell 12.4 of the notebook gives the lists.
+The four do not agree on a placement. The verdict fires when a model touches any residue of a broad region, and no PtkA residue lies in the interface of three of the four methods. HDOCK and HADDOCK share residues 214, 217, 222 and 228. ClusPro and Boltz-2 share residues 1 to 7. The two pairs share nothing. Cell 12.4 of the notebook gives the lists.
 
-AlphaFold 3 does not place DefA there. With whole DefA it puts DefA on PtkA 87 to 96 in 5 of 5 models, with a confidence in the pair of 0.69 to 0.72. Step 12 of the notebook gives the full comparison and the reading of it.
+AlphaFold 3 does not place DefA there. It puts DefA on PtkA 87 to 96 in 5 of 5 models, with a confidence in the pair of 0.69 to 0.72. Step 12 of the notebook gives the full comparison and the reading of it.
 
 ## How to run
 

@@ -21,7 +21,7 @@ import sys
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HERE = sys.argv[1] if len(sys.argv) > 1 else os.path.join(REPO, "structures")
-MODELS = ["ocs90", "cys90", "hie136"]
+MODELS = ["ocs90", "cys90p"]
 HIS = {"HISE", "HISD", "HISH", "HSE", "HSD", "HSP"}
 
 
