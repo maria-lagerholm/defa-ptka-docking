@@ -1,3 +1,11 @@
+"""Look for the four DefA to PtkA contacts that Shi et al. 2024 name.
+
+They are Glu152 of DefA to Thr88 and to Thr91 of PtkA, and Tyr150 of DefA to
+Thr19 and to Phe94 of PtkA. The atom selection matches contacts.py: every
+heavy atom of ATOM and HETATM records, hydrogens left out, 4.0 A limit.
+
+Use: python3 shi_pairs.py
+"""
 import glob
 import os
 import sys
@@ -10,7 +18,10 @@ def read(path):
     ptka = []
     defa = []
     for line in open(path):
-        if not line.startswith("ATOM"):
+        if not line.startswith(("ATOM", "HETATM")):
+            continue
+        element = line[76:78].strip() or line[12:16].strip()[0]
+        if element == "H":
             continue
         chain = line[21]
         number = int(line[22:26])

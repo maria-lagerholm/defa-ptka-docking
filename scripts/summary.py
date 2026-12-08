@@ -9,6 +9,10 @@ nucleotide, so Lys59 marks a deep pose.
 The models are ranked by the number in the file name, so model.000.00,
 model_1 and *_model_0 are each read as the best of their folder.
 
+The rows are recalculated from the model files every time. The stored
+contacts.txt of a folder is not read here. A folder without model files stops
+the script rather than giving it an empty row.
+
 Use: python3 summary.py FOLDER [FOLDER ...]
 """
 import os
@@ -40,7 +44,9 @@ def models(folder):
 def score(folder):
     files = models(folder)
     if not files:
-        return None
+        raise RuntimeError(
+            "no model files in " + folder +
+            ". The AlphaFold 3 folders hold .cif files until Step 11b.4 converts them.")
     result = subprocess.run([sys.executable, CONTACTS] + files,
                             capture_output=True, text=True)
     blocks = []
@@ -56,8 +62,6 @@ def score(folder):
 
 def row(folder):
     blocks = score(folder)
-    if blocks is None:
-        return "%-22s no models" % os.path.basename(folder.rstrip("/"))
     in_pocket = 0
     lys59 = 0
     tail = 0

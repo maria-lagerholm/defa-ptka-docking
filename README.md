@@ -18,7 +18,7 @@ The five rest on three principles. A site found under all three is not the produ
 | --- | --- |
 | `defa_ptka_docking.ipynb` | every step as cells with one task in each |
 | `structures` | PtkA, the DefA control and the two docked shapes, `ocs90` and `cys90p` |
-| `results` | the models of each docking job, with their scores in `contacts.txt` |
+| `results` | the models of each docking job, with their scores in `contacts.txt`. The AlphaFold 3 models are the `.cif` files the server wrote, which Step 11b.4 converts |
 | `af3` | the job file `af3_jobs.json` for the AlphaFold Server |
 | `scripts` | the Python helpers the steps call |
 | `jobs.txt` | which job was submitted where, and when |
@@ -44,9 +44,11 @@ Each number is the count of models whose verdict is the activator site.
 
 Four programs, covering all three principles, give the verdict activator site. AlphaFold 3 does not.
 
-The four do not agree on a placement. The verdict fires when a model touches any residue of a broad region, and no PtkA residue lies in the interface of three of the four methods. HDOCK and HADDOCK share residues 214, 217, 222 and 228. ClusPro and Boltz-2 share residues 1 to 7. The two pairs share nothing. Cell 12.4 of the notebook gives the lists.
+The four do not agree on a placement. The verdict names the region of PtkA with the largest number of contacted residues, so a model counted as activator site may touch only a few of them. No PtkA residue reaches half the models of three of the four methods. HDOCK and HADDOCK share residues 214, 217, 222 and 228. ClusPro and Boltz-2 share residues 1 to 7. The two pairs share nothing. Cell 12.4 of the notebook gives the lists and says what the half threshold leaves out.
 
-AlphaFold 3 does not place DefA there. It puts DefA on PtkA 87 to 96 in 5 of 5 models, with a confidence in the pair of 0.69 to 0.72. Step 12 of the notebook gives the full comparison and the reading of it.
+AlphaFold 3 does not place DefA there. It puts DefA on PtkA 87 to 96 in 5 of 5 models, with a confidence in the pair of 0.69 to 0.72, and of 0.78 to 0.81 when ADP and Mg are added. The [AlphaFold 3 documentation](https://github.com/google-deepmind/alphafold3/blob/main/docs/output.md) calls 0.6 to 0.8 "a gray zone where predictions could be correct or incorrect," so neither run is a confident prediction.
+
+Neither site is settled. Both rest on calculation. The PtkA residues that Shi et al. name come from their own docking, and the DefA mutations they measured show that binding is lost without showing where the partner sat. Step 12 of the notebook gives the full comparison and the reading of it.
 
 ## How to run
 
