@@ -24,6 +24,6 @@ HADDOCK, Arrhenius, settings of cell 11c.3.
 6344082  2026-12-08  run_cys90p              haddock_cys90p_c1_PtkA
 The ten best refined models by HADDOCK score of each run are in the folder named.
 
-Boltz-2, Arrhenius, job 6278931 of 2026-12-07, the four inputs of cell 9.3. Scores in results/boltz/*/contacts.txt.
+Boltz-2, Arrhenius, job 5534924 of 2026-11-20, the four inputs of cell 9.3. Scores in results/boltz/*/contacts.txt.
 
 AlphaFold 3, alphafoldserver.com, 2026-12-07, the two jobs of af3/af3_jobs.json. Scores in results/af3_*/contacts.txt.
