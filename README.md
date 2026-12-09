@@ -26,9 +26,11 @@ The five rest on three principles. A site found under all three is not the produ
 
 ## The sulfonated cysteine
 
-Two shapes of iron free DefA are docked. Both come from the [molecular dynamics repository](https://github.com/maria-lagerholm/defa-ptka-md), where they differ in the oxidation of Cys90 alone. In `cys90p` Cys90 is unchanged. In `ocs90` it is oxidised to sulfonic acid, the residue OCS. ClusPro and HADDOCK have no parameters for it and receive the `_dock_cys90.pdb` copies, in which residue 90 is plain cysteine. HDOCK keeps OCS. Boltz-2 builds it from a line in its input. AlphaFold 3 cannot build it and runs the plain sequence.
+Two shapes of iron free DefA are docked. Both come from the [molecular dynamics repository](https://github.com/maria-lagerholm/defa-ptka-md), where they differ in the oxidation of Cys90 alone. In `cys90p` Cys90 is unchanged. In `ocs90` it is oxidised to sulfonic acid, the residue OCS. ClusPro and HADDOCK have no parameters for it and receive the `_dock_cys90.pdb` copies, in which residue 90 is plain cysteine. HDOCK keeps OCS. AlphaFold 3 cannot build it and runs the plain sequence.
 
-The substitution does not touch the interface. The side chain of residue 90 has an open surface of 1.1 Å², against 144.6 Å² for Gly160 at the free end of the tail, and in the ten HDOCK models of the `ocs90` shape it lies 5.4 to 17.5 A from the nearest PtkA atom, where a contact needs about 4 A.
+Boltz-2 was asked to build it from a modification line, and it returned the residue without OD2. The chemical dictionary of OCS marks that oxygen as a leaving atom, and Boltz-2 drops leaving atoms when it builds a modified residue into a chain. Both oxidised Boltz-2 jobs therefore model a sulfinate, one oxygen short. They still show where Boltz-2 puts DefA, and they say nothing about the oxidation. Step 11.4 of the notebook measures this. The input has not been corrected and the jobs have not been rerun.
+
+How close residue 90 comes to PtkA depends on the method. In the ten HDOCK models of the `ocs90` shape it lies 5.4 to 17.5 A from the nearest PtkA atom, and its oxygens 8.0 to 19.2 A, where a contact needs about 4 A. In the ClusPro and HADDOCK models it comes within 3.1 A and 4.9 A, so there the swapped residue sits at the edge of the interface. The side chain of residue 90 has an open surface of 1.1 Å², against 144.6 Å² for Gly160 at the free end of the tail.
 
 ## What came out
 

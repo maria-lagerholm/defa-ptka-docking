@@ -25,5 +25,8 @@ HADDOCK, Arrhenius, settings of cell 11c.3.
 The ten best refined models by HADDOCK score of each run are in the folder named.
 
 Boltz-2, Arrhenius, job 5534924 of 2026-11-20, the four inputs of cell 9.3. Scores in results/boltz/*/contacts.txt.
+The two ocs90 inputs did not give the intended residue. Boltz-2 returned OCS without OD2 in all ten models,
+because the chemical dictionary marks that oxygen as a leaving atom and Boltz-2 drops leaving atoms when it
+builds a modified residue into a chain. Cell 11.4 measures it. The inputs are not corrected and not rerun.
 
 AlphaFold 3, alphafoldserver.com, 2026-12-07, the two jobs of af3/af3_jobs.json. Scores in results/af3_*/contacts.txt.
