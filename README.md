@@ -30,7 +30,7 @@ Two shapes of iron free DefA are docked. Both come from the [molecular dynamics 
 
 Boltz-2 was asked to build it from a modification line, and it returned the residue without OD2. The chemical dictionary of OCS marks that oxygen as a leaving atom, and Boltz-2 drops leaving atoms when it builds a modified residue into a chain. Both oxidised Boltz-2 jobs therefore model a sulfinate, one oxygen short. They still show where Boltz-2 puts DefA, and they say nothing about the oxidation. Step 11.4 of the notebook measures this. The input has not been corrected and the jobs have not been rerun.
 
-How close residue 90 comes to PtkA depends on the method. In the ten HDOCK models of the `ocs90` shape it lies 5.4 to 17.5 A from the nearest PtkA atom, and its oxygens 8.0 to 19.2 A, where a contact needs about 4 A. In the ClusPro and HADDOCK models it comes within 3.1 A and 4.9 A, so there the swapped residue sits at the edge of the interface. The side chain of residue 90 has an open surface of 1.1 Å², against 144.6 Å² for Gly160 at the free end of the tail.
+How close residue 90 comes to PtkA depends on the method, where a contact needs 4 A. In the ten HDOCK models of the `ocs90` shape it never reaches that, lying 5.4 to 17.5 A away, and its oxygens 8.0 to 19.2 A. In the ten HADDOCK models it never reaches it either, the closest being 4.9 A. In the ClusPro models it does in 5 of 10, coming as close as 3.1 A, and in each oxidised Boltz-2 job in 2 of 5. No sulfonate oxygen touches PtkA in any of the 20 models that carry one. The side chain of residue 90 has an open surface of 1.1 Å², against 144.6 Å² for Gly160 at the free end of the tail. Cell 2.3 of the notebook gives the table.
 
 ## What came out
 
