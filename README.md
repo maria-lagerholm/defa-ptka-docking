@@ -30,7 +30,7 @@ Two shapes of iron free DefA are docked. Both come from the [molecular dynamics 
 
 Boltz-2 was asked to build it from a modification line, and it returned the residue without OD2. The chemical dictionary of OCS marks that oxygen as a leaving atom, and Boltz-2 drops leaving atoms when it builds a modified residue into a chain. Both oxidised Boltz-2 jobs therefore model a sulfinate, one oxygen short. They still show where Boltz-2 puts DefA, and they say nothing about the oxidation. Step 11.4 of the notebook measures this. The input has not been corrected and the jobs have not been rerun.
 
-How close residue 90 comes to PtkA depends on the method, where a contact needs 4 A. In the ten HDOCK models of the `ocs90` shape it never reaches that, lying 5.4 to 17.5 A away, and its oxygens 8.0 to 19.2 A. In the ten HADDOCK models it never reaches it either, the closest being 4.9 A. In the ClusPro models it does in 5 of 10, coming as close as 3.1 A, and in each oxidised Boltz-2 job in 2 of 5. No sulfonate oxygen touches PtkA in any of the 20 models that carry one. The side chain of residue 90 has an open surface of 1.1 Å², against 144.6 Å² for Gly160 at the free end of the tail. Cell 2.3 of the notebook gives the table.
+How close residue 90 comes to PtkA depends on the method, where a contact needs 4 A. In the ten HDOCK models of the `ocs90` shape it never reaches that, lying 5.9 to 20.3 A away, and its oxygens 8.1 to 20.3 A. In the ten HADDOCK models the closest is 4.5 A and in the ten ClusPro models 4.4 A, so it reaches no interface there either. It does in each oxidised Boltz-2 job, in 2 of 5 models. No sulfonate oxygen touches PtkA in any of the 20 models that carry one. The side chain of residue 90 has an open surface of 7.5 Å², against 144.6 Å² for Gly160 at the free end of the tail. Cell 2.3 of the notebook gives the table.
 
 ## What came out
 
@@ -38,15 +38,15 @@ Each number is the count of models whose verdict is the activator site.
 
 | Method | `ocs90` | `cys90p` | control |
 | --- | --- | --- | --- |
-| HDOCK | 8 of 10 | 9 of 10 | 10 of 10 |
-| ClusPro | 8 of 10 | 9 of 10 | 9 of 10 |
+| HDOCK | 7 of 10 | 9 of 10 | 10 of 10 |
+| ClusPro | 5 of 10 | 9 of 10 | 9 of 10 |
 | HADDOCK | 8 of 10 | 9 of 10 | 5 of 10 |
 | Boltz-2 | 5 of 5 | 5 of 5 | no such input |
 | AlphaFold 3 | cannot build OCS | 1 of 5 | no such input |
 
-Four programs, covering all three principles, give the verdict activator site. AlphaFold 3 does not.
+Four programs, covering all three principles, give the verdict activator site in most models. The one exception is ClusPro on the `ocs90` shape, where half the models give it. AlphaFold 3 names another site.
 
-The four do not agree on a placement. The verdict names the region of PtkA with the largest number of contacted residues, so a model counted as activator site may touch only a few of them. No PtkA residue reaches half the models of three of the four methods. HDOCK and HADDOCK share residues 214, 217, 222 and 228. ClusPro and Boltz-2 share residues 1 to 7. The two pairs share nothing. Cell 12.4 of the notebook gives the lists and says what the half threshold leaves out.
+The four do not agree on a placement. The verdict names the region of PtkA with the largest number of contacted residues, so a model counted as activator site may touch only a few of them. No PtkA residue reaches half the models of three of the four methods. HDOCK and HADDOCK share residues 38, 217, 222 and 228. ClusPro and Boltz-2 share residues 1 to 4, 6 and 7. The two pairs share nothing. Cell 12.4 of the notebook gives the lists and says what the half threshold leaves out.
 
 AlphaFold 3 does not place DefA there. It puts DefA on PtkA 87 to 96 in 5 of 5 models, with a confidence in the pair of 0.69 to 0.72, and of 0.78 to 0.81 when ADP and Mg are added. The [AlphaFold 3 documentation](https://github.com/google-deepmind/alphafold3/blob/main/docs/output.md) calls 0.6 to 0.8 "a gray zone where predictions could be correct or incorrect," so neither run is a confident prediction.
 

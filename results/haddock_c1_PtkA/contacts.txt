@@ -1,59 +1,56 @@
 
 == results/haddock_c1_PtkA/model_1.pdb    -> activator site (10 residues)
-  DefA interface: 10,12,15,16,17,18,19,20,57,76,85,101,138,140,141,143,144,145,146,147,149
-  PtkA interface: 35,38,39,41,42,187,192,208,209,210,211,212,214,217,222,223,225,226,227,228
-  activator site: 35,187,192,209,210,211,212,214,217,225
+  DefA interface: 2,3,5,8,9,10,37,39,40,41,42,43,44,62,63,64,65,66,67,87,125,152,155,158
+  PtkA interface: 28,35,192,209,210,212,217,218,219,221,222,223,225,226,227,228
+  activator site: 28,35,192,209,210,212,217,219,221,225
   Tyr cluster:    225,227,228
 
-== results/haddock_c1_PtkA/model_10.pdb    -> activator site (2 residues)
-  DefA interface: 9,83,93,94,95,96,101,143,144,145,146,147,149,150,151,152,154
-  PtkA interface: 221,225,229,231,232,233,235,236,237
-  activator site: 221,225
-  Tyr cluster:    225
+== results/haddock_c1_PtkA/model_10.pdb    -> activator site (1 residues)
+  DefA interface: 63,64,66,67,84,85,86,87,123,124,125,126,155,156,157,158,159,160
+  PtkA interface: 4,7,96,98,99,107,108,113,130,131,142,143,146,149,150
+  activator site: 4
 
-== results/haddock_c1_PtkA/model_2.pdb    -> activator site (7 residues)
-  DefA interface: 41,42,43,63,64,65,66,67,84,85,86,104,123,124,125,126,156,158,159,160
-  PtkA interface: 28,31,33,34,192,199,214,218,221,222,223,225,226,227,228
-  activator site: 28,31,192,199,214,221,225
-  Tyr cluster:    225,227,228
+== results/haddock_c1_PtkA/model_2.pdb    -> activator site (2 residues)
+  DefA interface: 3,6,37,40,41,42,43,87,88,89,91,95,97,152,155,158,160
+  PtkA interface: 22,27,31,33,34,38,225,228,229,231,232,233,235
+  activator site: 31,225
+  Tyr cluster:    225,228
 
-== results/haddock_c1_PtkA/model_3.pdb    -> OTHER SITE
-  DefA interface: 39,40,42,43,44,45,62,63,64,66,67,69,89,97,116,117,118,119,121,125
-  PtkA interface: 9,12,13,20,22,23,24,119,231,234,235,236,237
-
-== results/haddock_c1_PtkA/model_4.pdb    -> activator site (8 residues)
-  DefA interface: 8,37,40,41,42,43,63,87,93,94,95,96,97,125,152,155,156
-  PtkA interface: 31,32,33,34,35,38,41,42,73,199,208,210,211,212,214,226,228
-  activator site: 31,32,35,199,210,211,212,214
+== results/haddock_c1_PtkA/model_3.pdb    -> Tyr cluster (1 residues)
+  DefA interface: 1,2,27,30,33,34,36,37,38,40,43,62,66,67,68,69,113,114
+  PtkA interface: 21,22,27,30,33,38,72,73,74,76,121,122,228,230,232,234
   Tyr cluster:    228
 
+== results/haddock_c1_PtkA/model_4.pdb    -> activator site (8 residues)
+  DefA interface: 36,37,40,41,42,43,62,63,64,87,89,97,124,125,152,155,156
+  PtkA interface: 33,34,35,37,38,39,42,73,75,192,199,208,209,211,212,214,217
+  activator site: 35,192,199,209,211,212,214,217
+
 == results/haddock_c1_PtkA/model_5.pdb    -> activator site (11 residues)
-  DefA interface: 15,57,77,131,135,138,139,140,141,143,144,145,146,147,149,150,151,154
-  PtkA interface: 185,186,187,188,190,192,214,216,217,218,219,220,221,222
-  ATP pocket:     216
-  activator site: 185,187,188,190,192,214,216,217,219,220,221
-  DefA->ATP pocket pairs: SER144-GLY216
-
-== results/haddock_c1_PtkA/model_6.pdb    -> activator site (8 residues)
-  DefA interface: 44,62,63,64,66,87,125,155,158,159,160
-  PtkA interface: 187,192,214,217,218,220,221,224,225,229,231
-  activator site: 187,192,214,217,220,221,224,225
-  Tyr cluster:    225
-
-== results/haddock_c1_PtkA/model_7.pdb    -> activator site (7 residues)
-  DefA interface: 15,80,103,138,139,141,143,144,146,147,149,150,151,154
-  PtkA interface: 187,188,192,214,217,218,221,222,225
-  activator site: 187,188,192,214,217,221,225
-  Tyr cluster:    225
-
-== results/haddock_c1_PtkA/model_8.pdb    -> Tyr cluster (3 residues)
-  DefA interface: 10,12,15,139,140,141,143,144,148,149,151,153,154
-  PtkA interface: 224,225,226,227,228,229,231,232,233,234,235,236,237
-  activator site: 224,225
+  DefA interface: 8,9,10,93,94,96,141,143,144,147,148,149,150,153,154,156,157,158,159
+  PtkA interface: 31,35,38,192,199,210,211,212,213,214,217,222,225,226,227,228,229
+  activator site: 31,35,192,199,210,211,212,213,214,217,225
   Tyr cluster:    225,227,228
 
-== results/haddock_c1_PtkA/model_9.pdb    -> activator site (3 residues)
-  DefA interface: 16,17,18,19,20,55,57,77,80,83,101,102,103,134,135,138,140,144,145,146,147
-  PtkA interface: 221,222,224,225,231,232,233,235
-  activator site: 221,224,225
-  Tyr cluster:    225
+== results/haddock_c1_PtkA/model_6.pdb    -> activator site (3 residues)
+  DefA interface: 1,3,4,5,6,7,8,9,10,12,13,93,141,143,149,153
+  PtkA interface: 27,31,38,199,225,226,227,228,229
+  activator site: 31,199,225
+  Tyr cluster:    225,227,228
+
+== results/haddock_c1_PtkA/model_7.pdb    -> activator site (7 residues)
+  DefA interface: 36,40,43,62,63,64,65,67,68,84,85,95,123,124,125,126,152,156,157,158,159
+  PtkA interface: 31,34,35,38,39,192,208,211,212,218,221,222,225,226,228
+  activator site: 31,35,192,211,212,221,225
+  Tyr cluster:    225,228
+
+== results/haddock_c1_PtkA/model_8.pdb    -> activator site (5 residues)
+  DefA interface: 1,2,3,4,5,7,9,10,13,52,53,93,94,143,149,153
+  PtkA interface: 31,34,35,38,41,42,199,224,225,226,228,229,231
+  activator site: 31,35,199,224,225
+  Tyr cluster:    225,228
+
+== results/haddock_c1_PtkA/model_9.pdb    -> Tyr cluster (1 residues)
+  DefA interface: 12,15,16,17,18,19,20,22,57,76,77,80,101,109,111,131,138,144,145,147
+  PtkA interface: 22,30,33,34,37,38,41,72,73,75,121,228,230,232,233
+  Tyr cluster:    228

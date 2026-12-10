@@ -2,25 +2,26 @@ Docking jobs whose models are in results. PtkA is structures/ptka/ptka_AF_chainA
 
 The two DefA shapes are the centres of cluster 1 of the five joined runs of each model
 (core backbone, residues 5 to 62 and 68 to 150, gromos, 0.15 nm, 2001 frames).
-ocs90: cluster 1 holds 1824 frames, its centre is the frame of ocs90_r5 at 55.46 ns.
+ocs90: cluster 1 holds 1995 frames, its centre is a frame of ocs90_r5.
 cys90p: one cluster holds all 2001 frames.
 The control is the AlphaFold model of DefA, structures/af_control/defa_AF_chainB.pdb.
 
 ClusPro, cluspro.bu.edu, guest route (jobs are public), receptor chain A, ligand chain B, server cpu, defaults.
 The server accepts only the 20 standard amino acids, so the ocs90 shape goes in with plain cysteine at position 90.
 1485948  2026-11-30  origDefA_PtkA   af_control/defa_AF_chainB.pdb
-1487393  2026-12-07  ocs90_c1_PtkA   ocs90/defa_ocs90_cluster1_dock_cys90.pdb
+1488021  2026-12-09  ocs90_c1_PtkA   ocs90/defa_ocs90_cluster1_dock_cys90.pdb
 1487721  2026-12-08  cys90p_c1_PtkA  cys90p/defa_cys90p_cluster1_dock.pdb
 The ten Balanced models of each job are in the folder of that name.
 
 HDOCK, http://hdock.phys.hust.edu.cn/data/<id>, ligand type protein, no site, no e mail given.
 6b0de85667400  2026-11-30  hdock_orig_PtkA       af_control/defa_AF_chainB.pdb
-6b1668cb6fe39  2026-12-07  hdock_c1_PtkA         ocs90/defa_ocs90_cluster1_dock.pdb
+6b19d8d1e7612  2026-12-09  hdock_c1_PtkA         ocs90/defa_ocs90_cluster1_dock.pdb
 6b17d0ee8b5ad  2026-12-08  hdock_cys90p_c1_PtkA  cys90p/defa_cys90p_cluster1_dock.pdb
 The ten top ranked models of each job are in the folder of that name.
 
 HADDOCK, Arrhenius, settings of cell 11c.3.
-6282535  2026-12-07  run_ocs90 and run_orig  haddock_c1_PtkA and haddock_orig_PtkA
+6282535  2026-12-07  run_orig                haddock_orig_PtkA
+6425001  2026-12-09  run_ocs90               haddock_c1_PtkA
 6344082  2026-12-08  run_cys90p              haddock_cys90p_c1_PtkA
 The ten best refined models by HADDOCK score of each run are in the folder named.
 
