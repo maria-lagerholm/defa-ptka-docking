@@ -25,9 +25,13 @@ HADDOCK, Arrhenius, settings of cell 11c.3.
 6344082  2026-12-08  run_cys90p              haddock_cys90p_c1_PtkA
 The ten best refined models by HADDOCK score of each run are in the folder named.
 
-Boltz-2, Arrhenius, job 5534924 of 2026-11-20, the four inputs of cell 9.3. Scores in results/boltz/*/contacts.txt.
-The two ocs90 inputs did not give the intended residue. Boltz-2 returned OCS without OD2 in all ten models,
-because the chemical dictionary marks that oxygen as a leaving atom and Boltz-2 drops leaving atoms when it
-builds a modified residue into a chain. Cell 11.4 measures it. The inputs are not corrected and not rerun.
+Boltz-2, Arrhenius. Scores in results/boltz/*/contacts.txt.
+5534924  2026-11-20  the two inputs with plain Cys90, ptka_defa and ptka_defa_adp_mg
+6442907  2026-12-10  the two oxidised inputs, ptka_defa_ocs90 and ptka_defa_ocs90_adp_mg
+The oxidised inputs of job 5534924 named OCS in the modification line and returned OCS without OD2 in all ten
+models, because the chemical dictionary marks that oxygen as a leaving atom and Boltz-2 drops leaving atoms
+when it builds a modified residue into a chain. Job 6442907 used the corrected entry OC3, written into the
+Boltz cache by scripts/make_oc3.py, and its models carry all three oxygens. Cell 11.4 measures it.
+Its inputs are in cluster/ptka_defa_ocs90*.yaml and on the cluster in boltz/inputs_oc3.
 
 AlphaFold 3, alphafoldserver.com, 2026-12-07, the two jobs of af3/af3_jobs.json. Scores in results/af3_*/contacts.txt.

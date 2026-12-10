@@ -1,45 +1,45 @@
 
-== results/boltz/ptka_defa_ocs90/ptka_defa_ocs90_model_0.pdb  ipTM=0.73 pLDDT=0.84 PtkA-DefA_ipTM=0.56  -> activator site (5 residues)
-  DefA interface: 29,36,40,43,44,45,46,62,64,66,67,69,70,71,87,88,89,90,91,97,112,113,116,118,120,125,128,129,132,133,158,160
-  PtkA interface: 1,2,3,4,5,6,7,8,9,10,90,94,96,97,98,112,115,119,131
+== results/boltz/ptka_defa_ocs90/ptka_defa_ocs90_model_0.pdb  ipTM=0.73 pLDDT=0.84 PtkA-DefA_ipTM=0.33  -> activator site (7 residues)
+  DefA interface: 3,33,36,37,40,41,42,43,44,45,46,62,63,64,69,87,88,89,90,95,97,113,125,128,129,132,133,152,155,158,159
+  PtkA interface: 1,2,3,4,5,6,7,9,10,11,13,56,86,217,223,225
+  ATP pocket:     10,11,56
+  substrate site: 86
+  activator site: 1,2,3,4,5,217,225
+  Tyr cluster:    225
+  DefA->ATP pocket pairs: VAL3-GLY56; LEU40-MET11; GLU41-GLY56; GLY44-MET11; GLU62-MET11; ILE63-ARG10; GLY64-ARG10
+
+== results/boltz/ptka_defa_ocs90/ptka_defa_ocs90_model_1.pdb  ipTM=0.73 pLDDT=0.84 PtkA-DefA_ipTM=0.50  -> ATP pocket (9 residues)  [TAIL IN POCKET]
+  DefA interface: 42,43,44,45,46,62,63,64,65,66,67,69,84,87,89,90,91,97,125,128,129,132,133,155,158,159
+  PtkA interface: 1,2,3,4,5,6,7,10,11,13,55,56,58,59,60,61,86,88,222,224,225
+  ATP pocket:     10,11,55,56,58,59,60,61,88
+  substrate site: 55,59,86
+  activator site: 1,2,3,4,5,61,224,225
+  Tyr cluster:    225
+  Shi et al. set: 59,88   (only 59 and 88 of these line the nucleotide)
+  DefA->ATP pocket pairs: VAL45-MET11; ILE63-MET11; GLY64-MET11; ASP65-THR88; ASP66-GLY58; ASP66-LYS59; ASP66-SER60; ASP66-THR61; ARG67-PRO55; ARG67-GLY56; PHE125-MET11; GLU159-ARG10
+
+== results/boltz/ptka_defa_ocs90/ptka_defa_ocs90_model_2.pdb  ipTM=0.70 pLDDT=0.84 PtkA-DefA_ipTM=0.59  -> activator site (4 residues)
+  DefA interface: 1,33,36,40,44,45,46,62,63,64,65,66,67,68,69,70,71,87,88,89,91,97,112,113,114,116,117,118,125,128,129,132,133,152,155,159
+  PtkA interface: 1,2,3,4,6,7,8,9,10,90,94,95,96,97,98,112,113,115,116,117,119,131
+  ATP pocket:     10
+  activator site: 1,2,3,4
+  Shi et al. set: 94   (only 59 and 88 of these line the nucleotide)
+  DefA->ATP pocket pairs: LEU40-ARG10; GLU62-ARG10; GLY64-ARG10; ASP65-ARG10; GLY68-ARG10
+
+== results/boltz/ptka_defa_ocs90/ptka_defa_ocs90_model_3.pdb  ipTM=0.67 pLDDT=0.83 PtkA-DefA_ipTM=0.38  -> activator site (5 residues)
+  DefA interface: 36,39,40,43,44,45,46,62,63,66,67,68,69,71,87,88,89,91,112,125,128,129,132,133,159
+  PtkA interface: 1,2,3,4,5,6,7,10,87,90,94,95,96,97,131
   ATP pocket:     10
   activator site: 1,2,3,4,5
   Shi et al. set: 94   (only 59 and 88 of these line the nucleotide)
-  DefA->ATP pocket pairs: TYR36-ARG10; GLU62-ARG10; ARG69-ARG10
+  DefA->ATP pocket pairs: TYR36-ARG10; LEU40-ARG10; GLU62-ARG10
 
-== results/boltz/ptka_defa_ocs90/ptka_defa_ocs90_model_1.pdb  ipTM=0.69 pLDDT=0.85 PtkA-DefA_ipTM=0.44  -> activator site (13 residues)
-  DefA interface: 1,2,3,4,5,30,36,40,41,42,43,44,45,46,62,63,64,87,88,89,95,97,125,132,133,152,155,156,159
-  PtkA interface: 1,2,3,4,5,6,7,8,9,10,11,13,25,56,58,61,186,190,215,216,217,224,225
-  ATP pocket:     10,11,56,58,61,215,216
-  activator site: 1,2,3,4,5,25,61,190,215,216,217,224,225
-  Tyr cluster:    225
-  DefA->ATP pocket pairs: ALA2-ASN215; VAL3-GLY56; VAL3-GLY58; VAL3-ASN215; LYS4-GLY56; LYS4-GLY216; TYR36-MET11; LEU40-ARG10; GLU41-THR61; MET42-GLY56; ASP43-ARG10; GLU62-ARG10; GLU62-MET11
-
-== results/boltz/ptka_defa_ocs90/ptka_defa_ocs90_model_2.pdb  ipTM=0.72 pLDDT=0.84 PtkA-DefA_ipTM=0.38  -> activator site (14 residues)
-  DefA interface: 1,2,3,4,5,6,27,30,31,34,36,40,41,42,43,44,45,46,62,63,64,87,88,89,90,91,97,125,128,129,132,133,152,158,159
-  PtkA interface: 1,2,3,4,5,6,7,8,9,11,13,14,16,54,55,56,57,58,59,60,61,86,88,191,215,216,217,218,219,220,222,223,225
-  ATP pocket:     11,14,55,56,57,58,59,60,61,88,215,216
-  substrate site: 54,55,59,86
-  activator site: 1,2,3,4,5,16,61,191,215,216,217,219,220,225
-  Tyr cluster:    225
+== results/boltz/ptka_defa_ocs90/ptka_defa_ocs90_model_4.pdb  ipTM=0.57 pLDDT=0.82 PtkA-DefA_ipTM=0.57  -> activator site (11 residues)
+  DefA interface: 43,44,45,46,62,63,64,65,66,67,68,70,86,87,88,89,97,107,118,119,120,121,122,123,125,126,128,129,132,133,152,155,158,159
+  PtkA interface: 1,2,3,4,5,6,7,9,10,11,13,55,56,57,58,59,60,61,86,88,189,217,221,222,224,225,226,227,228
+  ATP pocket:     10,11,55,56,57,58,59,60,61,88
+  substrate site: 55,59,86
+  activator site: 1,2,3,4,5,61,189,217,221,224,225
+  Tyr cluster:    225,227,228
   Shi et al. set: 59,88   (only 59 and 88 of these line the nucleotide)
-  DefA->ATP pocket pairs: MET1-ASN14; MET1-THR61; ALA2-GLY216; VAL3-GLY56; VAL3-GLU57; VAL3-GLY58; VAL3-THR61; VAL3-ASN215; LYS4-GLY56; LYS4-GLY216; LYS5-PRO55; LYS5-GLY56; VAL6-PRO55; TYR36-MET11; LEU40-THR88; GLU41-LYS59; GLU41-SER60; GLU41-THR88; MET42-PRO55; MET42-GLY56; GLU62-MET11
-
-== results/boltz/ptka_defa_ocs90/ptka_defa_ocs90_model_3.pdb  ipTM=0.70 pLDDT=0.84 PtkA-DefA_ipTM=0.39  -> activator site (7 residues)
-  DefA interface: 1,3,36,37,39,40,41,43,44,45,46,62,63,64,69,71,87,88,89,91,97,113,125,129,132,133,158,159
-  PtkA interface: 1,2,3,4,5,6,7,9,10,11,13,55,56,86,217,225,227
-  ATP pocket:     10,11,55,56
-  substrate site: 55,86
-  activator site: 1,2,3,4,5,217,225
-  Tyr cluster:    225,227
-  DefA->ATP pocket pairs: MET1-GLY56; VAL3-PRO55; VAL3-GLY56; ASP37-GLY56; MET39-MET11; LEU40-MET11; GLU41-PRO55; GLU41-GLY56; GLY44-MET11; VAL45-MET11; GLU62-MET11; ILE63-ARG10; GLY64-ARG10
-
-== results/boltz/ptka_defa_ocs90/ptka_defa_ocs90_model_4.pdb  ipTM=0.66 pLDDT=0.84 PtkA-DefA_ipTM=0.21  -> activator site (8 residues)  [PAPER-LIKE: a claimed DefA residue reaches the pocket]  [TAIL IN POCKET]
-  DefA interface: 40,43,44,45,46,62,63,87,88,89,91,97,125,128,129,132,133,146,147,148,149,150,153,154,155,157,158,159
-  PtkA interface: 1,2,3,4,5,6,7,9,11,13,85,86,87,88,131,217,219,225,227
-  ATP pocket:     11,88
-  substrate site: 85,86
-  activator site: 1,2,3,4,5,217,219,225
-  Tyr cluster:    225,227
-  Shi et al. set: 88   (only 59 and 88 of these line the nucleotide)
-  DefA->ATP pocket pairs: LYS148-THR88; TYR150-MET11; GLU154-MET11; MET158-MET11
+  DefA->ATP pocket pairs: ILE63-MET11; GLY64-THR88; ASP65-THR88; ASP66-PRO55; ASP66-GLY56; ASP66-GLU57; ASP66-GLY58; ASP66-LYS59; ASP66-SER60; ASP66-THR61; ARG67-GLY56; GLY68-GLY56; PHE125-ARG10; PHE125-MET11

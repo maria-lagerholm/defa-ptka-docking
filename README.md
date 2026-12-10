@@ -28,9 +28,9 @@ The five rest on three principles. A site found under all three is not the produ
 
 Two shapes of iron free DefA are docked. Both come from the [molecular dynamics repository](https://github.com/maria-lagerholm/defa-ptka-md), where they differ in the oxidation of Cys90 alone. In `cys90p` Cys90 is unchanged. In `ocs90` it is oxidised to sulfonic acid, the residue OCS. ClusPro and HADDOCK have no parameters for it and receive the `_dock_cys90.pdb` copies, in which residue 90 is plain cysteine. HDOCK keeps OCS. AlphaFold 3 cannot build it and runs the plain sequence.
 
-Boltz-2 was asked to build it from a modification line, and it returned the residue without OD2. The chemical dictionary of OCS marks that oxygen as a leaving atom, and Boltz-2 drops leaving atoms when it builds a modified residue into a chain. Both oxidised Boltz-2 jobs therefore model a sulfinate, one oxygen short. They still show where Boltz-2 puts DefA, and they say nothing about the oxidation. Step 11.4 of the notebook measures this. The input has not been corrected and the jobs have not been rerun.
+Boltz-2 builds it from a modification line. A line that names OCS returns the residue without OD2, because the chemical dictionary marks that oxygen as a leaving atom and Boltz-2 drops leaving atoms when it builds a modified residue into a chain. The first run, on 20 November 2026, therefore modelled a sulfinate. The two jobs were rerun on 10 December 2026 with a corrected entry, OC3, written by `scripts/make_oc3.py`, and all ten models now carry the three oxygens. Step 9.2b builds the entry and Step 11.4 reads the residue back out of the models.
 
-How close residue 90 comes to PtkA depends on the method, where a contact needs 4 A. In the ten HDOCK models of the `ocs90` shape it never reaches that, lying 5.9 to 20.3 A away, and its oxygens 8.1 to 20.3 A. In the ten HADDOCK models the closest is 4.5 A and in the ten ClusPro models 4.4 A, so it reaches no interface there either. It does in each oxidised Boltz-2 job, in 2 of 5 models. No sulfonate oxygen touches PtkA in any of the 20 models that carry one. The side chain of residue 90 has an open surface of 7.5 Å², against 144.6 Å² for Gly160 at the free end of the tail. Cell 2.3 of the notebook gives the table.
+How close residue 90 comes to PtkA depends on the method, where a contact needs 4 A. In the ten HDOCK models of the `ocs90` shape it never reaches that, lying 5.9 to 20.3 A away, and its oxygens 8.1 to 20.3 A. In the ten HADDOCK models the closest is 4.5 A and in the ten ClusPro models 4.4 A, so it reaches no interface there either. It does in each oxidised Boltz-2 job, in 2 of 5 models. One of the 20 models that carry the oxygens brings one to 3.94 A of PtkA, a Boltz-2 model without the nucleotide. In the other 19 the nearest oxygen stays beyond 4 A. The side chain of residue 90 has an open surface of 7.5 Å², against 144.6 Å² for Gly160 at the free end of the tail. Cell 2.3 of the notebook gives the table.
 
 ## What came out
 
@@ -41,10 +41,12 @@ Each number is the count of models whose verdict is the activator site.
 | HDOCK | 7 of 10 | 9 of 10 | 10 of 10 |
 | ClusPro | 5 of 10 | 9 of 10 | 9 of 10 |
 | HADDOCK | 8 of 10 | 9 of 10 | 5 of 10 |
-| Boltz-2 | 5 of 5 | 5 of 5 | no such input |
+| Boltz-2 | 4 of 5 | 5 of 5 | no such input |
 | AlphaFold 3 | cannot build OCS | 1 of 5 | no such input |
 
 Four programs, covering all three principles, give the verdict activator site in most models. The one exception is ClusPro on the `ocs90` shape, where half the models give it. AlphaFold 3 names another site.
+
+Eight of the ten HDOCK models of the `ocs90` shape hold a pair of heavy atoms from the two proteins closer than 2 A, as do 8 of 10 for `cys90p` and 7 of 10 for the control. The closest such pair in the `ocs90` models is Thr34 of PtkA to Glu15 of DefA at 1.41 A. Two heavy atoms that are not bonded keep about 3 A apart, so these models are not physical at the atom level, and their contact counts read higher than a refined model would give. ClusPro, HADDOCK and Boltz-2 hold no such pair, and AlphaFold 3 holds one in 2 of 5 models of the run without the nucleotide. Cell 12.1b of the notebook gives the counts. The models have not been refined, so the placements stand and the individual atom pairs of an HDOCK model do not.
 
 The four do not agree on a placement. The verdict names the region of PtkA with the largest number of contacted residues, so a model counted as activator site may touch only a few of them. No PtkA residue reaches half the models of three of the four methods. HDOCK and HADDOCK share residues 38, 217, 222 and 228. ClusPro and Boltz-2 share residues 1 to 4, 6 and 7. The two pairs share nothing. Cell 12.4 of the notebook gives the lists and says what the half threshold leaves out.
 

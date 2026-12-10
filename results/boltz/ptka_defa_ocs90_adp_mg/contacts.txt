@@ -1,44 +1,46 @@
 
-== results/boltz/ptka_defa_ocs90_adp_mg/ptka_defa_ocs90_adp_mg_model_0.pdb  ipTM=0.78 pLDDT=0.87 PtkA-DefA_ipTM=0.72  -> activator site (5 residues)
-  DefA interface: 29,33,36,40,43,44,45,46,62,63,64,65,66,67,68,69,71,87,88,89,91,97,112,116,118,125,129,132,133,159,160
-  PtkA interface: 1,2,3,4,5,6,7,10,12,90,94,95,96,97,98,112,113,115,119,131
+== results/boltz/ptka_defa_ocs90_adp_mg/ptka_defa_ocs90_adp_mg_model_0.pdb  ipTM=0.80 pLDDT=0.87 PtkA-DefA_ipTM=0.71  -> activator site (5 residues)
+  DefA interface: 33,36,37,40,43,44,45,46,62,63,64,65,66,67,68,69,70,71,87,88,89,90,91,97,112,113,114,116,118,120,125,129,132,133,160
+  PtkA interface: 1,2,3,4,5,6,7,9,10,90,94,95,96,97,98,112,113,115,117,119,131
   ATP pocket:     10
   activator site: 1,2,3,4,5
   Shi et al. set: 94   (only 59 and 88 of these line the nucleotide)
-  DefA->ATP pocket pairs: GLU62-ARG10; GLY64-ARG10; ASP65-ARG10
-  ADP sits on PtkA: [56, 57, 58, 59, 60, 61, 215, 216] | ADP touches DefA: no
-
-== results/boltz/ptka_defa_ocs90_adp_mg/ptka_defa_ocs90_adp_mg_model_1.pdb  ipTM=0.79 pLDDT=0.87 PtkA-DefA_ipTM=0.73  -> activator site (5 residues)
-  DefA interface: 33,36,37,40,42,43,44,45,46,62,63,64,65,66,67,68,69,71,87,88,89,90,91,97,112,113,114,116,118,125,128,129,132,133,152,159
-  PtkA interface: 1,2,3,4,5,7,8,9,10,11,90,94,95,96,97,98,112,113,115,116,117,119,131
-  ATP pocket:     10,11
-  activator site: 1,2,3,4,5
-  Shi et al. set: 94   (only 59 and 88 of these line the nucleotide)
-  DefA->ATP pocket pairs: LEU40-ARG10; LEU40-MET11; GLU62-ARG10; GLY64-ARG10; ASP65-ARG10; ASP66-ARG10
+  DefA->ATP pocket pairs: LEU40-ARG10; GLU62-ARG10; GLY64-ARG10; ASP65-ARG10; ASP66-ARG10
   ADP sits on PtkA: [56, 57, 58, 59, 60, 61, 215] | ADP touches DefA: no
 
-== results/boltz/ptka_defa_ocs90_adp_mg/ptka_defa_ocs90_adp_mg_model_2.pdb  ipTM=0.70 pLDDT=0.87 PtkA-DefA_ipTM=0.62  -> activator site (5 residues)
-  DefA interface: 36,37,40,42,43,44,45,46,62,63,64,65,66,67,68,69,87,88,89,90,91,97,112,116,118,125,128,129,132,133,152,155,159
-  PtkA interface: 1,2,3,4,5,6,7,8,9,10,11,87,90,94,96,97,98,112,113,131
-  ATP pocket:     10,11
+== results/boltz/ptka_defa_ocs90_adp_mg/ptka_defa_ocs90_adp_mg_model_1.pdb  ipTM=0.78 pLDDT=0.87 PtkA-DefA_ipTM=0.70  -> activator site (5 residues)
+  DefA interface: 36,37,40,43,44,45,46,62,63,64,66,67,68,69,70,71,87,88,89,90,91,97,112,113,114,116,117,118,120,125,129,132,133,152,159
+  PtkA interface: 1,2,3,4,5,6,7,8,9,10,90,94,95,96,97,98,99,112,113,115,116,117,131
+  ATP pocket:     10
   activator site: 1,2,3,4,5
   Shi et al. set: 94   (only 59 and 88 of these line the nucleotide)
-  DefA->ATP pocket pairs: LEU40-ARG10; LEU40-MET11; GLU62-ARG10; GLY64-ARG10; ASP65-ARG10; ASP66-ARG10; GLY68-ARG10
+  DefA->ATP pocket pairs: LEU40-ARG10; GLU62-ARG10
   ADP sits on PtkA: [56, 57, 58, 59, 60, 61, 215, 216] | ADP touches DefA: no
 
-== results/boltz/ptka_defa_ocs90_adp_mg/ptka_defa_ocs90_adp_mg_model_3.pdb  ipTM=0.68 pLDDT=0.87 PtkA-DefA_ipTM=0.59  -> activator site (5 residues)
-  DefA interface: 36,40,43,44,45,46,62,63,64,66,67,68,69,87,88,89,91,97,112,114,116,118,125,129,132,133,152,159
-  PtkA interface: 1,2,3,4,5,6,7,10,11,12,90,94,95,96,97,98,112,113,115,116,131
-  ATP pocket:     10,11
+== results/boltz/ptka_defa_ocs90_adp_mg/ptka_defa_ocs90_adp_mg_model_2.pdb  ipTM=0.79 pLDDT=0.86 PtkA-DefA_ipTM=0.72  -> activator site (5 residues)
+  DefA interface: 36,40,43,44,45,46,62,63,64,65,66,67,68,69,70,71,86,87,88,89,91,97,112,116,117,118,125,129,132,133,155,159
+  PtkA interface: 1,2,3,4,5,6,7,8,9,10,12,87,90,94,95,96,97,98,99,112,113,131
+  ATP pocket:     10
   activator site: 1,2,3,4,5
   Shi et al. set: 94   (only 59 and 88 of these line the nucleotide)
-  DefA->ATP pocket pairs: LEU40-ARG10; GLY64-MET11
-  ADP sits on PtkA: [56, 57, 58, 59, 60, 61, 88, 215, 216] | ADP touches DefA: no
+  DefA->ATP pocket pairs: GLU62-ARG10; GLY64-ARG10; ASP65-ARG10; ASP66-ARG10; GLY68-ARG10
+  ADP sits on PtkA: [56, 57, 58, 59, 60, 61, 215] | ADP touches DefA: no
 
-== results/boltz/ptka_defa_ocs90_adp_mg/ptka_defa_ocs90_adp_mg_model_4.pdb  ipTM=0.68 pLDDT=0.86 PtkA-DefA_ipTM=0.35  -> activator site (9 residues)
-  DefA interface: 1,26,30,36,40,43,44,45,46,62,87,88,89,91,97,125,128,129,132,133,152,155,159
-  PtkA interface: 1,2,3,4,5,6,7,9,11,14,186,215,216,217,221
-  ATP pocket:     11,14,215,216
-  activator site: 1,2,3,4,5,215,216,217,221
-  DefA->ATP pocket pairs: MET1-ASN215; MET1-GLY216; TYR36-ASN14; LEU40-MET11; GLY44-MET11; GLU62-MET11
-  ADP sits on PtkA: [56, 57, 58, 59, 60, 61, 215] | ADP touches DefA: [1, 37, 41]
+== results/boltz/ptka_defa_ocs90_adp_mg/ptka_defa_ocs90_adp_mg_model_3.pdb  ipTM=0.73 pLDDT=0.86 PtkA-DefA_ipTM=0.64  -> activator site (5 residues)
+  DefA interface: 36,43,44,45,46,62,63,64,66,67,68,69,71,87,88,89,91,97,112,116,118,120,125,128,129,132,133,159
+  PtkA interface: 1,2,3,4,5,6,7,9,10,90,94,95,96,97,98,112,113,131
+  ATP pocket:     10
+  activator site: 1,2,3,4,5
+  Shi et al. set: 94   (only 59 and 88 of these line the nucleotide)
+  DefA->ATP pocket pairs: GLU62-ARG10; GLY64-ARG10
+  ADP sits on PtkA: [56, 57, 58, 59, 60, 61, 215] | ADP touches DefA: no
+
+== results/boltz/ptka_defa_ocs90_adp_mg/ptka_defa_ocs90_adp_mg_model_4.pdb  ipTM=0.72 pLDDT=0.86 PtkA-DefA_ipTM=0.53  -> activator site (9 residues)
+  DefA interface: 1,2,3,33,40,41,43,44,45,46,62,63,64,87,88,89,91,97,113,125,128,129,132,133,155,159
+  PtkA interface: 1,2,3,4,5,6,7,9,11,13,56,57,58,86,88,189,215,217,224
+  ATP pocket:     11,56,57,58,88,215
+  substrate site: 86
+  activator site: 1,2,3,4,5,189,215,217,224
+  Shi et al. set: 88   (only 59 and 88 of these line the nucleotide)
+  DefA->ATP pocket pairs: MET1-GLY56; MET1-GLU57; MET1-GLY58; MET1-ASN215; VAL3-GLY56; LEU40-MET11; GLU41-THR88; GLY44-MET11; VAL45-MET11; GLU62-MET11; GLY64-MET11
+  ADP sits on PtkA: [56, 57, 58, 59, 60, 61, 215, 216] | ADP touches DefA: [1, 37]

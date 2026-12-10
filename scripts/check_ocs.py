@@ -1,7 +1,9 @@
 """Check that an oxidised Cys90 of DefA really carries three oxygens.
 
-Cysteine sulfonic acid, residue OCS, holds OD1, OD2 and OD3 on its sulfur.
-A model named OCS that holds fewer is not the chemistry that was asked for.
+Cysteine sulfonic acid holds OD1, OD2 and OD3 on its sulfur. It is named OCS
+in the files that come from a coordinate file, and OC3 in the files that come
+from the corrected Boltz-2 input of Step 9.2b. A model that carries either
+name with fewer oxygens is not the chemistry that was asked for.
 DefA is chain B, so only residue 90 of chain B is read.
 
 Use: python3 check_ocs.py FOLDER [FOLDER ...]
@@ -37,7 +39,7 @@ for folder in sys.argv[1:]:
         for atom in WANTED:
             if atom not in atoms:
                 missing.append(atom)
-        if name != "OCS":
+        if name not in ("OCS", "OC3"):
             state = "not oxidised"
         elif missing:
             state = "INCOMPLETE, missing " + ",".join(missing)
@@ -48,4 +50,4 @@ for folder in sys.argv[1:]:
 
 if bad:
     print("")
-    print(bad, "models carry the name OCS without all three oxygens")
+    print(bad, "models carry an oxidised name without all three oxygens")
