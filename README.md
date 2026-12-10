@@ -49,13 +49,31 @@ Each number is the count of models whose verdict is the activator site.
 
 Four programs, covering all three principles, give the verdict activator site in most models. The one exception is ClusPro on the `ocs90` shape, where half the models give it. AlphaFold 3 names another site.
 
-Eight of the ten HDOCK models of the `ocs90` shape hold a pair of heavy atoms from the two proteins closer than 2 A, as do 8 of 10 for `cys90p` and 7 of 10 for the control. The closest such pair in the `ocs90` models is Thr34 of PtkA to Glu15 of DefA at 1.41 A. Two heavy atoms that are not bonded keep about 3 A apart, so these models are not physical at the atom level, and their contact counts rest in part on atoms that are too close. ClusPro, HADDOCK and Boltz-2 hold no such pair, and AlphaFold 3 holds one in 2 of 5 models of the run without the nucleotide. Cell 12.1b of the notebook gives the counts. The models have not been refined. Refinement moves side chains and backbone, so it can change the contact counts and the placements alike, and what it would do here is not known.
+Eight of the ten HDOCK models of the `ocs90` shape hold a pair of heavy atoms from the two proteins closer than 2 A, as do 8 of 10 for `cys90p` and 7 of 10 for the control. The closest such pair in the `ocs90` models is Thr34 of PtkA to Glu15 of DefA at 1.41 A. Two heavy atoms that are not bonded keep about 3 A apart, so these models are not physical at the atom level, and their contact counts rest in part on atoms that are too close. ClusPro, HADDOCK and Boltz-2 hold no such pair, and AlphaFold 3 holds one in 2 of 5 models of the run without the nucleotide. Cell 12.1b of the notebook gives the counts.
+
+Step 11d refines all thirty HDOCK models with HADDOCK, energy minimisation with no restraints. Every overlap goes away, and the closest pair between the chains becomes 2.3 A or more. No model changes its verdict. The atom contacts fall by about a third, from 94 to 190 pairs down to 75 to 130 in the `ocs90` job, and 69 to 91 % of the residue pairs survive. So the overlaps are an artefact of rigid fitting, the HDOCK rows of the table above rest on contact counts about a third too high, and the sites themselves are unchanged.
+
+The models do not form two families. Step 12.5 compares whole interfaces by the fraction of common contacts and groups the 120 models: 66 groups at a cutoff of 0.4, the two largest being 20 models of Boltz-2 and 10 of AlphaFold 3, each from one method alone. The median fraction between two methods is zero in every pair, and zero within HDOCK, ClusPro and HADDOCK as well. The largest value across methods, 0.86, is between ClusPro and HADDOCK, which crosses the pairing that the half threshold suggests. The methods agree on a region of PtkA and not on a way of sitting on it.
 
 The four do not agree on a placement. The verdict names the region of PtkA with the largest number of contacted residues, so a model counted as activator site may touch only a few of them. No PtkA residue reaches half the models of three of the four methods. HDOCK and HADDOCK share residues 38, 217, 222 and 228. ClusPro and Boltz-2 share residues 1 to 4, 6 and 7. The two pairs share nothing. Cell 12.4 of the notebook gives the lists and says what the half threshold leaves out.
 
 AlphaFold 3 does not place DefA there. It puts DefA on PtkA 87 to 96 in 5 of 5 models, with a confidence in the pair of 0.69 to 0.72, and of 0.78 to 0.81 when ADP and Mg are added. The [AlphaFold 3 documentation](https://github.com/google-deepmind/alphafold3/blob/main/docs/output.md) calls 0.6 to 0.8 "a gray zone where predictions could be correct or incorrect," so neither run is a confident prediction.
 
 Neither site is settled. Both rest on calculation. The PtkA residues that Shi et al. name come from their own docking, and the DefA mutations they measured show that binding is lost without showing where the partner sat. Step 12 of the notebook gives the full comparison and the reading of it.
+
+## Three complexes in water
+
+A docking model is a still picture. Step 13 simulates three of them with GROMACS and CHARMM36m, 100 ns each at 310.15 K, to ask which interfaces hold when both proteins move.
+
+| Run | Placement |
+| --- | --- |
+| `cplx_haddock` | the refined HDOCK model with the best HADDOCK score, minus 155.9, on the activator site |
+| `cplx_boltz` | the Boltz-2 model with the largest activator site interface, 19 residues of PtkA |
+| `cplx_af3` | the AlphaFold 3 placement on PtkA 87 to 96, which no docking program gives |
+
+All three carry the same atoms, PtkA 1 to 232 and DefA 1 to 160 with a plain Cys90, so they differ in the placement alone. A run that holds does not make a placement right, since at most one of the three can be the complex. A run that falls apart rejects one.
+
+The three runs were submitted on 10 December 2026 as jobs 6447560, 6447562 and 6447563. Their results are not in this repository yet.
 
 ## How to run
 
