@@ -18,8 +18,10 @@ is.
 
 Use: python3 make_oc3.py CACHE_DIR
 """
+import os
 import pickle
 import sys
+from pathlib import Path
 
 from rdkit import Chem
 
@@ -28,6 +30,11 @@ Chem.SetDefaultPickleProperties(Chem.PropertyPickleOptions.AllProps)
 cache = sys.argv[1]
 source = cache + "/mols/OCS.pkl"
 target = cache + "/mols/OC3.pkl"
+
+if not os.path.exists(source):
+    print("the dictionary is not in the cache yet, downloading it")
+    from boltz.main import download_boltz2
+    download_boltz2(Path(cache))
 
 mol = pickle.load(open(source, "rb"))
 
