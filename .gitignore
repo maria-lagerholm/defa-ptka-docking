@@ -3,7 +3,8 @@ figures/
 __pycache__/
 .ipynb_checkpoints/
 .DS_Store
-/boltz/
+/boltz/inputs*/
+/boltz/results*/
 haddock/
 af3/*.zip
 results/af3_*/*.pdb
