@@ -1,6 +1,6 @@
 # Docking iron free DefA to PtkA
 
-Five docking programs applied to the same pair of proteins, and their results set side by side. DefA is the peptide deformylase of *Bacillus subtilis* (UniProt P94462), PtkA the tyrosine kinase (UniProt P96716). The question is where DefA binds on PtkA, and whether it covers the ATP pocket.
+ DefA is the peptide deformylase of *Bacillus subtilis* (UniProt P94462), PtkA the tyrosine kinase (UniProt P96716). The question is where DefA binds on PtkA.
 
 | Method | Principle | Where it runs | Reference |
 | --- | --- | --- | --- |
@@ -9,8 +9,6 @@ Five docking programs applied to the same pair of proteins, and their results se
 | HADDOCK | flexible docking, the surfaces move where they touch | the cluster Arrhenius | [van Zundert et al. (2016)](https://doi.org/10.1016/j.jmb.2015.09.014) |
 | Boltz-2 | prediction of the complex from the two sequences | the cluster Arrhenius | a preprint only |
 | AlphaFold 3 | prediction of the complex from the two sequences | its own web server | [Abramson et al. (2024)](https://doi.org/10.1038/s41586-024-07487-w) |
-
-The five rest on three principles. A site found under all three is not the product of one shared assumption. Boltz-2 and AlphaFold 3 share a principle, and here they disagree with each other.
 
 ## Contents
 
@@ -22,16 +20,14 @@ The five rest on three principles. A site found under all three is not the produ
 | `af3` | the job file `af3_jobs.json` for the AlphaFold Server |
 | `scripts` | the Python helpers the steps call |
 | `jobs.txt` | which job was submitted where, and when |
-| `boltz_rerun` | the job script and the log of the Boltz-2 rerun, job 6443683, with the user name, the account and the project folder replaced |
+| `boltz_rerun` | the job script and the log of the Boltz-2 rerun |
 | `known_hosts` | the public key of the Arrhenius login node |
 
 ## The sulfonated cysteine
 
-Two shapes of iron free DefA are docked. Both come from the [molecular dynamics repository](https://github.com/maria-lagerholm/defa-ptka-md), where they differ in the oxidation of Cys90 alone. In `cys90p` Cys90 is unchanged. In `ocs90` it is oxidised to sulfonic acid, the residue OCS. ClusPro and HADDOCK have no parameters for it and receive the `_dock_cys90.pdb` copies, in which residue 90 is plain cysteine. HDOCK keeps OCS. AlphaFold 3 cannot build it and runs the plain sequence.
+Two shapes of iron free DefA are docked. Both come from the [molecular dynamics repository](https://github.com/maria-lagerholm/defa-ptka-md), where they differ in the oxidation of Cys90 alone. In `cys90p` Cys90 is unchanged. In `ocs90` it is oxidised to sulfonic acid, the residue OCS. ClusPro, AF3 and HADDOCK have no parameters for it and receive the `_dock_cys90.pdb` copies, in which residue 90 is plain cysteine. HDOCK keeps OCS. 
 
-Boltz-2 builds it from a modification line, and the entry of OCS is wrong for this in two ways. It marks OD2 as a leaving atom, and Boltz-2 drops leaving atoms when it builds a modified residue into a chain, so the first run of 20 November 2026 modelled a sulfinate. It is also the neutral acid, charge zero with a hydrogen on OD2, where the simulation uses the sulfonate at minus one, and Boltz-2 reads the formal charge of every atom. `scripts/make_oc3.py` writes a corrected entry, OC3, with the oxygen kept and the charge set, and the two jobs were rerun with it on 10 December 2026 as job 6443683. All ten models now carry the three oxygens at minus one.
-
-What Boltz-2 builds from that entry is still not a sulfonate in shape. Its sulfur to oxygen bonds run 1.31 to 1.69 A and its oxygen to sulfur to oxygen angles 86 to 150 degrees, against about 1.44 A and about 113 degrees in a sulfonate, and 1.40 to 1.48 A and 109 to 120 degrees in the file that carries the geometry of the simulation. The atoms and the charge are right and the local shape is not, so a distance measured from one of these oxygens is worth little, and whether the placements depend on the distortion is untested. Step 9.2b builds the entry, Step 11.4 measures what came back, and `boltz_rerun` holds the job script and the log.
+Boltz-2 builds it from a modification line. Boltz-2 builds sulfur to oxygen bonds run 1.31 to 1.69 A and its oxygen to sulfur to oxygen angles 86 to 150 degrees, against about 1.44 A and about 113 degrees in a sulfonate, and 1.40 to 1.48 A and 109 to 120 degrees in the file that carries the geometry of the simulation. The atoms and the charge are right and the local shape is not, so a distance measured from one of these oxygens is worth little, and whether the placements depend on the distortion is untested. Step 9.2b builds the entry, Step 11.4 measures what came back, and `boltz_rerun` holds the job script and the log.
 
 How close residue 90 comes to PtkA depends on the method, where a contact needs 4 A. In the ten HDOCK models of the `ocs90` shape it never reaches that, lying 5.9 to 20.3 A away, and its oxygens 8.1 to 20.3 A. In the ten HADDOCK models the closest is 4.5 A and in the ten ClusPro models 4.4 A, so it reaches no interface there either. It does in the Boltz-2 jobs, in 4 of 5 models without the nucleotide and 3 of 5 with it. Three of those models bring a sulfonate oxygen within 4 A of PtkA, in each case against the first residue Met1, two at its backbone nitrogen, 3.86 and 3.83 A, and one at the carbon CG of its side chain, 2.54 A. A carbon is no partner for a charged oxygen, so none is read as an attraction. In the ten HDOCK models the nearest oxygen stays beyond 8.1 A. The side chain of residue 90 has an open surface of 7.5 Å², against 144.6 Å² for Gly160 at the free end of the tail. Cell 2.3 of the notebook gives the table.
 
