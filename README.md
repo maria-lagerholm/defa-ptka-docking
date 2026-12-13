@@ -41,6 +41,8 @@ Each number is the count of models whose contact is the PtkA's activator site.
 | Boltz-2 | 4 of 5 | 5 of 5 | no such input |
 | AlphaFold 3 | cannot build OCS | 1 of 5 | no such input |
 
+The counts rest on different samples. The three shape methods return ten models, Boltz-2 returned five and the AlphaFold 3 server returns five and offers no setting. The two Boltz-2 columns also come from separate jobs with different random seeds, neither recorded, so the row reads as two results and not as a comparison between the two chemistries.
+
 Eight of the ten HDOCK models of the `ocs90` shape hold a pair of heavy atoms from the two proteins closer than 2 A, as do 8 of 10 for `cys90p` and 7 of 10 for the control. The closest such pair in the `ocs90` models is Thr34 of PtkA to Glu15 of DefA at 1.41 A. Two heavy atoms that are not bonded keep about 3 A apart, so these models are not physical at the atom level, and their contact counts rest in part on atoms that are too close. ClusPro, HADDOCK and Boltz-2 hold no such pair, and AlphaFold 3 holds one in 2 of 5 models of the run without the nucleotide. Cell 12.1b of the notebook gives the counts.
 
 Step 11d refines all thirty HDOCK models with HADDOCK, energy minimisation with no restraints. Every overlap goes away, and the closest pair between the chains becomes 2.3 A or more. No model changes its verdict. The atom contacts fall by about a third, from 94 to 190 pairs down to 75 to 130 in the `ocs90` job, and 69 to 91 % of the residue pairs survive. So the overlaps are an artefact of rigid fitting, the HDOCK rows of the table above rest on contact counts about a third too high, and the sites themselves are unchanged.
