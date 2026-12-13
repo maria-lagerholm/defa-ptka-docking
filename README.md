@@ -31,7 +31,7 @@ Residue 90 is buried, and it reaches the interface in none of the HDOCK, HADDOCK
 
 ## What came out
 
-Each number is the count of models whose verdict is the activator site.
+Each number is the count of models whose contact is the PtkA's activator site.
 
 | Method | `ocs90` | `cys90p` | control |
 | --- | --- | --- | --- |
@@ -40,8 +40,6 @@ Each number is the count of models whose verdict is the activator site.
 | HADDOCK | 8 of 10 | 9 of 10 | 5 of 10 |
 | Boltz-2 | 4 of 5 | 5 of 5 | no such input |
 | AlphaFold 3 | cannot build OCS | 1 of 5 | no such input |
-
-Four programs, covering all three principles, give the verdict activator site in most models. The one exception is ClusPro on the `ocs90` shape, where half the models give it. AlphaFold 3 names another site.
 
 Eight of the ten HDOCK models of the `ocs90` shape hold a pair of heavy atoms from the two proteins closer than 2 A, as do 8 of 10 for `cys90p` and 7 of 10 for the control. The closest such pair in the `ocs90` models is Thr34 of PtkA to Glu15 of DefA at 1.41 A. Two heavy atoms that are not bonded keep about 3 A apart, so these models are not physical at the atom level, and their contact counts rest in part on atoms that are too close. ClusPro, HADDOCK and Boltz-2 hold no such pair, and AlphaFold 3 holds one in 2 of 5 models of the run without the nucleotide. Cell 12.1b of the notebook gives the counts.
 
