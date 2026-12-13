@@ -25,7 +25,7 @@
 
 ## The sulfonated cysteine
 
-Two shapes of iron free DefA are docked. Both come from the [molecular dynamics repository](https://github.com/maria-lagerholm/defa-ptka-md), where they differ in the oxidation of Cys90 alone. In `cys90p` Cys90 is unchanged. In `ocs90` it is oxidised to sulfonic acid, the residue OCS. ClusPro, AF3 and HADDOCK have no parameters for it and receive the `_dock_cys90.pdb` copies, in which residue 90 is plain cysteine. HDOCK keeps OCS. Boltz-2 builds it from a modification line.
+Two shapes of iron free DefA are docked. Both come from the [molecular dynamics repository](https://github.com/maria-lagerholm/defa-ptka-md), where they differ in the oxidation of Cys90 alone. In `cys90p` Cys90 is unchanged. In `ocs90` it is oxidised to sulfonic acid, the residue OCS. ClusPro, AF3 and HADDOCK have no parameters for it and receive the `_dock_cys90.pdb` copies, in which residue 90 is plain cysteine. HDOCK keeps OCS. Boltz-2 builds it from a modification line. A third input, the control, is the AlphaFold model of DefA docked as it comes, with no simulation behind it. It tests whether the simulation changed the answer.
 
 Residue 90 is buried, and it reaches the interface in none of the HDOCK, HADDOCK or ClusPro models, while in some Boltz-2 models it touches PtkA without any oxygen contact that would attract. Cell 2.3 of the notebook gives the distances and the surfaces.
 
