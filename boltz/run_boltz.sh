@@ -4,7 +4,7 @@
 #SBATCH --gpus 1
 #SBATCH -c 16
 #SBATCH --mem=96G
-#SBATCH -t 08:00:00
+#SBATCH -t 12:00:00
 #SBATCH -J boltz
 #SBATCH -o boltz_%j.out
 set -e
@@ -33,7 +33,7 @@ boltz predict $INPUTS \
   --cache $CACHE \
   --seed $SEED \
   --use_msa_server \
-  --diffusion_samples 5 \
+  --diffusion_samples 10 \
   --recycling_steps 10 \
   --use_potentials \
   --output_format pdb \
