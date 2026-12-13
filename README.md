@@ -20,16 +20,14 @@
 | `af3` | the job file `af3_jobs.json` for the AlphaFold Server |
 | `scripts` | the Python helpers the steps call |
 | `jobs.txt` | which job was submitted where, and when |
-| `boltz` | the Boltz-2 job scripts and the log of job 6443683, with the user name, the account and the project folder replaced |
+| `boltz` | the Boltz-2 job scripts and the log |
 | `known_hosts` | the public key of the Arrhenius login node |
 
 ## The sulfonated cysteine
 
-Two shapes of iron free DefA are docked. Both come from the [molecular dynamics repository](https://github.com/maria-lagerholm/defa-ptka-md), where they differ in the oxidation of Cys90 alone. In `cys90p` Cys90 is unchanged. In `ocs90` it is oxidised to sulfonic acid, the residue OCS. ClusPro, AF3 and HADDOCK have no parameters for it and receive the `_dock_cys90.pdb` copies, in which residue 90 is plain cysteine. HDOCK keeps OCS. 
+Two shapes of iron free DefA are docked. Both come from the [molecular dynamics repository](https://github.com/maria-lagerholm/defa-ptka-md), where they differ in the oxidation of Cys90 alone. In `cys90p` Cys90 is unchanged. In `ocs90` it is oxidised to sulfonic acid, the residue OCS. ClusPro, AF3 and HADDOCK have no parameters for it and receive the `_dock_cys90.pdb` copies, in which residue 90 is plain cysteine. HDOCK keeps OCS. Boltz-2 builds it from a modification line.
 
-Boltz-2 builds it from a modification line. The dictionary entry of OCS is wrong for this in two ways, which `scripts/make_oc3.py` mends in a new entry OC3, and what Boltz-2 then builds has the right atoms and charge but a distorted shape. Step 9.2b of the notebook builds the entry, Step 11.4 reads the residue back and gives the bonds and angles of all thirty models, and `boltz` holds the job scripts and the log.
-
-How close residue 90 comes to PtkA depends on the method, where a contact needs 4 A. In the ten HDOCK models of the `ocs90` shape it never reaches that, lying 5.9 to 20.3 A away, and its oxygens 8.1 to 20.3 A. In the ten HADDOCK models the closest is 4.5 A and in the ten ClusPro models 4.4 A, so it reaches no interface there either. It does in the Boltz-2 jobs, in 4 of 5 models without the nucleotide and 3 of 5 with it. Three of those models bring a sulfonate oxygen within 4 A of PtkA, in each case against the first residue Met1, two at its backbone nitrogen and one at the carbon CG of its side chain. The distances are not given, because the sulfonate geometry of these models is distorted, as Step 11.4 of the notebook shows. A carbon is no partner for a charged oxygen, so none is read as an attraction, and that holds whatever the exact distance. In the ten HDOCK models the nearest oxygen stays beyond 8.1 A. The side chain of residue 90 has an open surface of 7.5 Å², against 144.6 Å² for Gly160 at the free end of the tail. Cell 2.3 of the notebook gives the table.
+How close residue 90 comes to PtkA depends on the method, where a contact needs 4 A. In the ten HDOCK models of the `ocs90` shape it never reaches that, lying 5.9 to 20.3 A away, and its oxygens 8.1 to 20.3 A. In the ten HADDOCK models the closest is 4.5 A and in the ten ClusPro models 4.4 A, so it reaches no interface there either. It does in the Boltz-2, in 4 of 5 models without the nucleotide and 3 of 5 with it. Three of those models bring a sulfonate oxygen within 4 A of PtkA, in each case against the first residue Met1, two at its backbone nitrogen and one at the carbon CG of its side chain. The distances are not given, because the sulfonate geometry of these models is distorted, as Step 11.4 of the notebook shows. A carbon is no partner for a charged oxygen, so none is read as an attraction, and that holds whatever the exact distance. In the ten HDOCK models the nearest oxygen stays beyond 8.1 A. The side chain of residue 90 has an open surface of 7.5 Å², against 144.6 Å² for Gly160 at the free end of the tail. Cell 2.3 of the notebook gives the table.
 
 ## What came out
 
