@@ -34,7 +34,10 @@ target = cache + "/mols/OC3.pkl"
 if not os.path.exists(source):
     print("the dictionary is not in the cache yet, downloading it")
     from boltz.main import download_boltz2
+    Path(cache).mkdir(parents=True, exist_ok=True)
     download_boltz2(Path(cache))
+    if not os.path.exists(source):
+        raise RuntimeError("the download left no file at " + source)
 
 mol = pickle.load(open(source, "rb"))
 
