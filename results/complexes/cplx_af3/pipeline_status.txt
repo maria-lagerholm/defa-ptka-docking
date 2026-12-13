@@ -1,0 +1,6 @@
+2026-12-10 14:03:50  job 6447563 started on n60 for cplx_af3
+2026-12-10 14:04:05  minimisation done: Steepest Descents converged to Fmax < 1000 in 1119 steps
+2026-12-10 14:04:53  nvt done
+2026-12-10 14:07:27  npt done
+2026-12-10 20:44:10  production done
+2026-12-10 21:51:13  PIPELINE FINISHED for cplx_af3

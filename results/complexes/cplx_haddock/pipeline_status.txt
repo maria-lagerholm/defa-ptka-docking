@@ -1,0 +1,6 @@
+2026-12-10 14:03:50  job 6447560 started on n205 for cplx_haddock
+2026-12-10 14:04:03  minimisation done: Steepest Descents converged to Fmax < 1000 in 1311 steps
+2026-12-10 14:04:48  nvt done
+2026-12-10 14:07:05  npt done
+2026-12-10 19:55:17  production done
+2026-12-10 21:01:32  PIPELINE FINISHED for cplx_haddock

@@ -1,0 +1,6 @@
+2026-12-10 14:03:50  job 6447562 started on n38 for cplx_boltz
+2026-12-10 14:03:59  minimisation done: Steepest Descents converged to Fmax < 1000 in 980 steps
+2026-12-10 14:04:41  nvt done
+2026-12-10 14:06:30  npt done
+2026-12-10 18:26:41  production done
+2026-12-10 19:33:09  PIPELINE FINISHED for cplx_boltz
