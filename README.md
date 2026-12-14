@@ -34,6 +34,16 @@ Four methods put DefA on the activator site of PtkA, the surface where its activ
 
 Step 13 simulates `cplx_haddock`, `cplx_boltz` and `cplx_af3` with GROMACS and CHARMM36m, 100 ns each at 310.15 K, to ask which interfaces hold when both proteins move.
 
+None of the three comes apart. The two chains stay about 0.16 nm apart for the whole 100 ns in every run, so no placement is rejected. They differ in what the interface does.
+
+| Run | Contacts, first 5 ns | Contacts, last 20 ns | DefA moved on PtkA |
+| --- | --- | --- | --- |
+| `cplx_haddock` | 676 | 299 | 1.41 nm |
+| `cplx_boltz` | 925 | 901 | 0.66 nm |
+| `cplx_af3` | 405 | 366 | 0.98 nm |
+
+`cplx_boltz` keeps its interface. `cplx_haddock` loses more than half its contacts and DefA slides to another part of the same surface, so the placement HADDOCK scored best is not the one that survives. Step 13.4 of the notebook gives the figure, the fold of each protein and the limits of reading it this way.
+
 ## How to run
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/maria-lagerholm/defa-ptka-docking/blob/main/defa_ptka_docking.ipynb)
