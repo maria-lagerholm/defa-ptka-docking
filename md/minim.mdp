@@ -1,0 +1,11 @@
+integrator  = steep
+emtol       = 1000.0
+nsteps      = 50000
+nstlist     = 1
+coulombtype = PME
+rcoulomb = 1.2
+rvdw = 1.2
+rvdw-switch = 1.0
+vdwtype = Cut-off
+vdw-modifier = Force-switch
+DispCorr = no
