@@ -27,7 +27,7 @@
 
 Both shapes come from the [molecular dynamics repository](https://github.com/maria-lagerholm/defa-ptka-md), where they differ in the oxidation of Cys90. In `cys90p` Cys90 is unchanged. In `ocs90` it is oxidised to sulfonic acid, the residue OCS. ClusPro, AF3 and HADDOCK have no parameters for it and receive the `_dock_cys90.pdb` copies, in which residue 90 is plain cysteine. HDOCK keeps OCS. Boltz-2 builds it from a modification line. A third input, the control, is the AlphaFold model of DefA docked as it comes, with no simulation behind it. It tests whether the simulation changed the answer.
 
-## What came out
+## Result
 
 Each number counts the models that cover the activator site of PtkA, the surface where its activator TkmA binds. PtkA and TkmA are proteins of *Bacillus subtilis* ([UniProt P96716](https://www.uniprot.org/uniprotkb/P96716)), and no crystal of them together exists. The site is therefore inferred from a different organism. [PDB 2VED](https://www.rcsb.org/structure/2VED) is the crystal of the homologous pair CapA1 and CapB of *Staphylococcus aureus*, solved by [Olivares-Illana et al. (2008)](https://doi.org/10.1371/journal.pbio.0060143), in which the activator domain of CapA1 is bound to the kinase CapB. The AlphaFold model of PtkA was superposed on the CapB kinase domain of that crystal, 202 alpha carbon pairs at 0.82 A, and the CapA1 footprint was read off in PtkA numbering as 41 residues.
 
