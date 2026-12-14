@@ -52,6 +52,5 @@ Click the badge, then "Copy to Drive". Add three Colab secrets with "Notebook ac
 | `%%gpu` | on a GPU node of Arrhenius |
 | anything else | in Colab |
 
-Step 1 opens the SSH connection and asks for your password and the verification code from your phone. Skip it unless you run Boltz-2 or HADDOCK. Skip Step 3 unless a new molecular dynamics run has produced new cluster centres.
 
-ClusPro, HDOCK and the AlphaFold Server are driven by hand in a browser. The lists under cells 5.6, 6.3 and 11b.2 say what to upload and what to download. Give no restraints, because the residues in question are the claim under test. All results are already in `results`, so these steps can be skipped when reading that run.
+ClusPro, HDOCK and the AlphaFold Server are done in a browser. The lists under cells 5.6, 6.3 and 11b.2 say what to upload and what to download. 
