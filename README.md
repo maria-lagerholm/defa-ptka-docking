@@ -2,8 +2,6 @@
 
 DefA is the peptide deformylase of *Bacillus subtilis* (UniProt P94462), PtkA the tyrosine kinase (UniProt P96716). The question is where DefA binds on PtkA.
 
-Everything is run from one notebook. This page says what was submitted, what is in the repository and how to run it again. The results and the reading of them are in the notebook, where each step prints its own numbers.
-
 | Method | Principle | What was submitted | Where it runs | Reference |
 | --- | --- | --- | --- | --- |
 | ClusPro | rigid shape fitting | 3 jobs, 10 models each: `ocs90`, `cys90p` and the control | web browser | [Kozakov et al. (2017)](https://doi.org/10.1038/nprot.2016.169) |
@@ -12,9 +10,9 @@ Everything is run from one notebook. This page says what was submitted, what is 
 | Boltz-2 | prediction of the complex from the two sequences | 4 jobs, 5 models each: each sequence with and without ADP and Mg | the cluster Arrhenius | a preprint only |
 | AlphaFold 3 | prediction of the complex from the two sequences | 2 jobs, 5 models each: the plain sequence with and without ADP and Mg | its own web server | [Abramson et al. (2024)](https://doi.org/10.1038/s41586-024-07487-w) |
 
-Three inputs go to the three shape methods. `ocs90` and `cys90p` are cluster representatives of two simulations in the [molecular dynamics repository](https://github.com/maria-lagerholm/defa-ptka-md), alike except that Cys90 is oxidised to the residue OCS in the first. The control is the AlphaFold model of DefA with no simulation behind it, which asks whether the simulation changed the answer. The two methods that read a sequence take no structure, so they have no control.
+ `ocs90` and `cys90p` are cluster representatives of two simulations in the [molecular dynamics repository](https://github.com/maria-lagerholm/defa-ptka-md), alike except that Cys90 is oxidised to the residue OCS in the first. The control is the AlphaFold model of DefA with no simulation behind it, which asks whether the simulation changed the answer. The two methods that read a sequence take no structure, so they have no control.
 
-ClusPro, AlphaFold 3 and HADDOCK have no parameters for OCS and receive the `_dock_cys90.pdb` copy of `ocs90`, in which residue 90 is a plain cysteine. HDOCK keeps OCS. Boltz-2 builds it from a modification line. Only two of the five methods therefore ever see the sulfonate, so across all five the comparison that holds is shape against shape.
+ClusPro, AlphaFold 3 and HADDOCK have no parameters for OCS and receive the `_dock_cys90.pdb` copy of `ocs90`, in which residue 90 is a plain cysteine. HDOCK keeps OCS. Boltz-2 builds it from a modification line.
 
 ## Contents
 
@@ -30,13 +28,11 @@ ClusPro, AlphaFold 3 and HADDOCK have no parameters for OCS and receive the `_do
 | `boltz` | the Boltz-2 job scripts and the log |
 | `known_hosts` | the public key of the Arrhenius login node |
 
-## What came out
+## Results
 
-Four methods of three kinds put DefA on the activator site of PtkA, the surface where its activator TkmA binds, in most models of every input. AlphaFold 3 puts it elsewhere, on PtkA 87 to 96 beside the ATP pocket, in all ten of its models. Neither site is established, and the four that agree on the region do not agree on a placement within it.
+Four methods put DefA on the activator site of PtkA, the surface where its activator TkmA binds, in most models of every input. AlphaFold 3 puts it elsewhere, on PtkA 87 to 96 beside the ATP pocket, in all ten of its models. Neither site is established, and the four that agree on the region do not agree on a placement within it.
 
-The numbers and the reading of them are in the notebook. Step 12 compares the five methods, Step 12.3b tests the models against the truncation experiment of Shi et al., and the closing cell weighs the two sites against each other.
-
-Three of the placements were then put in water. Step 13 simulates `cplx_haddock`, `cplx_boltz` and `cplx_af3` with GROMACS and CHARMM36m, 100 ns each at 310.15 K, to ask which interfaces hold when both proteins move. All three carry the same atoms, so they differ in the placement alone. The runs were submitted on 10 December 2026 as jobs 6447560, 6447562 and 6447563, and their results are not in this repository yet.
+Step 13 simulates `cplx_haddock`, `cplx_boltz` and `cplx_af3` with GROMACS and CHARMM36m, 100 ns each at 310.15 K, to ask which interfaces hold when both proteins move.
 
 ## How to run
 
