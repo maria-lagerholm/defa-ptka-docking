@@ -7,7 +7,7 @@ The refined files are therefore matched to the input files by that order, not
 by name.
 
 For each pair the script gives the number of atom pairs within 4 A before and
-after, the share of residue pairs that survive, and the verdict of each file as
+after, the share of residue pairs that survive, and the site of each file as
 contacts.py reads it.
 
 Use: python3 refine_compare.py RAW_FOLDER REFINED_FOLDER
@@ -52,7 +52,7 @@ def interface(path):
     return pairs, atoms
 
 
-def verdicts(paths):
+def sites(paths):
     result = subprocess.run(["python3", "scripts/contacts.py"] + paths,
                             capture_output=True, text=True)
     found = []
@@ -72,22 +72,22 @@ refined_paths = sorted(glob.glob(sys.argv[2] + "/*.pdb"), key=number_of)
 if len(raw_paths) != len(refined_paths):
     raise RuntimeError("the two folders hold a different number of models")
 
-raw_verdicts = verdicts(raw_paths)
-refined_verdicts = verdicts(refined_paths)
+raw_sites = sites(raw_paths)
+refined_sites = sites(refined_paths)
 
-print("%-14s %-14s %8s %8s %7s  %s" % ("model", "refined", "before", "after", "kept", "verdict"))
+print("%-14s %-14s %8s %8s %7s  %s" % ("model", "refined", "before", "after", "kept", "site"))
 changed = 0
 for i in range(len(raw_paths)):
     before_pairs, before_atoms = interface(raw_paths[i])
     after_pairs, after_atoms = interface(refined_paths[i])
     kept = 100.0 * len(before_pairs & after_pairs) / max(1, len(before_pairs))
-    same = raw_verdicts[i] == refined_verdicts[i]
+    same = raw_sites[i] == refined_sites[i]
     if not same:
         changed = changed + 1
     print("%-14s %-14s %8d %8d %6.0f %%  %s" % (
         raw_paths[i].split("/")[-1], refined_paths[i].split("/")[-1],
         before_atoms, after_atoms, kept,
-        refined_verdicts[i] if same else raw_verdicts[i] + " became " + refined_verdicts[i]))
+        refined_sites[i] if same else raw_sites[i] + " became " + refined_sites[i]))
 
 print("")
-print("%d of %d models change their verdict" % (changed, len(raw_paths)))
+print("%d of %d models change their site" % (changed, len(raw_paths)))

@@ -89,18 +89,18 @@ for fn in sys.argv[1:]:
         "activator site": sorted(ptka & ACTIVATOR_SITE),
         "Tyr cluster":    sorted(ptka & TYR_CLUSTER),
     }
-    # the verdict names the surface DefA covers most, and says nothing when it covers none
+    # the site named is the surface DefA covers most, and nothing when it covers none
     best = max(hit, key=lambda k: len(hit[k]))
-    verdict = "%s (%d residues)" % (best, len(hit[best])) if hit[best] else "OTHER SITE"
+    site = "%s (%d residues)" % (best, len(hit[best])) if hit[best] else "OTHER SITE"
     # a flag is raised only when that DefA residue itself touches a pocket residue;
     # being somewhere in the interface while another residue touches the pocket does not count
     in_pocket = {x[0] for x in p if x[2] in ATP_POCKET}
     if in_pocket & CLAIM:
-        verdict += "  [PAPER-LIKE: a claimed DefA residue reaches the pocket]"
+        site += "  [PAPER-LIKE: a claimed DefA residue reaches the pocket]"
     if in_pocket & TAIL:
-        verdict += "  [TAIL IN POCKET]"
+        site += "  [TAIL IN POCKET]"
 
-    print("\n== %s  %s  -> %s" % (fn, conf(fn), verdict))
+    print("\n== %s  %s  -> %s" % (fn, conf(fn), site))
     print("  DefA interface:", ",".join(map(str, sorted(defa))))
     print("  PtkA interface:", ",".join(map(str, sorted(ptka))))
     for k in ("ATP pocket", "substrate site", "activator site", "Tyr cluster"):

@@ -47,7 +47,7 @@ def window(times, values, start, end):
 
 
 print("%-16s %9s %9s %9s %9s %9s  %s" % (
-    "run", "ns", "contacts", "contacts", "gap nm", "moved nm", "verdict"))
+    "run", "ns", "contacts", "contacts", "gap nm", "moved nm", "outcome"))
 print("%-16s %9s %9s %9s %9s %9s" % ("", "", "first", "last", "last", "last"))
 
 for folder in sys.argv[1:]:
@@ -62,11 +62,11 @@ for folder in sys.argv[1:]:
     drift = window(rms_times, moved, end - LAST, end)
 
     if gap > TOUCHING:
-        verdict = "the chains part"
+        outcome = "the chains part"
     elif drift > MOVED:
-        verdict = "DefA moves across PtkA"
+        outcome = "DefA moves across PtkA"
     else:
-        verdict = "held"
+        outcome = "held"
 
     print("%-16s %9.1f %9.0f %9.0f %9.2f %9.2f  %s" % (
-        os.path.basename(folder), end, first, last, gap, drift, verdict))
+        os.path.basename(folder), end, first, last, gap, drift, outcome))

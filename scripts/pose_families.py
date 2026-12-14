@@ -1,4 +1,4 @@
-"""Group the models by the contacts they make, not by the verdict they get.
+"""Group the models by the contacts they make, not by the site they are assigned.
 
 Two models belong together when they touch the same pairs of residues. The
 measure is the fraction of common contacts, fcc. A contact is a pair of
@@ -11,7 +11,7 @@ Models are grouped as in Rodrigues et al. (2012), doi 10.1002/prot.24078. The
 model with the most neighbours above the cutoff starts a group and takes its
 neighbours with it. The rest are grouped the same way until none are left.
 
-Every model of every folder is read, whatever its verdict.
+Every model of every folder is read, whatever its site.
 
 Use: python3 pose_families.py CUTOFF FOLDER [FOLDER ...]
 """
