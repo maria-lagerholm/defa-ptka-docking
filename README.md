@@ -25,9 +25,7 @@
 
 ## The sulfonated cysteine
 
-Two shapes of iron free DefA are docked. Both come from the [molecular dynamics repository](https://github.com/maria-lagerholm/defa-ptka-md), where they differ in the oxidation of Cys90 alone. In `cys90p` Cys90 is unchanged. In `ocs90` it is oxidised to sulfonic acid, the residue OCS. ClusPro, AF3 and HADDOCK have no parameters for it and receive the `_dock_cys90.pdb` copies, in which residue 90 is plain cysteine. HDOCK keeps OCS. Boltz-2 builds it from a modification line. A third input, the control, is the AlphaFold model of DefA docked as it comes, with no simulation behind it. It tests whether the simulation changed the answer.
-
-Residue 90 is buried, and it reaches the interface in none of the HDOCK, HADDOCK or ClusPro models, while in some Boltz-2 models it touches PtkA without any oxygen contact that would attract. Cell 2.3 of the notebook gives the distances and the surfaces.
+Both shapes come from the [molecular dynamics repository](https://github.com/maria-lagerholm/defa-ptka-md), where they differ in the oxidation of Cys90. In `cys90p` Cys90 is unchanged. In `ocs90` it is oxidised to sulfonic acid, the residue OCS. ClusPro, AF3 and HADDOCK have no parameters for it and receive the `_dock_cys90.pdb` copies, in which residue 90 is plain cysteine. HDOCK keeps OCS. Boltz-2 builds it from a modification line. A third input, the control, is the AlphaFold model of DefA docked as it comes, with no simulation behind it. It tests whether the simulation changed the answer.
 
 ## What came out
 
@@ -41,7 +39,7 @@ Each number counts the models that cover the activator site of PtkA, the surface
 | Boltz-2 | 4 of 5 | 5 of 5 | no such input |
 | AlphaFold 3 | cannot build OCS | 1 of 5 | no such input |
 
-The counts rest on different samples. The three shape methods return ten models, Boltz-2 returned five and the AlphaFold 3 server returns five and offers no setting. The two Boltz-2 columns also come from separate jobs with different random seeds, neither recorded, so the row reads as two results and not as a comparison between the two chemistries.
+The three shape methods return ten models, Boltz-2 returned five and the AlphaFold 3 server returns five and offers no setting. The two Boltz-2 columns also come from separate jobs with different random seeds, neither recorded, so the row reads as two results and not as a comparison between the two chemistries.
 
 A heavy atom is any atom that is not hydrogen. Docking servers return models without hydrogens, so every distance here is measured between heavy atoms. Eight of the ten HDOCK models of the `ocs90` shape hold a pair of heavy atoms from the two proteins closer than 2 A, as do 8 of 10 for `cys90p` and 7 of 10 for the control. The closest such pair in the `ocs90` models is Thr34 of PtkA to Glu15 of DefA at 1.41 A. Two heavy atoms that are not bonded keep about 3 A apart, so these models are not physical at the atom level, and their contact counts rest in part on atoms that are too close. ClusPro, HADDOCK and Boltz-2 hold no such pair, and AlphaFold 3 holds one in 2 of 5 models of the run without the nucleotide. Cell 12.1b of the notebook gives the counts.
 
