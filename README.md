@@ -31,7 +31,9 @@ Residue 90 is buried, and it reaches the interface in none of the HDOCK, HADDOCK
 
 ## What came out
 
-Each number counts the models that cover the activator site of PtkA, the surface where its activator TkmA binds. The site is a list of 41 PtkA residues in `scripts/contacts.py`, carried over from PDB 2VED, the crystal of the homologous pair CapA1 and CapB, after superposing the AlphaFold model of PtkA on the CapB kinase domain. It is therefore inferred by homology and never measured on PtkA itself. A model is scored against four surfaces of PtkA and takes the verdict of the one it covers most.
+Each number counts the models that cover the activator site of PtkA, the surface where its activator TkmA binds. PtkA and TkmA are proteins of *Bacillus subtilis* ([UniProt P96716](https://www.uniprot.org/uniprotkb/P96716)), and no crystal of them together exists. The site is therefore inferred from a different organism. [PDB 2VED](https://www.rcsb.org/structure/2VED) is the crystal of the homologous pair CapA1 and CapB of *Staphylococcus aureus*, solved by [Olivares-Illana et al. (2008)](https://doi.org/10.1371/journal.pbio.0060143), in which the activator domain of CapA1 is bound to the kinase CapB. The AlphaFold model of PtkA was superposed on the CapB kinase domain of that crystal, 202 alpha carbon pairs at 0.82 A, and the CapA1 footprint was read off in PtkA numbering as 41 residues.
+
+The superposition was done by the scripts in `structures/ptka/reference`, `align.py`, `superpose.py` and `probe2ved.py`, with the crystal itself as `2ved.pdb` beside them. The result and its checks are written out in `structures/ptka/ptka_sites.txt`, and the residue list is repeated in `scripts/contacts.py`, which scores the models. The site is never measured on PtkA itself. A model is scored against four surfaces of PtkA and takes the verdict of the one it covers most.
 
 | Method | `ocs90` | `cys90p` | control |
 | --- | --- | --- | --- |
