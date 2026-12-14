@@ -15,7 +15,7 @@
 | Path | What it holds |
 | --- | --- |
 | `defa_ptka_docking.ipynb` | every step as cells with one task in each |
-| `structures` | PtkA, the DefA control and the two docked shapes, `ocs90` and `cys90p` |
+| `structures` | PtkA, the DefA control and the two docked shapes, `ocs90` and `cys90p`. Each shape holds the file the servers read, ending `_dock.pdb`, and `ocs90` holds a second one ending `_dock_cys90.pdb`, the same coordinates with residue 90 as a plain cysteine, for the methods that cannot read OCS |
 | `results` | the models of each docking job, with their scores in `contacts.txt`. The AlphaFold 3 models are the `.cif` files the server wrote, which Step 11b.4 converts |
 | `af3` | the job file `af3_jobs.json` for the AlphaFold Server |
 | `scripts` | the Python helpers the steps call |
