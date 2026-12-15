@@ -23,9 +23,6 @@ $GMX select -s $A/protein.tpr -on $A/chains.ndx \
 
 echo Protein | $GMX trjconv -s md.tpr -f md.xtc -o $A/prot_whole.xtc -pbc whole
 
-echo Complex | $GMX mindist -s $A/protein.tpr -f $A/prot_whole.xtc -n $A/chains.ndx \
-  -pi -od $A/mindist_pbc_whole.xvg -tu ns
-
 printf "PtkA\nDefA\n" | $GMX mindist -s $A/protein.tpr -f $A/prot_whole.xtc -n $A/chains.ndx \
   -od $A/mindist_AB.xvg -on $A/numcont.xvg -d 0.4 -tu ns
 
@@ -46,6 +43,9 @@ printf "DefA_CA\nDefA_CA\n" | $GMX rms -s $A/protein.tpr -f $A/on_ptka.xtc -n $A
 
 echo Complex | $GMX gyrate -s $A/protein.tpr -f $A/on_ptka.xtc -n $A/chains.ndx \
   -o $A/gyrate_complex.xvg
+
+echo Complex | $GMX mindist -s $A/protein.tpr -f $A/on_ptka.xtc -n $A/chains.ndx \
+  -pi -od $A/mindist_pbc_complex.xvg -tu ns
 
 rm -f $A/prot_whole.xtc $A/nojump.xtc
 echo "ANALYSIS DONE $NAME"

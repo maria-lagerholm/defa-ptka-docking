@@ -42,7 +42,7 @@ None of the three comes apart. The two chains stay about 0.16 nm apart for the w
 | `cplx_boltz` | 925 | 901 | 0.66 nm |
 | `cplx_af3` | 405 | 366 | 0.98 nm |
 
-`cplx_boltz` keeps its interface. `cplx_haddock` loses more than half its contacts and DefA slides to another part of the same surface, so the placement HADDOCK scored best is not the one that survives. Step 13.4 of the notebook gives the figure, the fold of each protein and the limits of reading it this way.
+`cplx_boltz` keeps its interface. `cplx_haddock` loses more than half its contacts and DefA slides to another part of the same surface, so the placement HADDOCK scored best is not the one that survives. The complex stays at least 1.99 nm from its own image across the wall of the box in every frame of all three runs, so none of this is a box artefact. Step 13.4 of the notebook gives the figure, the fold of each protein, the box check and the limits of reading it this way.
 
 ## How to run
 
