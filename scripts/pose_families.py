@@ -21,8 +21,9 @@ import os
 import sys
 
 TOUCH = 5.0
-CUTOFF = 0.60
+CUTOFF = 0.75
 MIN_POPULATION = 4
+KEPT = "results/kept_models.txt"
 
 
 def contacts(path):
@@ -63,15 +64,37 @@ if arguments and arguments[0].replace(".", "", 1).isdigit():
     cutoff = float(arguments[0])
     arguments = arguments[1:]
 
+def read_kept():
+    out = set()
+    if not os.path.exists(KEPT):
+        return None
+    lines = open(KEPT).read().split("\n")
+    for line in lines[1:]:
+        if line.strip():
+            out.add(line.strip())
+    return out
+
+
+kept = read_kept()
+
 names = []
 sets = []
+dropped = 0
 for folder in arguments:
     for path in sorted(glob.glob(folder + "/*.pdb")):
-        names.append(os.path.basename(folder) + "/" + os.path.basename(path)[:-4])
+        name = os.path.basename(folder) + "/" + os.path.basename(path)[:-4]
+        if kept is not None and name not in kept:
+            dropped = dropped + 1
+            continue
+        names.append(name)
         sets.append(contacts(path))
 
 count = len(names)
-print(count, "models read")
+if kept is None:
+    print(count, "models read")
+else:
+    print(count, "models read,", dropped,
+          "left out because their DefA interface is mostly on residues 1 to 58")
 
 neighbours = {}
 for i in range(count):

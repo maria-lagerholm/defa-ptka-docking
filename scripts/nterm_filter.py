@@ -19,6 +19,7 @@ import sys
 LAST_DISPENSABLE = 58
 LIMIT = 0.5
 CLUSTERS = "results/clusters.txt"
+KEPT = "results/kept_models.txt"
 
 
 def read_models(path, job):
@@ -69,6 +70,15 @@ for name, keep in every:
     if keep:
         total = total + 1
 print("all jobs, %d, %d" % (len(every), total))
+
+out = open(KEPT, "w")
+out.write("models whose DefA interface is less than %.2f on residues 1 to %d\n"
+          % (LIMIT, LAST_DISPENSABLE))
+for name, keep in every:
+    if keep:
+        out.write(name + "\n")
+out.close()
+print("written " + KEPT)
 
 cluster_of = read_clusters()
 if not cluster_of:

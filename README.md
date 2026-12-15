@@ -30,7 +30,9 @@ ClusPro, AlphaFold 3 and HADDOCK have no parameters for OCS and receive the `_do
 
 ## Results
 
-The 120 models are grouped by the interface they make, using the fraction of common contacts of [Rodrigues et al. (2012)](https://doi.org/10.1002/prot.24078). `scripts/pose_families.py` does the grouping in Step 12.2 of the notebook. No docking program is run on the models, so the same procedure is applied to all 120 whichever program made them. The measure is used because it needs no list of sites and no reference structure.
+[Shi et al. (2024)](https://doi.org/10.1073/pnas.2321890121) show that the DefA fragment 59 to 155 still binds PtkA, so residues 1 to 58 are not required for binding. A model that makes more than half of its DefA contacts there asks a dispensable piece to do the binding. `scripts/nterm_filter.py` removes those models in Step 12.2 of the notebook, 22 of the 120, most of them from HDOCK and HADDOCK. Everything below reads the 98 that survive, so a measurement narrows the set before one calculation is compared with another.
+
+The 98 models are grouped by the interface they make, using the fraction of common contacts of [Rodrigues et al. (2012)](https://doi.org/10.1002/prot.24078). `scripts/pose_families.py` does the grouping in Step 12.3 of the notebook. No docking program is run on the models, so the same procedure is applied to all 98 whichever program made them. The measure is used because it needs no list of sites and no reference structure.
 
 A contact is a pair of residues, one from PtkA and one from DefA, with any two of their heavy atoms within 5 A. Every model has a set of such pairs, which is its interface written as a list.
 
@@ -38,23 +40,31 @@ The fraction of common contacts, fcc, compares two models. Count the pairs both 
 
 Two models are called the same interface when their fcc reaches `clust_cutoff`. A group of models that are all the same interface is a cluster, and a group must hold at least `min_population` models to count as one. A model in no cluster is a singleton, which means no other model repeated its interface and not that the model is bad.
 
-The measure is peer reviewed and the two thresholds are not. The Rodrigues paper is behind a subscription and we have not read a recommended cutoff in it. `clust_cutoff` 0.60 and `min_population` 4 are the HADDOCK3 defaults, from [clustfcc/defaults.yaml](https://github.com/haddocking/haddock3/blob/main/src/haddock/modules/analysis/clustfcc/defaults.yaml), while the [HADDOCK 2.4 manual](https://www.bonvinlab.org/software/haddock2.4/analysis/) says that "a reasonable cutoff value to start with for protein-protein complexes is 0.75" and gives the minimum cluster size as "Minimum number of elements in a cluster [4]". Step 12.2b repeats the clustering at 0.50, 0.60, 0.75 and 0.90. The same two clusters appear at the first three, with 17, 16 and 15 Boltz-2 models and 10 AlphaFold 3 models, so the result does not depend on the threshold within the range these sources suggest.
+The measure is peer reviewed and the two thresholds are not. The Rodrigues paper is behind a subscription and we have not read a recommended cutoff in it, so both numbers come from software documentation.
 
-HADDOCK3 applies its settings within one run of one program. Pooling five programs is our own analysis, so the clusters say which interfaces recur across this set of 120 models and nothing more general.
+The cutoff is 0.75, because the [HADDOCK 2.4 manual](https://www.bonvinlab.org/software/haddock2.4/analysis/) states that "a reasonable cutoff value to start with for protein-protein complexes is 0.75" and PtkA with DefA is a protein protein complex. HADDOCK3 sets `clust_cutoff` to 0.60 in [clustfcc/defaults.yaml](https://github.com/haddocking/haddock3/blob/main/src/haddock/modules/analysis/clustfcc/defaults.yaml), but that default covers every kind of complex it handles, so the value stated for this kind is preferred. The minimum population is 4, from the same manual, which gives the option as "Minimum number of elements in a cluster [4]". The contact distance is 5.00 A, from the HADDOCK3 file.
 
-Two clusters come out. One holds 16 of the 20 Boltz-2 models across all four of its inputs, the other all 10 AlphaFold 3 models. The remaining 94 models are singletons, and HDOCK, ClusPro and HADDOCK produce no group that meets the cutoff and the population threshold. A docking program returns ten best guesses for each input and is built to make them different from one another, so these three disagree with themselves. Their best models may still be right, and this test does not judge them.
+Step 12.3b repeats the clustering at 0.50, 0.60, 0.75 and 0.90. The same two clusters appear at the first three, with 17, 16 and 15 Boltz-2 models and 9 AlphaFold 3 models, so the result does not depend on the threshold within the range these sources suggest.
+
+Both HADDOCK versions apply these settings within one run of one program. Pooling five programs is our own analysis, so the clusters say which interfaces recur across this set of 120 models and nothing more general.
+
+Two clusters come out. One holds 15 of the 20 Boltz-2 models across all four of its inputs, the other 9 of the 10 AlphaFold 3 models. The remaining 74 models are singletons, and HDOCK, ClusPro and HADDOCK produce no group that meets the cutoff and the population threshold. A docking program returns ten best guesses for each input and is built to make them different from one another, so these three disagree with themselves. Their best models may still be right, and this test does not judge them.
 
 The two clusters are different interfaces. The largest fcc between any model of one and any model of the other is 0.13. Each comes from a single program, so neither is agreement between programs.
 
-Neither cluster sits mainly on a named surface. The agreed footprint of the Boltz-2 cluster is 23 residues of PtkA, 5 of them in the activator site and 1 in the ATP pocket. The AlphaFold 3 cluster agrees on 10 residues, 2 of them in the ATP pocket. `scripts/shared_residues.py` measures this in Step 12.4. The three named surfaces are listed in `structures/ptka/ptka_sites.txt`, carried over from [PDB 2VED](https://www.rcsb.org/structure/2VED) ([Olivares-Illana et al. 2008](https://doi.org/10.1371/journal.pbio.0060143)), and they cover 61 of the 237 residues of PtkA.
+Neither cluster sits mainly on a named surface. The agreed footprint of the Boltz-2 cluster is 22 residues of PtkA, 5 of them in the activator site and 1 in the ATP pocket. The AlphaFold 3 cluster agrees on 10 residues, 2 of them in the ATP pocket. `scripts/shared_residues.py` measures this in Step 12.5. The three named surfaces are listed in `structures/ptka/ptka_sites.txt`, carried over from [PDB 2VED](https://www.rcsb.org/structure/2VED) ([Olivares-Illana et al. 2008](https://doi.org/10.1371/journal.pbio.0060143)), and they cover 61 of the 237 residues of PtkA.
 
-The mutagenesis of [Shi et al. (2024)](https://doi.org/10.1073/pnas.2321890121) separates the two. None of the 10 AlphaFold 3 models brings Asn95, Tyr150 or Glu152 of DefA into the interface, against 4 of 16 in the Boltz-2 cluster, measured by `scripts/mutant_interface.py` in Step 12.5. A mutation can abolish binding without acting at the interface, so this counts against the AlphaFold 3 interface without confirming the other.
+The mutagenesis of [Shi et al. (2024)](https://doi.org/10.1073/pnas.2321890121) bears on one of the two. None of the 9 AlphaFold 3 models brings Asn95, Tyr150 or Glu152 of DefA into the interface, against 4 of 15 in the Boltz-2 cluster, measured by `scripts/mutant_interface.py` in Step 12.6.
+
+The test is one sided, for two reasons. It counts against a model only if the three mutations stop binding because those residues touch PtkA, and the experiment does not establish that; a mutation can also stop binding by unfolding DefA. And it cannot count for a model, because bringing one of the three residues into the interface is what a wrong model does by chance as readily as a right one, since 55 of the 120 models do it. So at best the experiment removes the AlphaFold 3 interface and leaves the other untested.
 
 Earlier versions of this repository assigned each model to the named surface holding a quarter or more of the PtkA residues it touched. That rule was our own and had no published basis, so it has been removed and its counts are not reported.
 
 Step 13 simulates `cplx_haddock`, `cplx_boltz` and `cplx_af3` with GROMACS and CHARMM36m, 100 ns each at 310.15 K, to ask which interfaces hold when both proteins move. Each complex is run three times from the same coordinates with different starting velocities, so nine runs in all, and a result that appears in one run alone is an accident of that trajectory.
 
 No complex separates. The two chains stay 0.16 to 0.17 nm apart for the whole 100 ns in all nine runs, so no placement is rejected. The three differ in what the interface does. `scripts/interface_trace.py` measures every number in the table below.
+
+Each complex was run three times, so each cell below holds three numbers, one for the first run and one for each of its two replicates, in that order.
 
 | Complex | Contacts, last 20 ns | DefA moved on PtkA | PtkA residues held in all three runs |
 | --- | --- | --- | --- |
@@ -66,7 +76,7 @@ No complex separates. The two chains stay 0.16 to 0.17 nm apart for the whole 10
 
 Read residue by residue with `scripts/contact_freq.py`, the three complexes are three different interfaces and each keeps its own. No PtkA residue is held in all nine runs. Arg13 comes closest, held in every `cplx_boltz` and `cplx_af3` run and in none of `cplx_haddock`. `cplx_haddock` keeps 11 to 16 of its held residues inside the activator site. `cplx_boltz` holds 29 to 36 residues spread from residue 1 to residue 225. `cplx_af3` holds 9 to 15, almost none in the activator site, and the eight it holds in all three runs include Thr91 and Phe94, which Shi et al. 2024 name as the pocket. AlphaFold 3 disagreed with the other four methods and is the one a simulation supports.
 
-One result argues against `cplx_boltz`. Two thirds of the DefA residues it holds lie at 1 to 58, the piece a yeast truncation says is not needed, and this is the same in all three of its runs, so the filter of Step 12.3b would drop the pose that the simulation likes best. Step 13.5 sets out both readings.
+One result argues against `cplx_boltz`. Two thirds of the DefA residues it holds lie at 1 to 58, the piece a yeast truncation says is not needed, and this is the same in all three of its runs, so the filter of Step 12.2 would drop the pose that the simulation likes best. Step 13.5 sets out both readings.
 
 ## How to run
 

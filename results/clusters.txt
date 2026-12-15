@@ -1,6 +1,5 @@
-cutoff 0.60 min_population 4 contact 5.0 A
+cutoff 0.75 min_population 4 contact 5.0 A
 1 ptka_defa/ptka_defa_model_0
-1 ptka_defa/ptka_defa_model_1
 1 ptka_defa/ptka_defa_model_2
 1 ptka_defa/ptka_defa_model_4
 1 ptka_defa_adp_mg/ptka_defa_adp_mg_model_0
@@ -15,7 +14,6 @@ cutoff 0.60 min_population 4 contact 5.0 A
 1 ptka_defa_ocs90_adp_mg/ptka_defa_ocs90_adp_mg_model_1
 1 ptka_defa_ocs90_adp_mg/ptka_defa_ocs90_adp_mg_model_3
 1 ptka_defa_ocs90_adp_mg/ptka_defa_ocs90_adp_mg_model_4
-2 af3_ptka_defa/fold_ptka_defa_model_0
 2 af3_ptka_defa/fold_ptka_defa_model_1
 2 af3_ptka_defa/fold_ptka_defa_model_2
 2 af3_ptka_defa/fold_ptka_defa_model_3
