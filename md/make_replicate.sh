@@ -15,7 +15,7 @@ set -e
 [ -d $DST ] && { echo "$DST exists already"; exit 1; }
 mkdir -p $DST
 cp $SRC/topol.top $SRC/em.gro $SRC/*.mdp $DST/
-cp $SRC/posre*.itp $DST/ 2>/dev/null || true
+cp $SRC/*.itp $DST/
 cp -r $SRC/charmm36-feb2026_cgenff-5.0.ff $DST/
 sed -i "s/^gen_seed.*/gen_seed = $SEED/" $DST/nvt.mdp
 sed -i "s/^ld-seed.*/ld-seed = $SEED/" $DST/nvt.mdp
