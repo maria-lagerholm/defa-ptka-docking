@@ -54,16 +54,13 @@ same as shown to be right. No model of any method reproduces any of the four
 contacts the paper names, and the simulations of Step 13 keep every complex in
 contact for 100 ns, so they reject nothing.
 
-### What would decide it
+### Where the two differ
 
-A mutation on the PtkA side, measured for binding. The two footprints share 10,
-12, 90, 94, 95, 96 and 119, so a mutation at any of those cannot tell them
-apart. Residues 87, 88 and 91 lie in the AlphaFold 3 footprint alone, and 1 to
-9, 97, 98, 112, 113, 115 and 131 in the Boltz-2 footprint alone. A mutation in
-one of those two sets, and not in the shared seven, separates the two answers.
-
-Thr88 and Thr91 are also two of the five PtkA residues Shi et al. name from
-their own docking, and both are in the AlphaFold 3 footprint alone.
+The two footprints share PtkA 10, 12, 90, 94, 95, 96 and 119. Residues 87, 88
+and 91 are in the AlphaFold 3 footprint alone, and 1 to 9, 97, 98, 112, 113,
+115 and 131 in the Boltz-2 footprint alone. Thr88 and Thr91 are also two of the
+five PtkA residues Shi et al. name from their own docking, and both fall in the
+AlphaFold 3 footprint alone.
 
 All 120 models are grouped by the interface they make, using the fraction of common contacts of [Rodrigues et al. (2012)](https://doi.org/10.1002/prot.24078). `scripts/pose_families.py` does the grouping in Step 12.2 of the notebook.
 
