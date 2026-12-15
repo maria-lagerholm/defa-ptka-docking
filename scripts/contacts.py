@@ -15,7 +15,7 @@ superposing the AlphaFold model of PtkA on the CapB kinase domain of PDB 2VED
 A model is given a site only when at least MIN_SHARE of the PtkA residues it
 touches lie in that site, and no other named site holds more. A model that
 grazes a site with one or two residues is reported as UNASSIGNED, because the
-three sites cover 57 of the 232 residues of PtkA and a patch nobody has named
+three sites cover 61 of the 237 residues of PtkA and a patch nobody has named
 would otherwise be filed under whichever site it happens to touch. Step 12.6 of
 the notebook groups the models by patch without using these lists, and Step 12.7
 shows why the share is a quarter. threshold_check.py measures it.

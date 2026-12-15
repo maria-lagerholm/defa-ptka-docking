@@ -5,10 +5,12 @@ in the files that come from a coordinate file, and OC3 in the files that come
 from the corrected Boltz-2 input of Step 9.2b. A model that carries either
 name with fewer oxygens is not the chemistry that was asked for.
 
-The atoms must also sit where a sulfonate sits. In a small molecule crystal
-the S to O bond is about 1.44 A and the O to S to O angle about 113 degrees.
-The script prints the range of both for every model, so a model with the
-right atoms in the wrong places is not read as correct.
+The atoms must also sit where a sulfonate sits. The reference is the residue
+as it came from the simulation, whose force field is CHARMM36m with CGenFF,
+and the HDOCK models carry that geometry unchanged. The script prints the
+range of the three S to O bonds and of the three O to S to O angles for every
+model, so a model with the right atoms in the wrong places is not read as
+correct.
 
 DefA is chain B, so only residue 90 of chain B is read.
 
