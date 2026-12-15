@@ -8,8 +8,8 @@ models whose patches overlap, and only then reports how much of each group lies
 in a known site.
 
 Two patches are called the same when the share of residues they have in common,
-over the residues in either, reaches OVERLAP. Groups are built by single linkage,
-so two models in one group need not overlap each other directly.
+over the residues in either, reaches OVERLAP. The model with the most neighbours
+starts a group and takes its neighbours with it, as `pose_families.py` does.
 
 Use: python3 patch_groups.py RESULTS_FOLDER
 """
@@ -57,24 +57,24 @@ def same_patch(one, other):
 
 
 def group(models):
-    label = list(range(len(models)))
-
-    def root_of(i):
-        while label[i] != i:
-            i = label[i]
-        return i
-
+    """The model with the most neighbours starts a group and takes them with it,
+    as in pose_families.py. Single linkage would chain two patches that merely
+    share an edge into one group."""
+    neighbours = {}
+    for i in range(len(models)):
+        neighbours[i] = set()
     for i in range(len(models)):
         for j in range(i + 1, len(models)):
             if same_patch(models[i][2], models[j][2]):
-                a = root_of(i)
-                b = root_of(j)
-                if a != b:
-                    label[b] = a
+                neighbours[i].add(j)
+                neighbours[j].add(i)
+    left = set(range(len(models)))
     groups = {}
-    for i in range(len(models)):
-        key = root_of(i)
-        groups.setdefault(key, []).append(i)
+    while left:
+        best = max(left, key=lambda i: len(neighbours[i] & left))
+        members = [best] + sorted(neighbours[best] & left)
+        groups[best] = members
+        left = left - set(members)
     return groups
 
 

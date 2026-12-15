@@ -12,11 +12,19 @@ superposing the AlphaFold model of PtkA on the CapB kinase domain of PDB 2VED
                   lies in the ring, i.e. the trans-autophosphorylation site.
   ACTIVATOR_SITE  where the TkmA activation domain binds, by homology to CapA1.
 
+A model is given a site only when at least MIN_SHARE of the PtkA residues it
+touches lie in that site, and no other named site holds more. A model that
+grazes a site with one or two residues is reported as UNASSIGNED, because the
+three sites cover 57 of the 232 residues of PtkA and a patch nobody has named
+would otherwise be filed under whichever site it happens to touch. Step 12.6 of
+the notebook groups the models by patch without using these lists.
+
 Use: python3 contacts.py MODEL.pdb [MODEL.pdb ...]
 """
 import sys, os, json
 
 CUT = 4.0
+MIN_SHARE = 0.25
 
 ATP_POCKET = {10, 11, 14, 52, 55, 56, 57, 58, 59, 60, 61, 83, 88, 161, 215, 216}
 SUBSTRATE_SITE = {54, 55, 59, 83, 85, 86, 163, 164, 166, 167, 194}
@@ -89,9 +97,18 @@ for fn in sys.argv[1:]:
         "activator site": sorted(ptka & ACTIVATOR_SITE),
         "Tyr cluster":    sorted(ptka & TYR_CLUSTER),
     }
-    # the site named is the surface DefA covers most, and nothing when it covers none
-    best = max(hit, key=lambda k: len(hit[k]))
-    site = "%s (%d residues)" % (best, len(hit[best])) if hit[best] else "OTHER SITE"
+    # the site named is the surface DefA covers most, and only when that surface holds
+    # at least MIN_SHARE of the PtkA residues the model touches; otherwise UNASSIGNED.
+    # the Tyr cluster is three residues, too small to be named a site, so it is left
+    # out of the choice and reported below as a detail of the model.
+    named = ["ATP pocket", "substrate site", "activator site"]
+    best = max(named, key=lambda k: len(hit[k]))
+    share = len(hit[best]) / len(ptka) if ptka else 0.0
+    if share >= MIN_SHARE:
+        site = "%s (%d of %d residues)" % (best, len(hit[best]), len(ptka))
+    else:
+        site = "UNASSIGNED (%d of %d residues in the nearest named site)" % (
+            len(hit[best]), len(ptka))
     # a flag is raised only when that DefA residue itself touches a pocket residue;
     # being somewhere in the interface while another residue touches the pocket does not count
     in_pocket = {x[0] for x in p if x[2] in ATP_POCKET}
