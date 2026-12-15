@@ -44,7 +44,7 @@ Every setting comes from that paper. The cutoff is 0.75, which the authors reach
 
 Step 12.3 repeats the clustering at 0.50, 0.60, 0.75 and 0.90. The same two clusters appear at the first three, with 16, 16 and 15 Boltz-2 models and 8 AlphaFold 3 models, so the result does not depend on the threshold. At 0.90 the clusters break up, which is the sharp drop the paper reports at that value.
 
-Rodrigues et al. apply these settings to the output of one run of one program. Pooling five programs is our own analysis, so the clusters say which interfaces recur across this set of 120 models and nothing more general.
+Rodrigues et al. apply these settings to the output of one run of one program. Pooling five programs is our own analysis, so the clusters say which interfaces recur across this set of 120 models.
 
 Two clusters come out. One holds 15 of the 20 Boltz-2 models across all four of its inputs, the other 8 of the 10 AlphaFold 3 models. The remaining 75 models are singletons, and HDOCK, ClusPro and HADDOCK produce no group that meets the cutoff and the population threshold. A docking program returns ten best guesses for each input and is built to make them different from one another, so these three disagree with themselves. Their best models may still be right, and this test does not judge them.
 
