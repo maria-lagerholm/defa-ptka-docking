@@ -58,7 +58,6 @@ The mutagenesis of [Shi et al. (2024)](https://doi.org/10.1073/pnas.2321890121) 
 
 The test is one sided, for two reasons. It counts against a model only if the three mutations stop binding because those residues touch PtkA, and the experiment does not establish that; a mutation can also stop binding by unfolding DefA. And it cannot count for a model, because bringing one of the three residues into the interface is what a wrong model does by chance as readily as a right one, since 55 of the 120 models do it. So at best the experiment removes the AlphaFold 3 interface and leaves the other untested.
 
-Earlier versions of this repository assigned each model to the named surface holding a quarter or more of the PtkA residues it touched. That rule was our own and had no published basis, so it has been removed and its counts are not reported.
 
 Step 13 simulates `cplx_haddock`, `cplx_boltz` and `cplx_af3` with GROMACS and CHARMM36m, 100 ns each at 310.15 K, to ask which interfaces hold when both proteins move. Each complex is run three times from the same coordinates with different starting velocities, so nine runs in all, and a result that appears in one run alone is an accident of that trajectory.
 
