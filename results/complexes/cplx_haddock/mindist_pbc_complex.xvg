@@ -4,9 +4,9 @@
 # 
 # Executable:   /software/sse2/el9_epyc9005/easybuild/scripted/software/gromacs/2026.3-cpu/bin/gmx_mpi
 # Data prefix:  /software/sse2/el9_epyc9005/easybuild/scripted/software/gromacs/2026.3-cpu
-# Working dir:  /nobackup/proj/disk/bykinase-peptides/personal/marlag/defa-ptka/CHARMM36m/complexes/cplx_haddock
+# Working dir:  $ROOT/CHARMM36m/complexes/cplx_haddock
 # Command line:
-#   gmx_mpi mindist -s /nobackup/proj/disk/bykinase-peptides/personal/marlag/defa-ptka/CHARMM36m/complexes/cplx_haddock/analysis/protein.tpr -f /nobackup/proj/disk/bykinase-peptides/personal/marlag/defa-ptka/CHARMM36m/complexes/cplx_haddock/analysis/on_ptka.xtc -n /nobackup/proj/disk/bykinase-peptides/personal/marlag/defa-ptka/CHARMM36m/complexes/cplx_haddock/analysis/chains.ndx -pi -od /nobackup/proj/disk/bykinase-peptides/personal/marlag/defa-ptka/CHARMM36m/complexes/cplx_haddock/analysis/mindist_pbc_complex.xvg -tu ns
+#   gmx_mpi mindist -s $ROOT/CHARMM36m/complexes/cplx_haddock/analysis/protein.tpr -f $ROOT/CHARMM36m/complexes/cplx_haddock/analysis/on_ptka.xtc -n $ROOT/CHARMM36m/complexes/cplx_haddock/analysis/chains.ndx -pi -od $ROOT/CHARMM36m/complexes/cplx_haddock/analysis/mindist_pbc_complex.xvg -tu ns
 # gmx mindist is part of G R O M A C S:
 #
 # Georgetown Riga Oslo Madrid Amsterdam Chisinau Stockholm

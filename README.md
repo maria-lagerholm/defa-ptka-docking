@@ -34,23 +34,21 @@ The activator site of PtkA, the surface where its activator TkmA binds, takes 74
 
 A model is given a site only when a quarter of the PtkA residues it touches lie in that site. A quarter and not a half, because a model touches 8 to 35 residues of PtkA while the substrate site has 9 open residues and the ATP pocket 12, so a half would put those two sites out of reach for 42 and 14 of the 120 models. `scripts/threshold_check.py` measures it. The other 39 models are reported as unassigned rather than forced onto the nearest named surface, because the three known surfaces cover 61 of the 237 residues of PtkA. Grouping the models by the patch they cover, with no list of sites, finds a patch of 13 models from three methods over residues 22 to 38, 72 to 74 and 227 to 232 that belongs to no named surface. Step 12.6 of the notebook gives it.
 
-Step 13 simulates `cplx_haddock`, `cplx_boltz` and `cplx_af3` with GROMACS and CHARMM36m, 100 ns each at 310.15 K, to ask which interfaces hold when both proteins move.
+Step 13 simulates `cplx_haddock`, `cplx_boltz` and `cplx_af3` with GROMACS and CHARMM36m, 100 ns each at 310.15 K, to ask which interfaces hold when both proteins move. Each complex is run three times from the same coordinates with different starting velocities, so nine runs in all, and a result that appears in one run alone is an accident of that trajectory.
 
-None of the three comes apart. The two chains stay about 0.16 nm apart for the whole 100 ns in every run, so no placement is rejected. They differ in what the interface does.
+None of the three comes apart. The two chains stay 0.16 to 0.17 nm apart for the whole 100 ns in all nine runs, so no placement is rejected. They differ in what the interface does.
 
-| Run | Contacts, first 5 ns | Contacts, last 20 ns | DefA moved on PtkA |
+| Complex | Contacts, last 20 ns | DefA moved on PtkA | PtkA residues held in all three runs |
 | --- | --- | --- | --- |
-| `cplx_haddock` | 676 | 299 | 1.41 nm |
-| `cplx_boltz` | 925 | 901 | 0.66 nm |
-| `cplx_af3` | 405 | 366 | 0.98 nm |
+| `cplx_haddock` | 299, 482, 527 | 1.41, 0.86, 1.69 nm | 7 |
+| `cplx_boltz` | 901, 1044, 1220 | 0.66, 0.27, 0.41 nm | 23 |
+| `cplx_af3` | 366, 666, 502 | 0.98, 0.92, 0.72 nm | 8 |
 
-`cplx_boltz` keeps its interface. `cplx_haddock` loses more than half its contacts and DefA slides to another part of the same surface, so the placement HADDOCK scored best is not the one that survives. The complex stays at least 1.99 nm from its own image across the wall of the box in every frame of all three runs, so none of this is a box artefact. Step 13.4 of the notebook gives the figure, the fold of each protein, the box check and the limits of reading it this way.
+`cplx_boltz` keeps its interface in every run. `cplx_haddock` slides to another part of the same surface in two runs of three and keeps only 7 of about 20 residues, so the placement HADDOCK scored best is unsteady. The loss of more than half its contacts happens in one run only and is not a property of the pose. The spread of the contact count between runs of one complex, 901 to 1220 for `cplx_boltz`, is itself a result, because it says that two placements differ in size only when they differ by more than about a third. On that test `cplx_boltz` buries more surface than the other two, and the other two cannot be ranked against each other. Step 13.4 of the notebook gives the figure, the fold of each protein, the box check and the limits of reading it this way.
 
-Read residue by residue, the three runs are three different interfaces. No PtkA residue is held for more than half the frames in all three, and only Arg13 in two of them. `cplx_haddock` keeps 16 of its 20 held residues inside the activator site. `cplx_boltz` spreads over 29 residues from one end of PtkA to the other. `cplx_af3` holds only nine, and three of them are Thr88, Thr91 and Phe94, which Shi et al. 2024 name as the pocket, so the one method that disagreed with the rest is the one whose placement a simulation supports.
+Read residue by residue, the three complexes are three different interfaces and each keeps its own. No PtkA residue is held in all nine runs. Arg13 comes closest, held in all three `cplx_boltz` runs and all three `cplx_af3` runs and in none of `cplx_haddock`. `cplx_haddock` keeps 11 to 16 of its held residues inside the activator site. `cplx_boltz` spreads over 29 to 36 residues from one end of PtkA to the other. `cplx_af3` holds 9 to 15, almost none in the activator site, and the eight it holds in all three runs include Thr91 and Phe94, which Shi et al. 2024 name as the pocket, so the one method that disagreed with the rest is the one whose placement a simulation supports.
 
-One result cuts the other way. Two thirds of the DefA residues that `cplx_boltz` holds lie at 1 to 58, the piece a yeast truncation says is not needed, so the filter of Step 12.3b would drop the pose that the simulation likes best. Step 13.5 sets out both readings.
-
-Six replicates were started on 15 December 2026, two per complex, differing from their parents only in the starting velocities. They will say whether the ranking above is a result or one trajectory's accident.
+One result cuts the other way. Two thirds of the DefA residues that `cplx_boltz` holds lie at 1 to 58, the piece a yeast truncation says is not needed, and this is the same in all three of its runs, so the filter of Step 12.3b would drop the pose that the simulation likes best. Step 13.5 sets out both readings.
 
 ## How to run
 

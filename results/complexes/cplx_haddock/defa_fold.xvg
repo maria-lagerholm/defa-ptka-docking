@@ -4,9 +4,9 @@
 # 
 # Executable:   /software/sse2/el9_epyc9005/easybuild/scripted/software/gromacs/2026.3-cpu/bin/gmx_mpi
 # Data prefix:  /software/sse2/el9_epyc9005/easybuild/scripted/software/gromacs/2026.3-cpu
-# Working dir:  /nobackup/proj/disk/bykinase-peptides/personal/marlag/defa-ptka/CHARMM36m/complexes/cplx_haddock
+# Working dir:  $ROOT/CHARMM36m/complexes/cplx_haddock
 # Command line:
-#   gmx_mpi rms -s /nobackup/proj/disk/bykinase-peptides/personal/marlag/defa-ptka/CHARMM36m/complexes/cplx_haddock/analysis/protein.tpr -f /nobackup/proj/disk/bykinase-peptides/personal/marlag/defa-ptka/CHARMM36m/complexes/cplx_haddock/analysis/on_ptka.xtc -n /nobackup/proj/disk/bykinase-peptides/personal/marlag/defa-ptka/CHARMM36m/complexes/cplx_haddock/analysis/chains.ndx -o /nobackup/proj/disk/bykinase-peptides/personal/marlag/defa-ptka/CHARMM36m/complexes/cplx_haddock/analysis/defa_fold.xvg -tu ns
+#   gmx_mpi rms -s $ROOT/CHARMM36m/complexes/cplx_haddock/analysis/protein.tpr -f $ROOT/CHARMM36m/complexes/cplx_haddock/analysis/on_ptka.xtc -n $ROOT/CHARMM36m/complexes/cplx_haddock/analysis/chains.ndx -o $ROOT/CHARMM36m/complexes/cplx_haddock/analysis/defa_fold.xvg -tu ns
 # gmx rms is part of G R O M A C S:
 #
 # God Rules Over Mankind, Animals, Cosmos and Such

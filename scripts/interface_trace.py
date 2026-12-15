@@ -1,11 +1,16 @@
 """Say what happened to a docked interface during a simulation.
 
-Three tables written by the pipeline are read for each run.
+Five tables written by the pipeline are read for each run.
 
   numcont.xvg       the number of atom pairs of the two chains within 0.4 nm
   mindist_AB.xvg    the shortest distance between the two chains, in nm
   defa_on_ptka.xvg  the RMSD of the DefA alpha carbons after fitting the
                     structure on the PtkA alpha carbons, in nm
+  ptka_fold.xvg     the RMSD of the PtkA alpha carbons on themselves, in nm
+  defa_fold.xvg     the RMSD of the DefA alpha carbons on themselves, in nm
+
+The last two say whether either protein changed shape, as a check that
+nothing came apart.
 
 The first window is the first 5 ns and the last window the last 20 ns. A run
 is called held when the two chains still touch in the last window, that is
@@ -46,20 +51,26 @@ def window(times, values, start, end):
     return sum(chosen) / len(chosen)
 
 
-print("%-16s %9s %9s %9s %9s %9s  %s" % (
-    "run", "ns", "contacts", "contacts", "gap nm", "moved nm", "outcome"))
-print("%-16s %9s %9s %9s %9s %9s" % ("", "", "first", "last", "last", "last"))
+print("%-16s %6s %9s %9s %7s %8s %7s %7s  %s" % (
+    "run", "ns", "contacts", "contacts", "gap nm", "moved nm",
+    "PtkA nm", "DefA nm", "outcome"))
+print("%-16s %6s %9s %9s %7s %8s %7s %7s" % (
+    "", "", "first", "last", "last", "last", "fold", "fold"))
 
 for folder in sys.argv[1:]:
     times, contacts = read(folder + "/numcont.xvg")
     gap_times, gaps = read(folder + "/mindist_AB.xvg")
     rms_times, moved = read(folder + "/defa_on_ptka.xvg")
+    pf_times, ptka_fold = read(folder + "/ptka_fold.xvg")
+    df_times, defa_fold = read(folder + "/defa_fold.xvg")
 
     end = times[-1]
     first = window(times, contacts, 0.0, FIRST)
     last = window(times, contacts, end - LAST, end)
     gap = window(gap_times, gaps, end - LAST, end)
     drift = window(rms_times, moved, end - LAST, end)
+    ptka_shape = window(pf_times, ptka_fold, end - LAST, end)
+    defa_shape = window(df_times, defa_fold, end - LAST, end)
 
     if gap > TOUCHING:
         outcome = "the chains part"
@@ -68,5 +79,6 @@ for folder in sys.argv[1:]:
     else:
         outcome = "held"
 
-    print("%-16s %9.1f %9.0f %9.0f %9.2f %9.2f  %s" % (
-        os.path.basename(folder), end, first, last, gap, drift, outcome))
+    print("%-16s %6.1f %9.0f %9.0f %7.2f %8.2f %7.2f %7.2f  %s" % (
+        os.path.basename(folder), end, first, last, gap, drift,
+        ptka_shape, defa_shape, outcome))

@@ -1,6 +1,8 @@
-"""Draw what happened to the three docked interfaces during 100 ns.
+"""Draw what happened to the docked interfaces during 100 ns.
 
-Three rows, one measurement each, all three runs on every row.
+Three rows, one measurement each, every run on every row. A run keeps the
+colour of its complex, so the three runs of one complex are one colour. The
+parent run is a solid line, replicate 2 dashed and replicate 3 dotted.
 
   numcont.xvg       atom pairs of the two chains within 0.4 nm
   mindist_AB.xvg    the shortest distance between the two chains, in nm
@@ -17,8 +19,23 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-COLOURS = ["#1f4e79", "#2e7d32", "#7b1fa2"]
+COLOURS = {"cplx_haddock": "#1f4e79", "cplx_boltz": "#2e7d32", "cplx_af3": "#7b1fa2"}
+STYLES = {"": "solid", "_r2": "dashed", "_r3": "dotted"}
 TOUCHING = 0.4
+
+
+def colour_of(name):
+    for key in COLOURS:
+        if name.startswith(key):
+            return COLOURS[key]
+    return "#444444"
+
+
+def style_of(name):
+    for key in STYLES:
+        if key and name.endswith(key):
+            return STYLES[key]
+    return "solid"
 
 
 def read(path):
@@ -58,10 +75,12 @@ figure, axes = plt.subplots(3, 1, figsize=(8, 9), sharex=True)
 for row in range(3):
     axis = axes[row]
     for i in range(len(folders)):
+        name = os.path.basename(folders[i])
+        colour = colour_of(name)
         times, values = read(os.path.join(folders[i], rows[row][0]))
-        axis.plot(times, values, color=COLOURS[i % 3], linewidth=0.5, alpha=0.25)
-        axis.plot(times, smooth(values, 100), color=COLOURS[i % 3], linewidth=1.4,
-                  label=os.path.basename(folders[i]))
+        axis.plot(times, values, color=colour, linewidth=0.5, alpha=0.15)
+        axis.plot(times, smooth(values, 100), color=colour, linewidth=1.4,
+                  linestyle=style_of(name), label=name)
     axis.set_ylabel(rows[row][1])
     axis.grid(True, linewidth=0.3, alpha=0.5)
     if rows[row][0] == "mindist_AB.xvg":

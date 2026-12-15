@@ -4,7 +4,7 @@
 # 
 # Executable:   /software/sse2/el9_gh200/easybuild/scripted/software/gromacs/2026.3-gpu/bin/gmx_mpi
 # Data prefix:  /software/sse2/el9_gh200/easybuild/scripted/software/gromacs/2026.3-gpu
-# Working dir:  /nobackup/proj/disk/bykinase-peptides/personal/marlag/defa-ptka/CHARMM36m/complexes/cplx_af3
+# Working dir:  $ROOT/CHARMM36m/complexes/cplx_af3
 # Command line:
 #   gmx_mpi rmsf -s analysis/protein.tpr -f analysis/md_center.xtc -o analysis/rmsf.xvg -res
 # gmx rmsf is part of G R O M A C S:
