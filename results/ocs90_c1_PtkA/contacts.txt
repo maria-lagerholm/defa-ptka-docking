@@ -1,5 +1,5 @@
 
-== results/ocs90_c1_PtkA/model.000.00.pdb    -> UNASSIGNED (6 of 31 residues in the nearest named site)  [TAIL IN POCKET]
+== results/ocs90_c1_PtkA/model.000.00.pdb    -> 31 PtkA residues touched, of them ATP pocket 5, substrate site 6, activator site 1  [TAIL IN POCKET]
   DefA interface: 40,42,43,45,62,63,64,65,66,84,87,88,89,91,97,125,152,153,155,156,157,158,159,160
   PtkA interface: 4,7,56,59,60,83,85,86,87,88,90,91,106,130,131,132,133,136,137,138,140,141,142,143,145,166,167,169,173,176,206
   ATP pocket:     56,59,60,83,88
@@ -8,7 +8,7 @@
   Shi et al. set: 59,88,91   (only 59 and 88 of these line the nucleotide)
   DefA->ATP pocket pairs: MET158-THR88; GLU159-GLY56; GLY160-LYS59; GLY160-SER60; GLY160-ASP83; GLY160-THR88
 
-== results/ocs90_c1_PtkA/model.000.01.pdb    -> activator site (6 of 13 residues)
+== results/ocs90_c1_PtkA/model.000.01.pdb    -> 13 PtkA residues touched, of them ATP pocket 2, substrate site 2, activator site 6
   DefA interface: 36,40,41,42,43,44,45,62,63,64,65,66,87,88,89,97,125,128,152,155,156,157
   PtkA interface: 1,2,3,4,5,6,7,10,56,85,86,131,189
   ATP pocket:     10,56
@@ -16,13 +16,13 @@
   activator site: 1,2,3,4,5,189
   DefA->ATP pocket pairs: GLY64-ARG10; ASP65-ARG10; ASP66-ARG10; ASP66-GLY56
 
-== results/ocs90_c1_PtkA/model.000.02.pdb    -> activator site (9 of 17 residues)
+== results/ocs90_c1_PtkA/model.000.02.pdb    -> 17 PtkA residues touched, of them ATP pocket 0, substrate site 0, activator site 9
   DefA interface: 36,40,41,43,62,63,64,65,66,67,69,87,97,123,124,125,126,128,150,152,155,156,158,159
   PtkA interface: 30,31,33,34,35,38,199,210,214,217,220,221,222,225,226,227,228
   activator site: 31,35,199,210,214,217,220,221,225
   Tyr cluster:    225,227,228
 
-== results/ocs90_c1_PtkA/model.000.03.pdb    -> UNASSIGNED (6 of 29 residues in the nearest named site)  [TAIL IN POCKET]
+== results/ocs90_c1_PtkA/model.000.03.pdb    -> 29 PtkA residues touched, of them ATP pocket 2, substrate site 6, activator site 1  [TAIL IN POCKET]
   DefA interface: 43,45,63,64,65,66,81,84,85,86,87,97,99,104,105,123,124,125,128,152,155,156,157,158,159,160
   PtkA interface: 4,7,54,55,85,86,87,88,90,91,131,133,140,141,142,145,165,166,167,168,169,172,173,176,193,197,200,204,206
   ATP pocket:     55,88
@@ -31,7 +31,7 @@
   Shi et al. set: 88,91   (only 59 and 88 of these line the nucleotide)
   DefA->ATP pocket pairs: THR85-PRO55; GLU159-THR88
 
-== results/ocs90_c1_PtkA/model.000.04.pdb    -> activator site (11 of 25 residues)  [TAIL IN POCKET]
+== results/ocs90_c1_PtkA/model.000.04.pdb    -> 25 PtkA residues touched, of them ATP pocket 2, substrate site 0, activator site 11  [TAIL IN POCKET]
   DefA interface: 40,42,43,45,63,64,65,66,85,87,88,89,91,99,101,125,147,148,150,153,155,156,157,158,159,160
   PtkA interface: 28,31,33,34,35,37,38,41,44,73,74,75,121,122,199,211,212,213,214,215,216,217,226,227,228
   ATP pocket:     215,216
@@ -39,7 +39,7 @@
   Tyr cluster:    227,228
   DefA->ATP pocket pairs: GLY160-ASN215; GLY160-GLY216
 
-== results/ocs90_c1_PtkA/model.000.05.pdb    -> UNASSIGNED (2 of 23 residues in the nearest named site)  [TAIL IN POCKET]
+== results/ocs90_c1_PtkA/model.000.05.pdb    -> 23 PtkA residues touched, of them ATP pocket 1, substrate site 2, activator site 1  [TAIL IN POCKET]
   DefA interface: 42,43,45,62,63,64,65,66,67,68,86,87,88,124,125,128,153,155,156,157,158,159,160
   PtkA interface: 4,7,85,86,87,88,90,97,106,107,108,129,130,131,133,134,137,138,140,141,142,143,145
   ATP pocket:     88
@@ -48,7 +48,7 @@
   Shi et al. set: 88   (only 59 and 88 of these line the nucleotide)
   DefA->ATP pocket pairs: GLU159-THR88; GLY160-THR88
 
-== results/ocs90_c1_PtkA/model.000.06.pdb    -> substrate site (9 of 25 residues)
+== results/ocs90_c1_PtkA/model.000.06.pdb    -> 25 PtkA residues touched, of them ATP pocket 7, substrate site 9, activator site 6
   DefA interface: 1,2,3,4,5,6,27,30,36,37,38,41,42,43,44,45,46,62,63,64,86,87,91,97,125,128,129,152,155,158
   PtkA interface: 1,2,3,4,6,7,10,11,13,53,54,55,56,59,83,86,88,91,163,164,166,167,168,189,191
   ATP pocket:     10,11,55,56,59,83,88
@@ -57,7 +57,7 @@
   Shi et al. set: 59,88,91   (only 59 and 88 of these line the nucleotide)
   DefA->ATP pocket pairs: VAL3-PRO55; LYS4-PRO55; LYS5-ASP83; TYR36-ARG10; ASP37-GLY56; THR38-PRO55; THR38-GLY56; GLU41-PRO55; GLU41-GLY56; GLU41-LYS59; GLU41-ASP83; GLU41-THR88; MET42-THR88; ASP43-MET11; ASP43-THR88; GLY44-ARG10; GLU62-ARG10
 
-== results/ocs90_c1_PtkA/model.000.07.pdb    -> UNASSIGNED (7 of 35 residues in the nearest named site)  [TAIL IN POCKET]
+== results/ocs90_c1_PtkA/model.000.07.pdb    -> 35 PtkA residues touched, of them ATP pocket 7, substrate site 0, activator site 7  [TAIL IN POCKET]
   DefA interface: 6,7,8,10,42,43,45,63,65,66,83,84,85,86,87,88,91,94,97,99,104,123,124,125,128,152,153,155,157,158,159,160
   PtkA interface: 5,9,10,12,13,14,16,18,19,20,21,22,25,56,57,58,72,73,74,94,118,119,120,121,186,189,215,216,218,221,231,234,235,236,237
   ATP pocket:     10,14,56,57,58,215,216
@@ -65,13 +65,13 @@
   Shi et al. set: 19,94   (only 59 and 88 of these line the nucleotide)
   DefA->ATP pocket pairs: GLU159-ARG10; GLU159-ASN14; GLU159-GLY58; GLU159-ASN215; GLY160-GLY56; GLY160-GLU57; GLY160-GLY58; GLY160-ASN215; GLY160-GLY216
 
-== results/ocs90_c1_PtkA/model.000.08.pdb    -> activator site (14 of 30 residues)
+== results/ocs90_c1_PtkA/model.000.08.pdb    -> 30 PtkA residues touched, of them ATP pocket 0, substrate site 0, activator site 14
   DefA interface: 8,9,36,37,39,40,41,42,43,45,62,63,64,65,67,87,88,89,91,94,97,123,124,125,126,152,155,156,157,160
   PtkA interface: 30,31,32,33,34,35,36,38,39,41,42,73,74,121,122,156,182,192,199,208,209,210,211,212,213,214,217,226,227,228
   activator site: 31,32,35,36,182,192,199,209,210,211,212,213,214,217
   Tyr cluster:    227,228
 
-== results/ocs90_c1_PtkA/model.000.09.pdb    -> activator site (12 of 26 residues)
+== results/ocs90_c1_PtkA/model.000.09.pdb    -> 26 PtkA residues touched, of them ATP pocket 0, substrate site 0, activator site 12
   DefA interface: 42,43,45,62,65,66,67,68,84,85,86,87,88,102,103,104,107,118,119,120,121,124,125,126,127,128,155,158,159,160
   PtkA interface: 28,29,31,32,34,35,38,212,213,214,217,220,221,222,223,225,226,227,228,229,231,232,233,234,235,236
   activator site: 28,29,31,32,35,212,213,214,217,220,221,225

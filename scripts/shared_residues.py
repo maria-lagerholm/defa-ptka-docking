@@ -1,7 +1,31 @@
-# Which residues the activator site models of each method hold in common.
-import glob
+"""Which residues the models of one cluster hold in common.
+
+A cluster is a group of models that make the same interface, written by
+pose_families.py into results/clusters.txt. For each cluster this lists the
+residues of PtkA and of DefA that lie in the interface of half or more of its
+models, which is the footprint the cluster agrees on.
+
+The same count is made for each method over all its models, as a check on
+whether a method agrees with itself outside its cluster.
+
+Use: python3 shared_residues.py FOLDER [FOLDER ...]
+"""
 import os
 import sys
+
+OFTEN = 0.5
+CLUSTERS = "results/clusters.txt"
+SITES = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                     "..", "structures", "ptka", "ptka_sites.txt")
+
+
+def read_site(name):
+    out = set()
+    for line in open(SITES):
+        if line.startswith(name):
+            for text in line.split()[1:]:
+                out.add(int(text))
+    return out
 
 
 def method_of(job):
@@ -16,56 +40,77 @@ def method_of(job):
     return "ClusPro"
 
 
-def read_models(path):
+def read_models(path, job):
     models = []
-    activator = False
+    current = {}
+    name = None
     for line in open(path):
         if line.startswith("=="):
-            activator = line.split("->")[1].strip().startswith("activator site")
-            current = {}
+            name = os.path.basename(line.split()[1])[:-4]
+            current = {"name": job + "/" + name}
         text = line.strip()
         if text.startswith("DefA interface:"):
             current["DefA"] = set(int(x) for x in text.split(":")[1].replace(",", " ").split())
         if text.startswith("PtkA interface:"):
             current["PtkA"] = set(int(x) for x in text.split(":")[1].replace(",", " ").split())
-            if activator:
-                models.append(current)
+            models.append(current)
     return models
 
 
-models_of = {}
+def read_clusters():
+    out = {}
+    if not os.path.exists(CLUSTERS):
+        return out
+    lines = open(CLUSTERS).read().split("\n")
+    for line in lines[1:]:
+        parts = line.split()
+        if len(parts) == 2:
+            out[parts[1]] = int(parts[0])
+    return out
+
+
+def common(models, protein):
+    counts = {}
+    for model in models:
+        for residue in model[protein]:
+            counts[residue] = counts.get(residue, 0) + 1
+    out = set()
+    for residue in counts:
+        if counts[residue] >= OFTEN * len(models):
+            out.add(residue)
+    return out
+
+
+every = []
 for folder in sys.argv[1:]:
     path = os.path.join(folder, "contacts.txt")
-    if not os.path.exists(path):
+    if os.path.exists(path):
+        every.extend(read_models(path, os.path.basename(folder)))
+
+cluster_of = read_clusters()
+numbers = sorted(set(cluster_of.values()))
+
+for number in numbers:
+    models = []
+    for model in every:
+        if cluster_of.get(model["name"]) == number:
+            models.append(model)
+    print("cluster %d, %d models" % (number, len(models)))
+    footprint = common(models, "PtkA")
+    print("  PtkA in half or more: %s" % sorted(footprint))
+    print("  DefA in half or more: %s" % sorted(common(models, "DefA")))
+    for site in ["ATP_POCKET", "SUBSTRATE_SITE", "ACTIVATOR_SITE"]:
+        shared = sorted(footprint & read_site(site))
+        print("  of those, %-15s %d  %s" % (site, len(shared), shared))
+
+print("")
+for method in ["HDOCK", "ClusPro", "HADDOCK", "Boltz-2", "AlphaFold 3"]:
+    models = []
+    for model in every:
+        if method_of(model["name"].split("/")[0]) == method:
+            models.append(model)
+    if not models:
         continue
-    job = os.path.basename(folder)
-    models_of.setdefault(method_of(job), []).extend(read_models(path))
-
-often = {}
-for method in ["HDOCK", "ClusPro", "HADDOCK", "Boltz-2"]:
-    models = models_of[method]
+    print("%s, %d models" % (method, len(models)))
     for protein in ["PtkA", "DefA"]:
-        counts = {}
-        for model in models:
-            for residue in model[protein]:
-                counts[residue] = counts.get(residue, 0) + 1
-        common = set()
-        for residue in counts:
-            if counts[residue] >= 0.5 * len(models):
-                common.add(residue)
-        often.setdefault(protein, []).append(common)
-        print(method, len(models), "models,", protein, "in half or more:", sorted(common))
-
-for protein in ["PtkA", "DefA"]:
-    sets = often[protein]
-    in_all = sets[0] & sets[1] & sets[2] & sets[3]
-    in_three = set()
-    for residue in sets[0] | sets[1] | sets[2] | sets[3]:
-        count = 0
-        for one in sets:
-            if residue in one:
-                count = count + 1
-        if count >= 3:
-            in_three.add(residue)
-    print(protein, "in all four methods:", sorted(in_all))
-    print(protein, "in three of four:", sorted(in_three))
+        print("  %s in half or more: %s" % (protein, sorted(common(models, protein))))
