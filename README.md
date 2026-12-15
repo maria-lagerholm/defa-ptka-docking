@@ -4,13 +4,13 @@ DefA is the peptide deformylase of *Bacillus subtilis* (UniProt P94462), PtkA th
 
 | Method | Principle | What was submitted | Where it runs | Reference |
 | --- | --- | --- | --- | --- |
-| ClusPro | rigid shape fitting | 3 jobs, 10 models each: `ocs90`, `cys90p` and the control | web browser | [Kozakov et al. (2017)](https://doi.org/10.1038/nprot.2016.169) |
-| HDOCK | template search, then rigid shape fitting | 3 jobs, 10 models each: `ocs90`, `cys90p` and the control | web browser | [Yan et al. (2020)](https://doi.org/10.1038/s41596-020-0312-x) |
-| HADDOCK | flexible docking, the surfaces move where they touch | 3 jobs, 10 models each: `ocs90`, `cys90p` and the control. Used a second time to relax the 30 HDOCK models of those same three inputs, see Step 11d | the cluster Arrhenius | [van Zundert et al. (2016)](https://doi.org/10.1016/j.jmb.2015.09.014) |
-| Boltz-2 | prediction of the complex from the two sequences | 4 jobs, 5 models each: each sequence with and without ADP and Mg | the cluster Arrhenius | a preprint only |
-| AlphaFold 3 | prediction of the complex from the two sequences | 2 jobs, 5 models each: the plain sequence with and without ADP and Mg | its own web server | [Abramson et al. (2024)](https://doi.org/10.1038/s41586-024-07487-w) |
+| ClusPro | rigid shape fitting | 3 jobs of 10 models, `ocs90`, `cys90p` and the control | web browser | [Kozakov et al. (2017)](https://doi.org/10.1038/nprot.2016.169) |
+| HDOCK | template search, then rigid shape fitting | 3 jobs of 10 models, `ocs90`, `cys90p` and the control | web browser | [Yan et al. (2020)](https://doi.org/10.1038/s41596-020-0312-x) |
+| HADDOCK | flexible docking, the surfaces move where they touch | 3 jobs of 10 models, `ocs90`, `cys90p` and the control. Used a second time to relax the 30 HDOCK models of those same three inputs, see Step 11d | the cluster Arrhenius | [van Zundert et al. (2016)](https://doi.org/10.1016/j.jmb.2015.09.014) |
+| Boltz-2 | prediction of the complex from the two sequences | 4 jobs of 5 models, each sequence with and without ADP and Mg | the cluster Arrhenius | a preprint only |
+| AlphaFold 3 | prediction of the complex from the two sequences | 2 jobs of 5 models, the plain sequence with and without ADP and Mg | its own web server | [Abramson et al. (2024)](https://doi.org/10.1038/s41586-024-07487-w) |
 
- `ocs90` and `cys90p` are cluster representatives of two simulations in the [molecular dynamics repository](https://github.com/maria-lagerholm/defa-ptka-md), alike except that Cys90 is oxidised to the residue OCS in the first. The control is the AlphaFold model of DefA with no simulation behind it, which asks whether the simulation changed the answer. The two methods that read a sequence take no structure, so they have no control.
+ `ocs90` and `cys90p` are the shapes of two sets of five joined simulations in the [molecular dynamics repository](https://github.com/maria-lagerholm/defa-ptka-md), alike except that Cys90 is oxidised to the residue OCS in the first. A shape is the centre of the largest cluster, the form DefA holds most of the time. The control is the AlphaFold model of DefA with no simulation behind it, which asks whether the simulation changed the answer. The two methods that read a sequence take no structure, so they have no control.
 
 ClusPro, AlphaFold 3 and HADDOCK have no parameters for OCS and receive the `_dock_cys90.pdb` copy of `ocs90`, in which residue 90 is a plain cysteine. HDOCK keeps OCS. Boltz-2 builds it from a modification line.
 
@@ -24,7 +24,7 @@ ClusPro, AlphaFold 3 and HADDOCK have no parameters for OCS and receive the `_do
 | `results` | the models of each docking job, with their scores in `contacts.txt`. The AlphaFold 3 models are the `.cif` files the server wrote, which Step 11b.4 converts |
 | `af3` | the job file `af3_jobs.json` for the AlphaFold Server |
 | `scripts` | the Python helpers the steps call |
-| `jobs.txt` | which job was submitted where, and when |
+| `jobs.txt` | which job was submitted where |
 | `boltz` | the Boltz-2 job scripts and the log |
 | `known_hosts` | the public key of the Arrhenius login node |
 
@@ -44,9 +44,9 @@ None of the three comes apart. The two chains stay 0.16 to 0.17 nm apart for the
 | `cplx_boltz` | 901, 1044, 1220 | 0.66, 0.27, 0.41 nm | 23 |
 | `cplx_af3` | 366, 666, 502 | 0.98, 0.92, 0.72 nm | 8 |
 
-`cplx_boltz` keeps its interface in every run. `cplx_haddock` slides to another part of the same surface in two runs of three and keeps only 7 of about 20 residues, so the placement HADDOCK scored best is unsteady. The loss of more than half its contacts happens in one run only and is not a property of the pose. The spread of the contact count between runs of one complex, 901 to 1220 for `cplx_boltz`, is itself a result, because it says that two placements differ in size only when they differ by more than about a third. On that test `cplx_boltz` buries more surface than the other two, and the other two cannot be ranked against each other. Step 13.4 of the notebook gives the figure, the fold of each protein, the box check and the limits of reading it this way.
+`cplx_boltz` keeps its interface in every run. `cplx_haddock` slides to another part of the same surface in two runs of three and keeps only 7 of about 20 residues, so the placement HADDOCK scored best is unsteady. Its parent run loses more than half its contacts and neither replicate does, so that loss belongs to one trajectory. The contact count varies by about a third between runs of one complex, which is enough to show that `cplx_boltz` buries more surface than the other two and not enough to rank those two against each other. Step 13.4 of the notebook gives the figure, the fold of each protein, the box check and the limits of reading it this way.
 
-Read residue by residue, the three complexes are three different interfaces and each keeps its own. No PtkA residue is held in all nine runs. Arg13 comes closest, held in all three `cplx_boltz` runs and all three `cplx_af3` runs and in none of `cplx_haddock`. `cplx_haddock` keeps 11 to 16 of its held residues inside the activator site. `cplx_boltz` spreads over 29 to 36 residues from one end of PtkA to the other. `cplx_af3` holds 9 to 15, almost none in the activator site, and the eight it holds in all three runs include Thr91 and Phe94, which Shi et al. 2024 name as the pocket, so the one method that disagreed with the rest is the one whose placement a simulation supports.
+Read residue by residue, the three complexes are three different interfaces and each keeps its own. No PtkA residue is held in all nine runs. Arg13 comes closest, held in every `cplx_boltz` and `cplx_af3` run and in none of `cplx_haddock`. `cplx_haddock` keeps 11 to 16 of its held residues inside the activator site. `cplx_boltz` spreads over 29 to 36 residues from one end of PtkA to the other. `cplx_af3` holds 9 to 15, almost none in the activator site, and the eight it holds in all three runs include Thr91 and Phe94, which Shi et al. 2024 name as the pocket, so the one method that disagreed with the rest is the one a simulation supports.
 
 One result cuts the other way. Two thirds of the DefA residues that `cplx_boltz` holds lie at 1 to 58, the piece a yeast truncation says is not needed, and this is the same in all three of its runs, so the filter of Step 12.3b would drop the pose that the simulation likes best. Step 13.5 sets out both readings.
 

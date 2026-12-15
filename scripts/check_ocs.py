@@ -1,4 +1,4 @@
-"""Check the oxidised Cys90 of DefA: its three oxygens and their geometry.
+"""Check the three oxygens of the oxidised Cys90 of DefA and their geometry.
 
 Cysteine sulfonic acid holds OD1, OD2 and OD3 on its sulfur. It is named OCS
 in the files that come from a coordinate file, and OC3 in the files that come
