@@ -44,6 +44,12 @@ None of the three comes apart. The two chains stay about 0.16 nm apart for the w
 
 `cplx_boltz` keeps its interface. `cplx_haddock` loses more than half its contacts and DefA slides to another part of the same surface, so the placement HADDOCK scored best is not the one that survives. The complex stays at least 1.99 nm from its own image across the wall of the box in every frame of all three runs, so none of this is a box artefact. Step 13.4 of the notebook gives the figure, the fold of each protein, the box check and the limits of reading it this way.
 
+Read residue by residue, the three runs are three different interfaces. No PtkA residue is held for more than half the frames in all three, and only Arg13 in two of them. `cplx_haddock` keeps 16 of its 20 held residues inside the activator site. `cplx_boltz` spreads over 29 residues from one end of PtkA to the other. `cplx_af3` holds only nine, and three of them are Thr88, Thr91 and Phe94, which Shi et al. 2024 name as the pocket, so the one method that disagreed with the other four is the one whose placement a simulation supports.
+
+One result cuts the other way. Two thirds of the DefA residues that `cplx_boltz` holds lie at 1 to 58, the piece a yeast truncation says is not needed, so the filter of Step 12.3b would drop the pose that the simulation likes best. Step 13.5 sets out both readings.
+
+Six replicates were started on 15 December 2026, two per complex, differing from their parents only in the starting velocities. They will say whether the ranking above is a result or one trajectory's accident.
+
 ## How to run
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/maria-lagerholm/defa-ptka-docking/blob/main/defa_ptka_docking.ipynb)
