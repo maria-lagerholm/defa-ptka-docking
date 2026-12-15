@@ -114,6 +114,9 @@ for centre, members in clusters:
 print("")
 print("%d models in %d clusters, %d left as singletons" % (kept, len(clusters), count - kept))
 
+if cutoff != CUTOFF:
+    sys.exit(0)
+
 out = open("results/clusters.txt", "w")
 out.write("cutoff %.2f min_population %d contact %.1f A\n" % (cutoff, MIN_POPULATION, TOUCH))
 for number, (centre, members) in enumerate(clusters, start=1):
