@@ -42,7 +42,7 @@ A group of models that are all the same interface is a cluster, and a group must
 
 Every setting comes from that paper. The cutoff is 0.75, which the authors reached by trying 0.5 to 0.9 on six complexes and writing that "these observations suggest that a threshold between 0.7 and 0.8 and empirically 0.75 is the most suitable for generic application of FCC clustering". The minimum population is 4, the default of their own algorithm, whose last step runs until the remaining models "have nearest-neighbor lists shorter than a predefined minimum cluster size threshold (default 4)". The strictness factor is 0.75. HADDOCK3 sets `clust_cutoff` to 0.60 in [clustfcc/defaults.yaml](https://github.com/haddocking/haddock3/blob/main/src/haddock/modules/analysis/clustfcc/defaults.yaml), below what its own method paper recommends, and that default covers every kind of complex it handles.
 
-Step 12.3b repeats the clustering at 0.50, 0.60, 0.75 and 0.90. The same two clusters appear at the first three, with 16, 16 and 15 Boltz-2 models and 8 AlphaFold 3 models, so the result does not depend on the threshold. At 0.90 the clusters break up, which is the sharp drop the paper reports at that value.
+Step 12.3 repeats the clustering at 0.50, 0.60, 0.75 and 0.90. The same two clusters appear at the first three, with 16, 16 and 15 Boltz-2 models and 8 AlphaFold 3 models, so the result does not depend on the threshold. At 0.90 the clusters break up, which is the sharp drop the paper reports at that value.
 
 Rodrigues et al. apply these settings to the output of one run of one program. Pooling five programs is our own analysis, so the clusters say which interfaces recur across this set of 120 models and nothing more general.
 
