@@ -17,7 +17,8 @@ touches lie in that site, and no other named site holds more. A model that
 grazes a site with one or two residues is reported as UNASSIGNED, because the
 three sites cover 57 of the 232 residues of PtkA and a patch nobody has named
 would otherwise be filed under whichever site it happens to touch. Step 12.6 of
-the notebook groups the models by patch without using these lists.
+the notebook groups the models by patch without using these lists, and Step 12.7
+shows why the share is a quarter. threshold_check.py measures it.
 
 Use: python3 contacts.py MODEL.pdb [MODEL.pdb ...]
 """
