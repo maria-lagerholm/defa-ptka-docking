@@ -32,7 +32,7 @@ ClusPro, AlphaFold 3 and HADDOCK have no parameters for OCS and receive the `_do
 
 [Shi et al. (2024)](https://doi.org/10.1073/pnas.2321890121) show that the DefA fragment 59 to 155 still binds PtkA, so residues 1 to 58 are not required for binding. A model that makes more than half of its DefA contacts there asks a dispensable piece to do the binding. `scripts/nterm_filter.py` removes those models in Step 12.2 of the notebook, 22 of the 120, most of them from HDOCK and HADDOCK. Everything below reads the 98 that survive, so a measurement narrows the set before one calculation is compared with another.
 
-The 98 models are grouped by the interface they make, using the fraction of common contacts of [Rodrigues et al. (2012)](https://doi.org/10.1002/prot.24078). `scripts/pose_families.py` does the grouping in Step 12.3 of the notebook. No docking program is run on the models, so the same procedure is applied to all 98 whichever program made them. The measure is used because it needs no list of sites and no reference structure.
+The 98 models are grouped by the interface they make, using the fraction of common contacts of [Rodrigues et al. (2012)](https://doi.org/10.1002/prot.24078). `scripts/pose_families.py` does the grouping in Step 12.3 of the notebook.
 
 A contact is a pair of residues, one from PtkA and one from DefA, with any two of their heavy atoms within 5 A, the distance the paper takes from the CAPRI criteria. Every model has a set of such pairs, which is its interface written as a list.
 
