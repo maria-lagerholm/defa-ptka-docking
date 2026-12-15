@@ -9,7 +9,8 @@ in a known site.
 
 Two patches are called the same when the share of residues they have in common,
 over the residues in either, reaches OVERLAP. The model with the most neighbours
-starts a group and takes its neighbours with it, as `pose_families.py` does.
+starts a group and takes its neighbours with it, as in
+[Rodrigues et al. (2012)](https://doi.org/10.1002/prot.24078).
 
 Use: python3 patch_groups.py RESULTS_FOLDER
 """
@@ -58,7 +59,7 @@ def same_patch(one, other):
 
 def group(models):
     """The model with the most neighbours starts a group and takes them with it,
-    as in pose_families.py. Single linkage would chain two patches that merely
+    Single linkage would chain two patches that merely
     share an edge into one group."""
     neighbours = {}
     for i in range(len(models)):
