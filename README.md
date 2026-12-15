@@ -32,11 +32,17 @@ ClusPro, AlphaFold 3 and HADDOCK have no parameters for OCS and receive the `_do
 
 The 120 models are grouped by the interface they make, using the fraction of common contacts of [Rodrigues et al. (2012)](https://doi.org/10.1002/prot.24078). `scripts/pose_families.py` does the grouping in Step 12.2 of the notebook. No docking program is run on the models, so the same procedure is applied to all 120 whichever program made them. The measure is used because it needs no list of sites and no reference structure.
 
+A contact is a pair of residues, one from PtkA and one from DefA, with any two of their heavy atoms within 5 A. Every model has a set of such pairs, which is its interface written as a list.
+
+The fraction of common contacts, fcc, compares two models. Count the pairs both models have. Divide by the number of pairs in whichever model has fewer. An fcc of 1 means the two models touch exactly the same residues against the same partners, and 0 means they share no pair at all. A small model lying wholly inside a larger interface scores 1, which is the reason for dividing by the smaller set rather than by the larger.
+
+Two models are called the same interface when their fcc reaches `clust_cutoff`. A group of models that are all the same interface is a cluster, and a group must hold at least `min_population` models to count as one. A model in no cluster is a singleton, which means no other model repeated its interface and not that the model is bad.
+
 The measure is peer reviewed and the two thresholds are not. The Rodrigues paper is behind a subscription and we have not read a recommended cutoff in it. `clust_cutoff` 0.60 and `min_population` 4 are the HADDOCK3 defaults, from [clustfcc/defaults.yaml](https://github.com/haddocking/haddock3/blob/main/src/haddock/modules/analysis/clustfcc/defaults.yaml), while the [HADDOCK 2.4 manual](https://www.bonvinlab.org/software/haddock2.4/analysis/) says that "a reasonable cutoff value to start with for protein-protein complexes is 0.75" and gives the minimum cluster size as "Minimum number of elements in a cluster [4]". Step 12.2b repeats the clustering at 0.50, 0.60, 0.75 and 0.90. The same two clusters appear at the first three, with 17, 16 and 15 Boltz-2 models and 10 AlphaFold 3 models, so the result does not depend on the threshold within the range these sources suggest.
 
 HADDOCK3 applies its settings within one run of one program. Pooling five programs is our own analysis, so the clusters say which interfaces recur across this set of 120 models and nothing more general.
 
-Two clusters come out. One holds 16 of the 20 Boltz-2 models across all four of its inputs, the other all 10 AlphaFold 3 models. The remaining 94 models are singletons, and HDOCK, ClusPro and HADDOCK produce no group that meets the cutoff and the population threshold. The ten ranked models of a docking job are not independent repeats, so this says those programs spread their output rather than that their best models are wrong.
+Two clusters come out. One holds 16 of the 20 Boltz-2 models across all four of its inputs, the other all 10 AlphaFold 3 models. The remaining 94 models are singletons, and HDOCK, ClusPro and HADDOCK produce no group that meets the cutoff and the population threshold. A docking program returns ten best guesses for each input and is built to make them different from one another, so these three disagree with themselves. Their best models may still be right, and this test does not judge them.
 
 The two clusters are different interfaces. The largest fcc between any model of one and any model of the other is 0.13. Each comes from a single program, so neither is agreement between programs.
 
