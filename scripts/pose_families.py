@@ -23,6 +23,7 @@ import sys
 TOUCH = 5.0
 CUTOFF = 0.75
 MIN_POPULATION = 4
+STRICTNESS = 0.75
 KEPT = "results/kept_models.txt"
 
 
@@ -52,10 +53,15 @@ def contacts(path):
 
 
 def fcc(one, two):
-    smaller = min(len(one), len(two))
-    if smaller == 0:
+    if len(one) == 0:
         return 0.0
-    return len(one & two) / smaller
+    return len(one & two) / len(one)
+
+
+def neighbours_at(one, two, cutoff):
+    a = fcc(one, two)
+    b = fcc(two, one)
+    return max(a, b) >= cutoff and min(a, b) >= cutoff * STRICTNESS
 
 
 arguments = sys.argv[1:]
@@ -101,7 +107,7 @@ for i in range(count):
     neighbours[i] = set()
 for i in range(count):
     for j in range(i + 1, count):
-        if fcc(sets[i], sets[j]) >= cutoff:
+        if neighbours_at(sets[i], sets[j], cutoff):
             neighbours[i].add(j)
             neighbours[j].add(i)
 
