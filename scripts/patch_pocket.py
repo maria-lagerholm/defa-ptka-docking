@@ -151,3 +151,14 @@ for number in patch:
         print("%-8d %9.0f %9.0f %8.2f" % (
             number, alone[number],
             max(0.0, alone[number] - complexed[number]), dip[number]))
+
+print()
+print("which residues of a named surface DefA covers")
+for name in ["ATP_POCKET", "SUBSTRATE_SITE", "ACTIVATOR_SITE"]:
+    covered = []
+    for number in read_site(name):
+        if number in alone and alone[number] - complexed[number] > 1.0:
+            covered.append("%d" % number)
+    if len(covered) == 0:
+        covered.append("none")
+    print("%-16s %s" % (name, " ".join(covered)))
