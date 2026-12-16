@@ -17,6 +17,10 @@ is called held when the two chains still touch in the last window, that is
 when the shortest distance stays below 0.4 nm, and when DefA has moved less
 than 1.0 nm on PtkA. Both numbers are set here and are not measurements.
 
+The gap is also reported as its largest value over every saved frame of the
+run, so contact is read from the whole trajectory and not from the last
+window alone.
+
 Use: python3 interface_trace.py FOLDER [FOLDER ...]
 """
 import os
@@ -51,11 +55,11 @@ def window(times, values, start, end):
     return sum(chosen) / len(chosen)
 
 
-print("%-16s %6s %9s %9s %7s %8s %7s %7s  %s" % (
-    "run", "ns", "contacts", "contacts", "gap nm", "moved nm",
+print("%-16s %6s %9s %9s %7s %7s %8s %7s %7s  %s" % (
+    "run", "ns", "contacts", "contacts", "gap nm", "gap nm", "moved nm",
     "PtkA nm", "DefA nm", "outcome"))
-print("%-16s %6s %9s %9s %7s %8s %7s %7s" % (
-    "", "", "first", "last", "last", "last", "fold", "fold"))
+print("%-16s %6s %9s %9s %7s %7s %8s %7s %7s" % (
+    "", "", "first", "last", "last", "max", "last", "fold", "fold"))
 
 for folder in sys.argv[1:]:
     times, contacts = read(folder + "/numcont.xvg")
@@ -68,17 +72,18 @@ for folder in sys.argv[1:]:
     first = window(times, contacts, 0.0, FIRST)
     last = window(times, contacts, end - LAST, end)
     gap = window(gap_times, gaps, end - LAST, end)
+    gap_max = max(gaps)
     drift = window(rms_times, moved, end - LAST, end)
     ptka_shape = window(pf_times, ptka_fold, end - LAST, end)
     defa_shape = window(df_times, defa_fold, end - LAST, end)
 
-    if gap > TOUCHING:
+    if gap_max > TOUCHING:
         outcome = "the chains part"
     elif drift > MOVED:
         outcome = "DefA moves across PtkA"
     else:
         outcome = "held"
 
-    print("%-16s %6.1f %9.0f %9.0f %7.2f %8.2f %7.2f %7.2f  %s" % (
-        os.path.basename(folder), end, first, last, gap, drift,
+    print("%-16s %6.1f %9.0f %9.0f %7.2f %7.2f %8.2f %7.2f %7.2f  %s" % (
+        os.path.basename(folder), end, first, last, gap, gap_max, drift,
         ptka_shape, defa_shape, outcome))
