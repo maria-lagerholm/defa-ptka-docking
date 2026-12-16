@@ -4,8 +4,11 @@ Two models belong together when they touch the same pairs of residues. The
 measure is the fraction of common contacts, fcc. A contact is a pair of
 residues, one of PtkA and one of DefA, with any two heavy atoms within 5 A.
 For two models the fcc is the number of contacts they share divided by the
-number in the smaller of the two sets. One means the same interface, zero
-means no pair in common.
+number in the first of the two sets, so it depends on which model is taken
+first, as in the paper below. One means every contact of the first model is
+made by the second, zero means no pair in common. Two models are neighbours
+when the larger of their two values reaches the cutoff and the smaller reaches
+the cutoff times STRICTNESS.
 
 Models are grouped as in Rodrigues et al. (2012), doi 10.1002/prot.24078. The
 model with the most neighbours above the cutoff starts a group and takes its
@@ -117,8 +120,14 @@ for number, (centre, members) in enumerate(clusters, start=1):
 kept = 0
 for centre, members in clusters:
     kept = kept + len(members)
+sizes = {}
+for centre, members in singletons:
+    sizes[len(members)] = sizes.get(len(members), 0) + 1
+
 print("")
-print("%d models in %d clusters, %d left as singletons" % (kept, len(clusters), count - kept))
+print("%d models in %d clusters, %d models in groups below %d" % (kept, len(clusters), count - kept, MIN_POPULATION))
+for size in sorted(sizes):
+    print("  groups of %d  %d" % (size, sizes[size]))
 
 if cutoff != CUTOFF:
     sys.exit(0)
