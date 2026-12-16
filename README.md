@@ -2,11 +2,11 @@
 
 DefA is the peptide deformylase of *Bacillus subtilis* (UniProt P94462), PtkA the tyrosine kinase (UniProt P96716). The question is where DefA binds on PtkA.
 
-The patch to target first is PtkA 87 to 96. AlphaFold 3 returns it in 9 of its 10 models, it survives 100 ns in water in all three simulations, and it holds Thr88, Thr91 and Phe94, three of the five PtkA residues [Shi et al. (2024)](https://doi.org/10.1073/pnas.2321890121) name. The Boltz-2 complex starts from a different placement and still comes to hold Phe94 and Glu96 in all three of its runs, which are the only PtkA residues held in every run of two complexes. Boltz-2 and AlphaFold 3 are not independent, so that is weak support and it comes from the force field rather than from either network.
+The patch to target first is PtkA 87 to 96. AlphaFold 3 returns it in 9 of its 10 models, it survives 100 ns in water in all three simulations, and it holds Thr88, Thr91 and Phe94, three of the four PtkA residues [Shi et al. (2024)](https://doi.org/10.1073/pnas.2321890121) name. Those four come from their own docking on AlphaFold 2 models, where "Tyr150 interacted with Thr19, Phe94, and ADP, while Glu152 interacted with Thr88 and Thr91, on the loop covering the active site of PtkA", so they are a calculation and not a measurement. The Boltz-2 complex starts from a different placement and still comes to hold Phe94 and Glu96 in all three of its runs, which are the only PtkA residues held in every run of two complexes. Boltz-2 and AlphaFold 3 are not independent, so that is weak support and it comes from the force field rather than from either network.
 
 The activator site is the second candidate and rests on weaker evidence. HDOCK, ClusPro and HADDOCK put DefA there, and none of the three repeats one interface in four or more of its models. The simulated HADDOCK complex stays on that site and slides within it in two runs of three.
 
-A binder taken from DefA should be built from residues 59 to 160. The fragment 59 to 155 binds PtkA in a yeast two hybrid assay, and the simulated Boltz-2 complex makes only 7 to 9 of its 30 to 34 DefA contacts below residue 59. Binding is not inhibition, since DefA 1 to 155 binds and does not inhibit, so a binder meant to block the kinase must carry residues 156 to 160. Keep Asn95, Tyr150 and Glu152, because each of those three mutations abolishes binding in vivo.
+A binder taken from DefA should be built from residues 59 to 160. The fragment 59 to 155 binds PtkA in a yeast two hybrid assay, and the simulated Boltz-2 complex makes only 7 to 9 of its 30 to 34 DefA contacts below residue 59. Binding is not inhibition, since DefA 1 to 155 binds and does not inhibit, so a binder meant to block the kinase must carry residues 156 to 160. Keep Asn95, Tyr150 and Glu152, because a yeast two hybrid assay found that "all three point mutations abolished the ability of DefA to interact with PtkA in vivo".
 
 No experiment here places DefA on PtkA. No model of any method reproduces any of the four contacts Shi et al. name, the two reproducible interfaces share a fraction of common contacts of only 0.13, and a complex that holds for 100 ns can still be wrong. PtkA 87 to 96 is the first target to test, not a settled site.
 
@@ -67,7 +67,7 @@ contact for 100 ns, so they reject nothing.
 The two footprints share PtkA 10, 12, 90, 94, 95, 96 and 119. Residues 87, 88
 and 91 are in the AlphaFold 3 footprint alone, and 1 to 9, 97, 98, 112, 113,
 115 and 131 in the Boltz-2 footprint alone. Thr88 and Thr91 are also two of the
-five PtkA residues Shi et al. name from their own docking, and both fall in the
+four PtkA residues Shi et al. name from their own docking, and both fall in the
 AlphaFold 3 footprint alone.
 
 All 120 models are grouped by the interface they make, using the fraction of common contacts of [Rodrigues et al. (2012)](https://doi.org/10.1002/prot.24078). `scripts/pose_families.py` does the grouping in Step 12.2 of the notebook.
