@@ -2,8 +2,6 @@
 
 DefA is the peptide deformylase of *Bacillus subtilis* (UniProt P94462), PtkA the tyrosine kinase (UniProt P96716). The question is where DefA binds on PtkA.
 
-## What this says for a binder
-
 The patch to target first is PtkA 87 to 96. AlphaFold 3 returns it in 9 of its 10 models, it survives 100 ns in water in all three simulations, and it holds Thr88, Thr91 and Phe94, three of the five PtkA residues [Shi et al. (2024)](https://doi.org/10.1073/pnas.2321890121) name. The Boltz-2 complex starts from a different placement and still comes to hold Phe94 and Glu96 in all three of its runs, which are the only PtkA residues held in every run of two complexes. Boltz-2 and AlphaFold 3 are not independent, so that is weak support and it comes from the force field rather than from either network.
 
 The activator site is the second candidate and rests on weaker evidence. HDOCK, ClusPro and HADDOCK put DefA there, and none of the three repeats one interface in four or more of its models. The simulated HADDOCK complex stays on that site and slides within it in two runs of three.
