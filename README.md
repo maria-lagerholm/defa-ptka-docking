@@ -101,7 +101,14 @@ The two clusters are different interfaces. The largest fcc between any model of 
 
 Boltz-2 and AlphaFold 3 are also not independent of each other. Boltz-1, the model Boltz-2 is built from, writes that "At a high level, Boltz-1 follows the general framework and architecture presented by Abramson et al. [2024]" and that "For the model architecture and training, we started by reproducing AlphaFold3", and it trains on "all PDB structures released before 2021-09-30 (same training cut-off date as AlphaFold3)" ([Wohlwend et al. 2024](https://doi.org/10.1101/2024.11.19.624167)). Boltz-2 is its successor from the same group ([Passaro et al. 2025](https://doi.org/10.1101/2025.06.14.659707)). Both are preprints. The two share an architecture, a training set and a cutoff date, so where they agree they may be repeating one answer rather than confirming it, and where they disagree, as here, the disagreement is not between two schools of method.
 
-Neither cluster sits mainly on a named surface. The agreed footprint of the Boltz-2 cluster is 22 residues of PtkA, 5 of them in the activator site and 1 in the ATP pocket. The AlphaFold 3 cluster agrees on 10 residues, 2 of them in the ATP pocket. `scripts/shared_residues.py` measures this in Step 12.4. The three named surfaces are listed in `structures/ptka/ptka_sites.txt`, carried over from [PDB 2VED](https://www.rcsb.org/structure/2VED) ([Olivares-Illana et al. 2008](https://doi.org/10.1371/journal.pbio.0060143)), and they cover 61 of the 237 residues of PtkA.
+Neither cluster sits mainly on a named surface. The agreed footprint of the Boltz-2 cluster is 22 residues of PtkA, 5 of them in the activator site and 1 in the ATP pocket. The AlphaFold 3 cluster agrees on 10 residues, 2 of them in the ATP pocket. `scripts/shared_residues.py` measures this in Step 12.4. The three named surfaces are listed in `structures/ptka/ptka_sites.txt`, carried over from [PDB 2VED](https://www.rcsb.org/structure/2VED) ([Olivares-Illana et al. 2008](https://doi.org/10.1371/journal.pbio.0060143)), and they cover 61 of the 237 residues of PtkA. The file holds a fourth entry, the tyrosine cluster, which is the set of autophosphorylation sites and not a surface a partner covers.
+
+| Site of PtkA | Residues |
+| --- | --- |
+| ATP pocket | Arg10, Met11, Asn14, Ser52, Pro55, Gly56, Glu57, Gly58, Lys59, Ser60, Thr61, Asp83, Thr88, Asp161, Asn215, Gly216 |
+| substrate site | Cys54, Pro55, Lys59, Asp83, Arg85, Lys86, Pro163, Pro164, Leu166, Ala167, Gln194 |
+| activator site | Met1, Ala2, Leu3, Arg4, Lys5, Ile16, Asn25, Gln28, Tyr29, Thr31, Ile32, Asn35, Ile36, Thr61, Thr62, Val182, Ile185, Ser187, Gly188, Lys189, Thr190, Glu191, Lys192, Ala195, Ala196, Lys199, Leu209, Leu210, Gly211, Ala212, Ile213, Met214, Asn215, Gly216, Lys217, Leu219, Ser220, Lys221, Glu224, Tyr225 |
+| tyrosine cluster | Tyr225, Tyr227, Tyr228 |
 
 The mutagenesis of [Shi et al. (2024)](https://doi.org/10.1073/pnas.2321890121) bears on one of the two. None of the 9 AlphaFold 3 models brings Asn95, Tyr150 or Glu152 of DefA into the interface, against 4 of 15 in the Boltz-2 cluster, measured by `scripts/mutant_interface.py` in Step 12.5.
 
