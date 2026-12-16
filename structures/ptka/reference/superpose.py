@@ -83,8 +83,8 @@ for a in af:
 print("\nPtkA residues within 4.5 A of the transplanted ADP/Mg (the real ATP pocket):")
 print("   "+", ".join(f"{k[1]}{k[0]}" for k in sorted(near)))
 for k in sorted(near): print(f"     {k[1]}{k[0]:<5} {near[k]:.2f} A")
-paper={19,59,88,91,94}
-print("\n  paper's pocket residues (Thr19, Lys59, Thr88, Thr91, Phe94) that actually line the nucleotide:",
+paper={19,88,91,94}
+print("\n  residues named by the paper (Thr19, Thr88, Thr91, Phe94) that line the nucleotide:",
       sorted({k[0] for k in near} & paper), " not lining it:", sorted(paper-{k[0] for k in near}))
 tailres=[a for a in af if 218<=a[2]<=237]
 dm=min((math.dist((a[5],a[6],a[7]),(float(b[30:38]),float(b[38:46]),float(b[46:54]))),a[3],a[2]) for a in tailres for b in out)

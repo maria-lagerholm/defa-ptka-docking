@@ -103,12 +103,14 @@ Boltz-2 and AlphaFold 3 are also not independent of each other. Boltz-1, the mod
 
 Neither cluster sits mainly on a named surface. The agreed footprint of the Boltz-2 cluster is 22 residues of PtkA, 5 of them in the activator site and 1 in the ATP pocket. The AlphaFold 3 cluster agrees on 10 residues, 2 of them in the ATP pocket. `scripts/shared_residues.py` measures this in Step 12.4. The three named surfaces are listed in `structures/ptka/ptka_sites.txt`, carried over from [PDB 2VED](https://www.rcsb.org/structure/2VED) ([Olivares-Illana et al. 2008](https://doi.org/10.1371/journal.pbio.0060143)), and they cover 61 of the 237 residues of PtkA. The file holds a fourth entry, the tyrosine cluster, which is the set of autophosphorylation sites and not a surface a partner covers.
 
-| Site of PtkA | Residues |
-| --- | --- |
-| ATP pocket | Arg10, Met11, Asn14, Ser52, Pro55, Gly56, Glu57, Gly58, Lys59, Ser60, Thr61, Asp83, Thr88, Asp161, Asn215, Gly216 |
-| substrate site | Cys54, Pro55, Lys59, Asp83, Arg85, Lys86, Pro163, Pro164, Leu166, Ala167, Gln194 |
-| activator site | Met1, Ala2, Leu3, Arg4, Lys5, Ile16, Asn25, Gln28, Tyr29, Thr31, Ile32, Asn35, Ile36, Thr61, Thr62, Val182, Ile185, Ser187, Gly188, Lys189, Thr190, Glu191, Lys192, Ala195, Ala196, Lys199, Leu209, Leu210, Gly211, Ala212, Ile213, Met214, Asn215, Gly216, Lys217, Leu219, Ser220, Lys221, Glu224, Tyr225 |
-| tyrosine cluster | Tyr225, Tyr227, Tyr228 |
+2VED is a chimera of the activator domain CapA1 and the kinase CapB2 of *Staphylococcus aureus*, crystallised as an octamer with ADP and Mg bound. Its kinase domain is the structural equivalent of PtkA. [`structures/ptka/reference/align.py`](structures/ptka/reference/align.py) aligns the two sequences, 225 columns and 43.6 per cent identity, and writes the residue map `cmap.json`. [`structures/ptka/reference/superpose.py`](structures/ptka/reference/superpose.py) superposes the AlphaFold model of PtkA on CapB over those pairs, dropping pairs beyond 3.0 Å until 202 alpha carbons fit at an RMSD of 0.82 Å, and then moves each partner of CapB into the frame of PtkA. The third column says which partner and gives the cutoff that turns it into a list of residues.
+
+| Site of PtkA | Residues | Where it comes from |
+| --- | --- | --- |
+| ATP pocket | Arg10, Met11, Asn14, Ser52, Pro55, Gly56, Glu57, Gly58, Lys59, Ser60, Thr61, Asp83, Thr88, Asp161, Asn215, Gly216 | the ADP and Mg of [2VED](https://www.rcsb.org/structure/2VED) chain A, every PtkA residue within 4.5 Å of them, from 1.99 Å at Asn14 to 4.31 Å at Met11 |
+| substrate site | Cys54, Pro55, Lys59, Asp83, Arg85, Lys86, Pro163, Pro164, Leu166, Ala167, Gln194 | the C-terminal tyrosine tail of the neighbouring subunit in the octamer, 2VED chain B residues 215 to 228, every PtkA residue within 4.5 Å of it |
+| activator site | Met1, Ala2, Leu3, Arg4, Lys5, Ile16, Asn25, Gln28, Tyr29, Thr31, Ile32, Asn35, Ile36, Thr61, Thr62, Val182, Ile185, Ser187, Gly188, Lys189, Thr190, Glu191, Lys192, Ala195, Ala196, Lys199, Leu209, Leu210, Gly211, Ala212, Ile213, Met214, Asn215, Gly216, Lys217, Leu219, Ser220, Lys221, Glu224, Tyr225 | the CapA1 activator domain, 2VED chain A residues 197 to 222, every CapB residue within 4.5 Å of it read in PtkA numbering |
+| tyrosine cluster | Tyr225, Tyr227, Tyr228 | not from 2VED. Tyr228 is the autophosphorylation site measured by [Mijakovic et al. (2003)](https://doi.org/10.1093/emboj/cdg458), Tyr225 and Tyr227 from later work |
 
 The mutagenesis of [Shi et al. (2024)](https://doi.org/10.1073/pnas.2321890121) bears on one of the two. None of the 9 AlphaFold 3 models brings Asn95, Tyr150 or Glu152 of DefA into the interface, against 4 of 15 in the Boltz-2 cluster, measured by `scripts/mutant_interface.py` in Step 12.5.
 
