@@ -4,7 +4,7 @@ DefA is the peptide deformylase of *Bacillus subtilis* (UniProt P94462), PtkA th
 
 The aim is to stop DefA inhibiting PtkA. A molecule that covers the place DefA uses leaves the kinase working, so the ATP pocket and the TkmA activator site must stay clear.
 
-That requirement is met in the AlphaFold 3 complex and is measured in Step 12.8. DefA covers 125 Å² of the 838 Å² the ATP pocket exposes, all of it on residues 10, 14 and 88 at the rim, and the Walker A loop 56 to 61 with the catalytic Lys59 and the Walker B Asp161 are untouched. The activator site loses nothing, 0 Å² of 3164.
+That requirement is met in the AlphaFold 3 complex and is measured in Step 12.8. DefA covers 125 Å² of the 838 Å² the ATP pocket exposes, 94 Å² of it on Arg10, 21 Å² on Asn14 and 10 Å² on Thr88. The other 13 residues of the pocket lose nothing, among them the Walker A loop Gly56 to Thr61 with the catalytic Lys59, the Walker B Asp161, and Asn215 and Gly216. The activator site loses nothing, 0 Å² of 3164.
 
 Shi et al. predict otherwise, writing that Asn95 of DefA "interacted with the head group of bound ADP" and that Tyr150 interacted with "Thr19, Phe94, and ADP". On that model a peptide covering the DefA site would sit over the nucleotide and the requirement could not be met. Their own measurements argue against it. DefA mini is residues 59 to 155 and so carries Asn95, Tyr150 and Glu152, yet it binds PtkA without inhibiting it, which a molecule lying across the ATP site could not do, and PtkA carrying a mutation of the catalytic lysine in that pocket "was fully capable of interacting with DefA". Their docking and their biochemistry disagree, and our model agrees with the biochemistry.
 
@@ -54,8 +54,8 @@ of its 10. HDOCK, ClusPro and HADDOCK produce no group of four models that
 agree, so they contribute no reproducible answer.
 
 The two answers overlap on PtkA and differ in how DefA lies on it. Seven of the
-ten PtkA residues of the AlphaFold 3 footprint, 10, 12, 90, 94, 95, 96 and 119,
-are also in the Boltz-2 footprint of 22 residues. What differs is which residue
+ten PtkA residues of the AlphaFold 3 footprint, Arg10, Gln12, His90, Phe94,
+Leu95, Glu96 and Asn119, are also in the Boltz-2 footprint of 22 residues. What differs is which residue
 of DefA sits against which residue of PtkA, which is why the fraction of common
 contacts between them reaches only 0.13.
 
@@ -72,9 +72,10 @@ contact for 100 ns, so they reject nothing.
 
 ### Where the two differ
 
-The two footprints share PtkA 10, 12, 90, 94, 95, 96 and 119. Residues 87, 88
-and 91 are in the AlphaFold 3 footprint alone, and 1 to 9, 97, 98, 112, 113,
-115 and 131 in the Boltz-2 footprint alone. Thr88 and Thr91 are also two of the
+The two footprints share PtkA Arg10, Gln12, His90, Phe94, Leu95, Glu96 and
+Asn119. Pro87, Thr88 and Thr91 are in the AlphaFold 3 footprint alone, and
+residues 1 to 9 with Asn97, Thr98, Glu112, Gln113, Val115 and Ile131 in the
+Boltz-2 footprint alone. Thr88 and Thr91 are also two of the
 four PtkA residues Shi et al. name from their own docking, and both fall in the
 AlphaFold 3 footprint alone.
 
