@@ -84,7 +84,7 @@ The two clusters are different interfaces. The largest fcc between any model of 
 
 Neither cluster sits mainly on a named surface. The agreed footprint of the Boltz-2 cluster is 22 residues of PtkA, 5 of them in the activator site and 1 in the ATP pocket. The AlphaFold 3 cluster agrees on 10 residues, 2 of them in the ATP pocket. `scripts/shared_residues.py` measures this in Step 12.4. The three named surfaces are listed in `structures/ptka/ptka_sites.txt`, carried over from [PDB 2VED](https://www.rcsb.org/structure/2VED) ([Olivares-Illana et al. 2008](https://doi.org/10.1371/journal.pbio.0060143)), and they cover 61 of the 237 residues of PtkA.
 
-The mutagenesis of [Shi et al. (2024)](https://doi.org/10.1073/pnas.2321890121) bears on one of the two. None of the 8 AlphaFold 3 models brings Asn95, Tyr150 or Glu152 of DefA into the interface, against 4 of 15 in the Boltz-2 cluster, measured by `scripts/mutant_interface.py` in Step 12.5.
+The mutagenesis of [Shi et al. (2024)](https://doi.org/10.1073/pnas.2321890121) bears on one of the two. None of the 9 AlphaFold 3 models brings Asn95, Tyr150 or Glu152 of DefA into the interface, against 4 of 15 in the Boltz-2 cluster, measured by `scripts/mutant_interface.py` in Step 12.5.
 
 The test is one sided, for two reasons. It counts against a model only if the three mutations stop binding because those residues touch PtkA, and the experiment does not establish that; a mutation can also stop binding by unfolding DefA. And it cannot count for a model, because bringing one of the three residues into the interface is what a wrong model does by chance as readily as a right one, since 55 of the 120 models do it. So at best the experiment removes the AlphaFold 3 interface and leaves the other untested.
 
