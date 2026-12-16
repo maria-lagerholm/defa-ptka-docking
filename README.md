@@ -2,6 +2,16 @@
 
 DefA is the peptide deformylase of *Bacillus subtilis* (UniProt P94462), PtkA the tyrosine kinase (UniProt P96716). The question is where DefA binds on PtkA.
 
+## What this says for a binder
+
+The patch to target first is PtkA 87 to 96. AlphaFold 3 returns it in 9 of its 10 models, it survives 100 ns in water in all three simulations, and it holds Thr88, Thr91 and Phe94, three of the five PtkA residues [Shi et al. (2024)](https://doi.org/10.1073/pnas.2321890121) name. The Boltz-2 complex starts from a different placement and still comes to hold Phe94 and Glu96 in all three of its runs, so two methods that disagree converge on part of this stretch. Phe94 and Glu96 are the only PtkA residues held in every run of two different complexes.
+
+The activator site is the second candidate and rests on weaker evidence. HDOCK, ClusPro and HADDOCK put DefA there, and none of the three repeats one interface in four or more of its models. The simulated HADDOCK complex stays on that site and slides within it in two runs of three.
+
+A binder taken from DefA should be built from residues 59 to 160. The fragment 59 to 155 binds PtkA in a yeast two hybrid assay, and the simulated Boltz-2 complex makes only 7 to 9 of its 30 to 34 DefA contacts below residue 59. Binding is not inhibition, since DefA 1 to 155 binds and does not inhibit, so a binder meant to block the kinase must carry residues 156 to 160. Keep Asn95, Tyr150 and Glu152, because each of those three mutations abolishes binding in vivo.
+
+No experiment here places DefA on PtkA. No model of any method reproduces any of the four contacts Shi et al. name, the two reproducible interfaces share a fraction of common contacts of only 0.13, and a complex that holds for 100 ns can still be wrong. PtkA 87 to 96 is the first target to test, not a settled site.
+
 | Method | Principle | What was submitted | Where it runs | Reference |
 | --- | --- | --- | --- | --- |
 | ClusPro | rigid shape fitting | 3 jobs of 10 models, `ocs90`, `cys90p` and the control | web browser | [Kozakov et al. (2017)](https://doi.org/10.1038/nprot.2016.169) |
