@@ -100,14 +100,18 @@ Each complex was run three times, so each cell below holds three numbers, one fo
 | Complex | Contacts, last 20 ns | DefA moved on PtkA | PtkA residues held in all three runs |
 | --- | --- | --- | --- |
 | `cplx_haddock` | 299, 482, 527 | 1.41, 0.86, 1.69 nm | 7 |
-| `cplx_boltz` | 901, 1044, 1220 | 0.66, 0.27, 0.41 nm | 23 |
+| `cplx_boltz` | 703, 849, 867 | 0.77, 3.99, 1.90 nm | 11 |
 | `cplx_af3` | 366, 666, 502 | 0.98, 0.92, 0.72 nm | 8 |
 
-`cplx_boltz` keeps its interface in every run. `cplx_haddock` moves to another part of the same surface in two runs of three and keeps only 7 of about 20 residues, so the placement HADDOCK scored best is unsteady. Its first run loses more than half its contacts and neither replicate does, so that loss belongs to one trajectory. The contact count varies by about a third between runs of one complex, which is enough to show that `cplx_boltz` buries more surface than the other two and not enough to rank those two against each other. Step 13.4 of the notebook gives the figure, the fold of each protein, the box check and the limits of reading it this way.
+`cplx_af3` is the only complex whose DefA stays within 1.0 nm of its starting place in all three runs. `cplx_boltz` buries the most surface, 703 to 867 pairs against 299 to 666 for the other two, and moves in two runs of three. `cplx_haddock` moves in two runs of three and keeps only 7 of about 20 residues, so the placement HADDOCK scored best is unsteady. Its first run loses more than half its contacts and neither replicate does, so that loss belongs to one trajectory.
 
-Read residue by residue with `scripts/contact_freq.py`, the three complexes are three different interfaces and each keeps its own. No PtkA residue is held in all nine runs. Arg13 comes closest, held in every `cplx_boltz` and `cplx_af3` run and in none of `cplx_haddock`. `cplx_haddock` keeps 11 to 16 of its held residues inside the activator site. `cplx_boltz` holds 29 to 36 residues spread from residue 1 to residue 225. `cplx_af3` holds 9 to 15, almost none in the activator site, and the eight it holds in all three runs include Thr91 and Phe94, which Shi et al. 2024 name as the pocket. AlphaFold 3 disagreed with the other four methods and is the one a simulation supports.
+The movement is an upper limit rather than a measurement. DefA is measured after fitting the frame on the PtkA alpha carbons, and PtkA itself changes shape by 0.24 to 0.82 nm, so part of each number is PtkA moving. The largest, 3.99 nm in `cplx_boltz_r2`, comes from the run in which PtkA changes most. Step 13.4 of the notebook gives the figure, the fold of each protein, the box check and the limits of reading it this way.
 
-One result argues against `cplx_boltz`. Two thirds of the DefA residues it holds lie at 1 to 58, the piece a yeast truncation says is not needed, and this is the same in all three of its runs, which Step 12.6 measures for the docked models. Step 13.5 sets out both readings.
+Read residue by residue with `scripts/contact_freq.py`, no PtkA residue is held in all nine runs. `cplx_haddock` keeps 11 to 16 of its held residues inside the activator site. `cplx_boltz` holds 11 to 19 residues, 5 of them in the activator site in each run, and keeps PtkA 1 to 10 in all three. `cplx_af3` holds 9 to 15, almost none in the activator site, and the eight it holds in all three runs include Thr91 and Phe94, which Shi et al. 2024 name as the pocket.
+
+The two sequence methods converge in water. Phe94 and Glu96 are held in all three `cplx_boltz` runs and in all three `cplx_af3` runs, and no other residue is held throughout by two complexes. Boltz-2 and AlphaFold 3 docked DefA to different places, with an fcc of 0.13 between their clusters, and both end up holding part of PtkA 87 to 96.
+
+The DefA side no longer argues against `cplx_boltz`. It holds 30, 30 and 34 DefA residues, of which 7, 7 and 9 lie at 1 to 58, so it binds mostly through the fragment 59 to 155 that the yeast assay shows is enough. `cplx_af3` puts the larger share there, 7 of 15, 10 of 18 and 10 of 20. That is a share and not a test, because the fragment experiment does not show that 1 to 58 makes no contact when the whole protein binds.
 
 ## How to run
 
