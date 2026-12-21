@@ -54,7 +54,7 @@ No experiment here places DefA on PtkA, no model of any method reproduces any of
 
 ### The two reproducible interfaces
 
-Only Boltz-2 and AlphaFold 3 repeat an interface, each clustering within itself at the 0.75 cutoff, and although they share seven PtkA residues they lay DefA on them differently, so their largest fraction of common contacts across the two is 0.13. Models of different methods are therefore compared by the patch of PtkA they touch, with `scripts/patch_groups.py` in Step 12.3, which asks only where a model sits and not which residue pairs it makes.
+Only Boltz-2 and AlphaFold 3 repeat an interface, each clustering within itself at the 0.75 cutoff, and although they share seven PtkA residues they lay DefA on them differently, so their largest fraction of common contacts across the two is 0.13. Models of different methods are therefore compared by the patch of PtkA they touch, with `scripts/patch_groups.py` in Step 12.3, which asks only where a model sits and not which residue pairs it makes. Two patches count as the same when the residues they share, over the residues in either, reach 0.5. That measure is written here and has no source. The grouping algorithm that follows it, in which the model with the most neighbours starts a group and takes its neighbours with it, is the one of [Rodrigues et al. (2012)](https://doi.org/10.1002/prot.24078).
 
 ### How the models were grouped
 
