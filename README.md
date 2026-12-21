@@ -54,7 +54,7 @@ No experiment here places DefA on PtkA, no model of any method reproduces any of
 
 ### The two reproducible interfaces
 
-Of five methods only the two that read a sequence return an interface they repeat, Boltz-2 in 15 of its 20 models and AlphaFold 3 in 9 of its 10. The two overlap on PtkA and differ in how DefA lies on it. Seven of the ten PtkA residues of the AlphaFold 3 footprint, Arg10, Gln12, His90, Phe94, Leu95, Glu96 and Asn119, are also in the Boltz-2 footprint of 22 residues. Pro87, Thr88 and Thr91 are in the AlphaFold 3 footprint alone, and residues 1 to 9 with Asn97, Thr98, Glu112, Gln113, Val115 and Ile131 in the Boltz-2 footprint alone. Thr88 and Thr91 are two of the four residues Shi et al. name and fall in the AlphaFold 3 footprint alone. What differs is which residue of DefA sits against which residue of PtkA, which is why the largest fraction of common contacts between the two reaches only 0.13.
+Only Boltz-2 and AlphaFold 3 repeat an interface, and although they share seven PtkA residues they lay DefA on them differently, so their largest fraction of common contacts is 0.13.
 
 ### How the models were grouped
 

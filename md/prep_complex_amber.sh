@@ -10,14 +10,15 @@ WATER=${WATER:-opc}
 cd $C/$NAME || exit 1
 set -e
 # same protonation as the CHARMM36m build
-# chain A is PtkA, histidines 90, 122 and 222 neutral HIE, then NH3+ and COO-
-# chain B is DefA, His9 HIE, His132 HIP, His136 HIE, then NH3+ and COO-
-printf "1\n1\n1\n1\n0\n1\n2\n1\n1\n0\n" | $GMX pdb2gmx -f complex.pdb -o complex.gro -p topol.top -ff $FF -water $WATER -ignh -his -ter
-echo "--- histidines as built ---"
-grep -E 'HI[DEP]' complex.gro | awk '{print $1}' | sort -u
+# six questions, one per histidine, in the order A90 A122 A222 B9 B132 B136
+# A90, A122, A222, B9 and B136 are neutral HIE, B132 is HIP
+# amber19sb asks nothing about the termini and builds NH3+ and COO-
+$GMX pdb2gmx -f complex.pdb -o complex.gro -p topol.top -ff $FF -water $WATER -ignh -his <<< $'1\n1\n1\n1\n2\n1' || true
+# pdb2gmx exits 141 under srun after it has finished, so its result is checked instead
+[ -f complex.gro ] || { echo "pdb2gmx did not write complex.gro"; exit 1; }
 $GMX editconf -f complex.gro -o box.gro -c -d 1.5 -bt dodecahedron
 $GMX solvate -cp box.gro -cs tip4p.gro -o solv.gro -p topol.top
 $GMX grompp -f ions.mdp -c solv.gro -p topol.top -o ions.tpr -maxwarn 1
-echo SOL | $GMX genion -s ions.tpr -o ions.gro -p topol.top -pname K -nname CL -neutral -conc 0.15 -seed 173529
+$GMX genion -s ions.tpr -o ions.gro -p topol.top -pname K -nname CL -neutral -conc 0.15 -seed 173529 <<< SOL
 $GMX grompp -f minim.mdp -c ions.gro -p topol.top -o em.tpr
 echo "PREP OK $NAME, atoms: $(head -2 ions.gro | tail -1)"
