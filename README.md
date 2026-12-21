@@ -54,7 +54,7 @@ No experiment here places DefA on PtkA, no model of any method reproduces any of
 
 ### The two reproducible interfaces
 
-Only Boltz-2 and AlphaFold 3 repeat an interface, and although they share seven PtkA residues they lay DefA on them differently, so their largest fraction of common contacts is 0.13.
+Only Boltz-2 and AlphaFold 3 repeat an interface, and although they share seven PtkA residues they lay DefA on them differently, so their largest fraction of common contacts is 0.13, whereas [HADDOCK](https://doi.org/10.1016/j.jmb.2015.09.014) groups models as one cluster only above 0.75.
 
 ### How the models were grouped
 
