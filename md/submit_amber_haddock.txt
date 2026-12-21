@@ -1,0 +1,22 @@
+Run these on Arrhenius. ROOT is the folder holding CHARMM36m and AMBER19SB.
+
+mkdir -p /nobackup/proj/disk/bykinase-peptides/personal/marlag/defa-ptka/AMBER19SB/complexes/cplx_haddock
+cd /nobackup/proj/disk/bykinase-peptides/personal/marlag/defa-ptka/AMBER19SB/complexes/cplx_haddock
+cp /nobackup/proj/disk/bykinase-peptides/personal/marlag/defa-ptka/CHARMM36m/complexes/cplx_haddock/complex.pdb .
+cp /nobackup/proj/disk/bykinase-peptides/personal/marlag/defa-ptka/AMBER19SB/complexes/*.mdp .
+interactive -A YOUR_GPU_ACCOUNT -p gpu --gpus=1 -t 1:00:00
+ml purge; ml GPU/GROMACS/2026.3-gcccuda-2026.03-cu13.0-es
+bash /nobackup/proj/disk/bykinase-peptides/personal/marlag/defa-ptka/AMBER19SB/complexes/prep_complex_amber.sh cplx_haddock
+exit
+
+sbatch -A YOUR_GPU_ACCOUNT --export=ALL,ROOT=/nobackup/proj/disk/bykinase-peptides/personal/marlag/defa-ptka -J cplx_haddock_amb \
+  /nobackup/proj/disk/bykinase-peptides/personal/marlag/defa-ptka/AMBER19SB/complexes/pipeline_complex_amber.sh cplx_haddock
+
+After em.gro exists, make the two replicates and submit them.
+
+bash /nobackup/proj/disk/bykinase-peptides/personal/marlag/defa-ptka/AMBER19SB/complexes/make_replicate_amber.sh cplx_haddock 2 220231
+bash /nobackup/proj/disk/bykinase-peptides/personal/marlag/defa-ptka/AMBER19SB/complexes/make_replicate_amber.sh cplx_haddock 3 904117
+sbatch -A YOUR_GPU_ACCOUNT --export=ALL,ROOT=/nobackup/proj/disk/bykinase-peptides/personal/marlag/defa-ptka -J cplx_haddock_amb_r2 \
+  /nobackup/proj/disk/bykinase-peptides/personal/marlag/defa-ptka/AMBER19SB/complexes/pipeline_complex_amber.sh cplx_haddock_r2
+sbatch -A YOUR_GPU_ACCOUNT --export=ALL,ROOT=/nobackup/proj/disk/bykinase-peptides/personal/marlag/defa-ptka -J cplx_haddock_amb_r3 \
+  /nobackup/proj/disk/bykinase-peptides/personal/marlag/defa-ptka/AMBER19SB/complexes/pipeline_complex_amber.sh cplx_haddock_r3
