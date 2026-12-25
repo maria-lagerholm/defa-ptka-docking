@@ -19,14 +19,10 @@ SEED=1
 source $SOFTWARE/miniforge3/bin/activate
 conda activate $SOFTWARE/boltz-env
 
-python3 $WORK/make_oc3.py $CACHE
-
 rm -rf $INPUTS $OUT
 mkdir $INPUTS
 cp $WORK/ptka_defa.yaml $INPUTS
 cp $WORK/ptka_defa_adp_mg.yaml $INPUTS
-cp $WORK/ptka_defa_ocs90.yaml $INPUTS
-cp $WORK/ptka_defa_ocs90_adp_mg.yaml $INPUTS
 
 boltz predict $INPUTS \
   --out_dir $OUT \

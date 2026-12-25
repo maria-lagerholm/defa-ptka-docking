@@ -8,10 +8,6 @@ file, and His132 and His136 are in the face of DefA that the models put against 
 
 For each  <model>/defa_<model>_clusterN.pdb  this writes
   <model>/defa_<model>_clusterN_dock.pdb     heavy atoms only, standard PDB names, chain B
-and for ocs90 also
-  ocs90/defa_ocs90_clusterN_dock_cys90.pdb   the same with the three sulfonate oxygens
-                                             removed and residue 90 named CYS. A fallback
-                                             for a server that drops the residue OCS.
 
 The coordinates are not changed. Use: python3 prepare_for_servers.py [FOLDER]
 FOLDER holds the model folders; it defaults to structures beside this script.
@@ -21,11 +17,11 @@ import sys
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HERE = sys.argv[1] if len(sys.argv) > 1 else os.path.join(REPO, "structures")
-MODELS = ["ocs90", "cys90p"]
+MODELS = ["cys90p"]
 HIS = {"HISE", "HISD", "HISH", "HSE", "HSD", "HSP"}
 
 
-def convert(src, dst, cys90=False):
+def convert(src, dst):
     out, serial = [], 0
     for l in open(src):
         if not l.startswith("ATOM"):
@@ -43,10 +39,6 @@ def convert(src, dst, cys90=False):
             name = "O"
         if name == "OT2":
             name = "OXT"
-        if res == "OCS" and cys90:
-            if name in ("OD1", "OD2", "OD3"):
-                continue
-            res = "CYS"
         if len(res) != 3:
             raise SystemExit("unexpected residue name %r in %s" % (res, src))
         serial += 1
@@ -66,5 +58,3 @@ for m in MODELS:
         if not os.path.exists(src):
             continue
         convert(src, src.replace(".pdb", "_dock.pdb"))
-        if m == "ocs90":
-            convert(src, src.replace(".pdb", "_dock_cys90.pdb"), cys90=True)

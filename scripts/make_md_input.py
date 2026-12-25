@@ -13,7 +13,6 @@ Use: python3 make_md_input.py MODEL.pdb OUT.pdb [LAST RESIDUE OF CHAIN A]
 """
 import sys
 
-DROP = ["OD1", "OD2", "OD3"]
 
 source = sys.argv[1]
 out = sys.argv[2]
@@ -30,14 +29,9 @@ for line in open(source):
     if last and line[21] == "A" and int(line[22:26]) > last:
         continue
     name = line[12:16].strip()
-    residue = line[17:20].strip()
     element = line[76:78].strip()
     if element == "H" or (not element and name.startswith("H")):
         continue
-    if residue in ("OCS", "OC3"):
-        if name in DROP:
-            continue
-        line = "ATOM  " + line[6:17] + "CYS" + line[20:]
     if chain and line[21] != chain:
         written.write("TER\n")
     chain = line[21]

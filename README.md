@@ -28,20 +28,20 @@ No experiment here places DefA on PtkA, no model of any method reproduces any of
 
 | Method | Principle | What was submitted | Where it runs | Reference |
 | --- | --- | --- | --- | --- |
-| ClusPro | rigid shape fitting | 3 jobs of 10 models, `ocs90`, `cys90p` and the control | web browser | [Kozakov et al. (2017)](https://doi.org/10.1038/nprot.2016.169) |
-| HDOCK | template search, then rigid shape fitting | 3 jobs of 10 models, `ocs90`, `cys90p` and the control | web browser | [Yan et al. (2020)](https://doi.org/10.1038/s41596-020-0312-x) |
-| HADDOCK | flexible docking, the surfaces move where they touch | 3 jobs of 10 models, `ocs90`, `cys90p` and the control. Used a second time to relax the 30 HDOCK models of those same three inputs, see Step 11d | the cluster Arrhenius | [van Zundert et al. (2016)](https://doi.org/10.1016/j.jmb.2015.09.014) |
-| Boltz-2 | prediction of the complex from the two sequences | 4 jobs of 5 models, each sequence with and without ADP and Mg | the cluster Arrhenius | [Passaro et al. (2025)](https://doi.org/10.1101/2025.06.14.659707), a preprint |
+| ClusPro | rigid shape fitting | 2 jobs of 10 models, `cys90p` and the control | web browser | [Kozakov et al. (2017)](https://doi.org/10.1038/nprot.2016.169) |
+| HDOCK | template search, then rigid shape fitting | 2 jobs of 10 models, `cys90p` and the control | web browser | [Yan et al. (2020)](https://doi.org/10.1038/s41596-020-0312-x) |
+| HADDOCK | flexible docking, the surfaces move where they touch | 2 jobs of 10 models, `cys90p` and the control. Used a second time to relax the 20 HDOCK models of those same two inputs, see Step 11d | the cluster Arrhenius | [van Zundert et al. (2016)](https://doi.org/10.1016/j.jmb.2015.09.014) |
+| Boltz-2 | prediction of the complex from the two sequences | 2 jobs of 5 models, the sequence with and without ADP and Mg | the cluster Arrhenius | [Passaro et al. (2025)](https://doi.org/10.1101/2025.06.14.659707), a preprint |
 | AlphaFold 3 | prediction of the complex from the two sequences | 2 jobs of 5 models, the plain sequence with and without ADP and Mg | its own web server | [Abramson et al. (2024)](https://doi.org/10.1038/s41586-024-07487-w) |
 
-`ocs90` and `cys90p` are the shapes of two sets of five joined simulations in the [molecular dynamics repository](https://github.com/maria-lagerholm/defa-ptka-md), alike except that Cys90 is oxidised to the residue OCS in the first. A shape is the centre of the largest cluster, the form that holds in most frames. The control is the AlphaFold model of DefA with no simulation behind it, which asks whether the simulation changed the answer. The two methods that read a sequence take no structure and so have no control. ClusPro and HADDOCK have no parameters for OCS and receive the `_dock_cys90.pdb` copy of `ocs90`, in which residue 90 is a plain cysteine. HDOCK keeps OCS. Boltz-2 builds it from a modification line. AlphaFold 3 reads sequence and takes no structure, so it has no oxidised input and no control.
+`cys90p` is the shape of five joined simulations in the [molecular dynamics repository](https://github.com/maria-lagerholm/defa-md). It is the centre of the largest cluster, the form that holds in most frames. The control is the AlphaFold model of DefA with no simulation behind it, which asks whether the simulation changed the answer. The two methods that read a sequence take no structure and so have no control.
 
 ## Contents
 
 | Path | What it holds |
 | --- | --- |
 | `defa_ptka_docking.ipynb` | every step as cells with one task in each, and every result |
-| `structures` | PtkA, the DefA control and the two docked shapes, `ocs90` and `cys90p`. Each shape holds the file the servers read, ending `_dock.pdb`, and `ocs90` holds a second one ending `_dock_cys90.pdb`, the same coordinates with residue 90 as a plain cysteine |
+| `structures` | PtkA, the DefA control and the docked shape `cys90p`, in the file the servers read, ending `_dock.pdb` |
 | `structures/ptka/reference` | PDB 2VED and the scripts that carried the four PtkA surfaces over from it, with the result in `ptka_sites.txt`. Step 4 of the notebook explains it |
 | `results` | the models of each docking job, with their scores in `contacts.txt`. The AlphaFold 3 models are the `.cif` files the server wrote, which Step 11b.4 converts |
 | `af3` | the job file `af3_jobs.json` for the AlphaFold Server |

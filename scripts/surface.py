@@ -4,7 +4,7 @@ from Bio.PDB import PDBParser
 from Bio.PDB.SASA import ShrakeRupley
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SOURCE = os.path.join(HERE, "..", "structures", "ocs90", "defa_ocs90_cluster1_dock.pdb")
+SOURCE = os.path.join(HERE, "..", "structures", "cys90p", "defa_cys90p_cluster1_dock.pdb")
 BACKBONE = ["N", "CA", "C", "O", "OXT"]
 
 model = PDBParser(QUIET=True).get_structure("defa", SOURCE)[0]
