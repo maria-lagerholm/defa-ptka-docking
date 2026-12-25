@@ -21,7 +21,9 @@ HADDOCK, Arrhenius, settings of cell 11c.3.
 The ten best refined models by HADDOCK score of each run are in the folder named.
 
 Boltz-2, Arrhenius. Scores in results/boltz/*/contacts.txt.
-5534924  2026-11-20  the two inputs ptka_defa and ptka_defa_adp_mg
+6784584  2026-12-15  the two inputs ptka_defa and ptka_defa_adp_mg, seed 1, five models each
 The inputs are in cluster/ptka_defa*.yaml. boltz/run_boltz.sh runs them in one seeded job.
+The stored models match that job byte for byte. An earlier unseeded job, 5534924 of 2026-11-20,
+is superseded and its models are not kept.
 
 AlphaFold 3, alphafoldserver.com, 2026-12-07, the two jobs of af3/af3_jobs.json. Scores in results/af3_*/contacts.txt.

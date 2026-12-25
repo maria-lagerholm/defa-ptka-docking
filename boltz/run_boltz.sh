@@ -29,7 +29,7 @@ boltz predict $INPUTS \
   --cache $CACHE \
   --seed $SEED \
   --use_msa_server \
-  --diffusion_samples 10 \
+  --diffusion_samples 5 \
   --recycling_steps 10 \
   --use_potentials \
   --output_format pdb \
