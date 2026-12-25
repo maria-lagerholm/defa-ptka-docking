@@ -53,18 +53,34 @@ say "production done"
 
 mkdir -p analysis
 A=analysis
-try() { "$@" || say "analysis command failed: $*"; }
-[ -f $A/index.ndx ]   || echo q | $GMX make_ndx -f md.tpr -o $A/index.ndx
-[ -f $A/protein.tpr ] || echo Protein | $GMX convert-tpr -s md.tpr -n $A/index.ndx -o $A/protein.tpr
-[ -f $A/md_center.xtc ] || printf "Protein\nProtein\n" | $GMX trjconv -s md.tpr -f md.xtc -o $A/md_center.xtc -pbc mol -center -ur compact
-[ -f $A/md_center.xtc ] || fail "md_center.xtc missing"
-[ -f $A/chains.ndx ] || $GMX select -s $A/protein.tpr -on $A/chains.ndx -select '"PtkA" resid 1 to 232' '"DefA" resid 233 to 392' '"PtkA_CA" resid 1 to 232 and name CA' '"DefA_CA" resid 233 to 392 and name CA'
-[ -f $A/numcont.xvg ] || printf "PtkA\nDefA\n" | $GMX mindist -s $A/protein.tpr -f $A/md_center.xtc -n $A/chains.ndx -od $A/mindist_AB.xvg -on $A/numcont.xvg -d 0.4 -tu ns
-[ -f $A/defa_on_ptka.xvg ] || printf "PtkA_CA\nDefA_CA\n" | $GMX rms -s $A/protein.tpr -f $A/md_center.xtc -n $A/chains.ndx -o $A/defa_on_ptka.xvg -tu ns
-[ -f $A/rmsd.xvg ] || printf "Backbone\nBackbone\n" | $GMX rms -s $A/protein.tpr -f $A/md_center.xtc -o $A/rmsd.xvg -tu ns
-[ -f $A/gyrate.xvg ] || echo Protein | $GMX gyrate -s $A/protein.tpr -f $A/md_center.xtc -o $A/gyrate.xvg
-[ -f $A/rmsf.xvg ] || echo C-alpha | $GMX rmsf -s $A/protein.tpr -f $A/md_center.xtc -o $A/rmsf.xvg -res
-[ -f $A/mindist_pbc.xvg ] || ( echo Protein | $GMX mindist -s md.tpr -f md.xtc -pi -od $A/mindist_pbc.xvg > $A/mindist_pbc.log 2>&1 )
-[ -f $A/movie.xtc ] || echo Protein | $GMX trjconv -s $A/protein.tpr -f $A/md_center.xtc -o $A/movie.xtc -dt 1000
-rm -f \#*\# $A/\#*\#
+[ -f $A/index.ndx ]   || echo q | $GMX make_ndx -f md.tpr -o $A/index.ndx || fail "make_ndx"
+[ -f $A/protein.tpr ] || echo Protein | $GMX convert-tpr -s md.tpr -n $A/index.ndx -o $A/protein.tpr || fail "convert-tpr"
+
+# Chains are selected by resindex and not by resid. DefA is numbered 1 to 160 in
+# the file, so resid 233 to 392 selects nothing and resid 1 to 232 takes both
+# chains. The trajectory is made whole, then unjumped, then centred on PtkA.
+# Centring the raw trajectory leaves one chain wrapped across the boundary and
+# every RMSD and radius of gyration read from it is meaningless.
+[ -f $A/chains.ndx ] || $GMX select -s $A/protein.tpr -on $A/chains.ndx \
+  -select '"PtkA" resindex 1 to 232' \
+           '"DefA" resindex 233 to 392' \
+           '"PtkA_CA" resindex 1 to 232 and name CA' \
+           '"DefA_CA" resindex 233 to 392 and name CA' \
+           '"Complex" resindex 1 to 392' || fail "select chains"
+
+[ -f $A/prot_whole.xtc ] || ( echo Protein | $GMX trjconv -s md.tpr -f md.xtc -o $A/prot_whole.xtc -pbc whole ) || fail "trjconv whole"
+[ -f $A/numcont.xvg ] || printf "PtkA\nDefA\n" | $GMX mindist -s $A/protein.tpr -f $A/prot_whole.xtc -n $A/chains.ndx \
+  -od $A/mindist_AB.xvg -on $A/numcont.xvg -d 0.4 -tu ns || fail "mindist AB"
+[ -f $A/nojump.xtc ] || ( echo Complex | $GMX trjconv -s $A/protein.tpr -f $A/prot_whole.xtc -n $A/chains.ndx -o $A/nojump.xtc -pbc nojump ) || fail "trjconv nojump"
+[ -f $A/on_ptka.xtc ] || ( printf "PtkA\nComplex\n" | $GMX trjconv -s $A/protein.tpr -f $A/nojump.xtc -n $A/chains.ndx -o $A/on_ptka.xtc -center -pbc mol -ur compact ) || fail "trjconv centre"
+
+[ -f $A/defa_on_ptka.xvg ] || printf "PtkA_CA\nDefA_CA\n" | $GMX rms -s $A/protein.tpr -f $A/on_ptka.xtc -n $A/chains.ndx -o $A/defa_on_ptka.xvg -tu ns || fail "rms defa"
+[ -f $A/ptka_fold.xvg ] || printf "PtkA_CA\nPtkA_CA\n" | $GMX rms -s $A/protein.tpr -f $A/on_ptka.xtc -n $A/chains.ndx -o $A/ptka_fold.xvg -tu ns || fail "rms ptka"
+[ -f $A/defa_fold.xvg ] || printf "DefA_CA\nDefA_CA\n" | $GMX rms -s $A/protein.tpr -f $A/on_ptka.xtc -n $A/chains.ndx -o $A/defa_fold.xvg -tu ns || fail "rms defa fold"
+[ -f $A/gyrate_complex.xvg ] || ( echo Complex | $GMX gyrate -s $A/protein.tpr -f $A/on_ptka.xtc -n $A/chains.ndx -o $A/gyrate_complex.xvg ) || fail "gyrate"
+[ -f $A/rmsf.xvg ] || ( echo C-alpha | $GMX rmsf -s $A/protein.tpr -f $A/on_ptka.xtc -o $A/rmsf.xvg -res ) || fail "rmsf"
+[ -f $A/mindist_pbc_complex.xvg ] || ( echo Complex | $GMX mindist -s $A/protein.tpr -f $A/on_ptka.xtc -n $A/chains.ndx -pi -od $A/mindist_pbc_complex.xvg -tu ns ) || fail "mindist pbc"
+[ -f $A/movie.xtc ] || ( echo Complex | $GMX trjconv -s $A/protein.tpr -f $A/on_ptka.xtc -n $A/chains.ndx -o $A/movie.xtc -dt 1000 ) || fail "movie"
+
+rm -f \#*\# $A/\#*\# $A/prot_whole.xtc $A/nojump.xtc
 say "PIPELINE FINISHED for $NAME"

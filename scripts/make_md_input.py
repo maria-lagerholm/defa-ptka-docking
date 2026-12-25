@@ -1,9 +1,8 @@
 """Write one docked model as a clean two chain file for a simulation.
 
 Chain A is PtkA and chain B is DefA. Hydrogens are dropped, because GROMACS
-builds its own. Residue 90 of DefA goes in as a plain cysteine, so that the
-three complexes carry the same chemistry whatever method made them. Anything
-that is not one of the two protein chains, such as a nucleotide, is left out.
+builds its own. Anything that is not one of the two protein chains, such as a
+nucleotide, is left out.
 
 A last residue for chain A may be given. HDOCK returns PtkA without its last
 five residues, 233 to 237, so the three complexes are cut to 232 and hold the
