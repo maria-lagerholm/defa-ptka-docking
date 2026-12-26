@@ -125,11 +125,30 @@ Whether DefA appears to occupy the nucleotide pocket turns on whether the nucleo
 
 No blind pose satisfies the mutagenesis. Two or more of DefA Asn95, Tyr150 and Glu152 lie in the interface in 0 of 11 clusters against the holo receptor, 1 of 16 against the ligand free one and 0 of 11 against the transplant.
 
+## The mutagenesis of Shi et al. marks a real surface on DefA
+
+Their three residues sit next to one another. The shortest heavy atom gap is 2.4 Å between Asn95 and Glu152, 4.2 Å between Tyr150 and Glu152 and 4.9 Å between Asn95 and Tyr150. All three lie 11 to 15 Å from the catalytic iron, so they are not part of the active site and a mutation there need not disturb the metal.
+
+A single contiguous patch, away from the catalytic centre, is what a binding epitope looks like. The mutagenesis is therefore best read as marking a genuine interface on DefA, which is what Shi et al. concluded. The question this repository can address is not whether that patch binds PtkA but where on PtkA it binds.
+
+## Where that surface docks, when it is made to dock
+
+Two restrained HADDOCK3 runs put Fe bound DefA against the corrected receptor with Asn95, Tyr150 and Glu152 required to be in the interface. The first also required the PtkA nucleotide pocket. The second left the whole PtkA surface open, the pocket included, and let the search choose.
+
+| Run | PtkA side | best cluster | clusters burying all three | clusters touching the pocket |
+| --- | --- | --- | --- | --- |
+| `shi` | nucleotide pocket required | -86.9 ± 4.7 | 6 of 9 | 9 of 9 |
+| `defa` | whole surface open | -92.3 ± 7.7 | 8 of 11 | 0 of 11 |
+
+A pose that satisfies the mutagenesis and keeps ADP and Mg in place does exist, so the nucleotide does not forbid the published mechanism. It is simply not preferred. Given the free choice the epitope went elsewhere in all 11 clusters, and the two scores overlap within one standard deviation, so the scores themselves decide nothing.
+
+The DefA side of the free run is reproducible and the PtkA side is not. DefA residues 94, 95, 96 and 149 to 157 lie in the interface in at least half the clusters, with Asn95 in 11 of 11, Tyr150 in 10 of 11 and Glu152 in 9 of 11. On PtkA only residue 38 survives that test. The clusters favour PtkA 22 to 43 and 185 to 214, which touches the activator groove rather than the nucleotide site, but they do not agree closely enough to name a site.
+
 ## What stands and what does not
 
 The receptor error, its cause and its correction stand, and so does the test that anybody can rerun on any candidate. The activator footprint is now measured rather than transferred, and residues 1 to 5 are out of it. The claim that DefA displaces TkmA does not stand, because two decoys do the same and there is no steric overlap to do it with. The claim that DefA binds the PtkA N terminus does not stand, because that segment has no reproducible position across replicate predictions of the kinase alone. Neither the interface of Shi et al. nor the one predicted here is corroborated by this calculation.
 
-What would settle it is not another prediction. Docking Fe bound DefA against this receptor under restraints taken from the mutagenesis of Shi et al. would test whether any clash free pose satisfying their three residues is sterically possible once Mg, ADP and the holo Lys59 rotamer occupy the site. That calculation is set up in `docking/haddock` and is the obvious next step.
+What this leaves is a well defined epitope on DefA and an unresolved site on PtkA. The epitope is worth testing directly, by mutating the PtkA residues that recur in the restrained clusters, 35, 38 and 42, and asking whether DefA still inhibits. That is an experiment, and no further calculation substitutes for it.
 
 ## Methods
 
