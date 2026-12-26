@@ -111,6 +111,20 @@ This does not prove the published pose wrong, and it is not offered as a refutat
 
 ADP contacts DefA in 3 of 15 and 2 of 15 models of the two DefA systems, against the contact with the ADP head group that Shi et al. predict for Asn95.
 
+## Blind docking finds the activator groove, not the nucleotide pocket
+
+HADDOCK3 ran blind against three receptors that differ only in coordinates, 10000 rigid body models each, and the clusters were scored against the same surfaces.
+
+| Receptor | best cluster score | where its best cluster sits | clusters touching the pocket |
+| --- | --- | --- | --- |
+| `ptka_holo.pdb`, with ADP and Mg | -113.1 | activator groove, 7 of 12 contacts | 4 of 11 |
+| `ptka_holo_nolig.pdb`, same coordinates, no ligand | -113.1 | nucleotide pocket, residues 14, 55, 56, 88 | 10 of 16 |
+| `ptka_old.pdb`, the archived transplant | -79.0 | activator groove, 4 of 8 contacts | 4 of 11 |
+
+Whether DefA appears to occupy the nucleotide pocket turns on whether the nucleotide is in the receptor. Leave the pocket empty and the best scoring pose moves into it. Fill it with ADP and Mg and the best scoring pose moves to the activator groove instead. A docking run against an apo kinase is therefore not evidence that an inhibitor competes with ATP, and the archived transplant scores 34 units worse than the corrected receptor for the same reason the acceptance test rejects it.
+
+No blind pose satisfies the mutagenesis. Two or more of DefA Asn95, Tyr150 and Glu152 lie in the interface in 0 of 11 clusters against the holo receptor, 1 of 16 against the ligand free one and 0 of 11 against the transplant.
+
 ## What stands and what does not
 
 The receptor error, its cause and its correction stand, and so does the test that anybody can rerun on any candidate. The activator footprint is now measured rather than transferred, and residues 1 to 5 are out of it. The claim that DefA displaces TkmA does not stand, because two decoys do the same and there is no steric overlap to do it with. The claim that DefA binds the PtkA N terminus does not stand, because that segment has no reproducible position across replicate predictions of the kinase alone. Neither the interface of Shi et al. nor the one predicted here is corroborated by this calculation.
