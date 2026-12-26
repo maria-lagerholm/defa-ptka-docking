@@ -1,127 +1,141 @@
-"""Score a docked PtkA-DefA model against the three known surfaces of PtkA.
+"""Report which known surfaces of PtkA a docked model touches.
 
-PtkA is chain A, DefA is chain B. A transplanted nucleotide is chain C (ADP)
-and chain D (Mg). Two atoms count as a contact when they lie within 4.0 A.
+PtkA is chain A, DefA or a decoy is chain B, ADP and Mg are chain C and D
+when a server keeps them in their own chains. Two heavy atoms count as a
+contact within 4.0 A. The surfaces are read from ptka_sites.txt, which is the
+one place they are defined.
 
-The three surfaces come from ptka/ptka_sites.txt, which was built by
-superposing the AlphaFold model of PtkA on the CapB kinase domain of PDB 2VED
-(Olivares-Illana et al., PLoS Biol 2008). They are not interchangeable:
-
-  ATP_POCKET      where ADP and Mg sit. The site Shi et al. 2024 propose DefA blocks.
-  SUBSTRATE_SITE  where the C-terminal Tyr tail of the NEIGHBOURING PtkA subunit
-                  lies in the ring, i.e. the trans-autophosphorylation site.
-  ACTIVATOR_SITE  where the TkmA activation domain binds, by homology to CapA1.
-
-No model is given a site. The script reports which residues of each named
-surface the model touches and leaves it at that, because a share of an
-interface is a description of where a model sits and not evidence that it
-belongs there. Models are grouped instead by the interface they make, in
-pose_families.py and patch_groups.py, and those groups are mapped onto these
-surfaces afterwards.
+No model is given a site. The script reports what each model touches and
+stops there, because a share of an interface says where a model sits, not
+that it belongs there. Read ACTIVATOR_OBSERVED rather than ACTIVATOR_SITE,
+and discard any contact that falls in DISORDERED.
 
 Use: python3 contacts.py MODEL.pdb [MODEL.pdb ...]
 """
-import sys, os, json
+import sys
+import os
+import json
 
 CUT = 4.0
-
-ATP_POCKET = {10, 11, 14, 52, 55, 56, 57, 58, 59, 60, 61, 83, 88, 161, 215, 216}
-SUBSTRATE_SITE = {54, 55, 59, 83, 85, 86, 163, 164, 166, 167, 194}
-ACTIVATOR_SITE = {1, 2, 3, 4, 5, 16, 25, 28, 29, 31, 32, 35, 36, 61, 62, 182, 185,
-                  187, 188, 189, 190, 191, 192, 195, 196, 199, 209, 210, 211, 212,
-                  213, 214, 215, 216, 217, 219, 220, 221, 224, 225}
-TYR_CLUSTER = {225, 227, 228}
-
-PAPER_POCKET = {19, 59, 88, 91, 94}   # as named by Shi et al. 2024
-CLAIM = {95, 150, 152}                # DefA residues they mutated
-TAIL = set(range(156, 161))           # DefA residues whose removal abolishes inhibition
+SITES_FILE = os.path.join(os.path.dirname(os.path.dirname(
+    os.path.abspath(__file__))), "structures", "ptka", "ptka_sites.txt")
+CLAIM = {95, 150, 152}
+TAIL = set(range(156, 161))
 
 
-def read(fn):
+def load_sites(path=SITES_FILE):
+    sites = {}
+    for line in open(path):
+        if line.startswith("#") or not line.strip():
+            continue
+        parts = line.split()
+        sites[parts[0]] = {int(x) for x in parts[1:]}
+    return sites
+
+
+SITES = load_sites()
+ATP_POCKET = SITES["ATP_POCKET"]
+SUBSTRATE_SITE = SITES["SUBSTRATE_SITE"]
+ACTIVATOR_SITE = SITES["ACTIVATOR_SITE"]
+ACTIVATOR_OBSERVED = SITES["ACTIVATOR_OBSERVED"]
+DISORDERED = SITES["DISORDERED"]
+TYR_CLUSTER = SITES["TYR_CLUSTER"]
+
+
+def read(path):
     atoms = []
-    for l in open(fn):
-        if l.startswith(("ATOM", "HETATM")):
-            el = l[76:78].strip() or l[12:16].strip()[0]
-            if el != "H":
-                atoms.append((l[21], int(l[22:26]), l[17:20].strip(),
-                              float(l[30:38]), float(l[38:46]), float(l[46:54])))
+    for line in open(path):
+        if not line.startswith(("ATOM", "HETATM")):
+            continue
+        element = line[76:78].strip() or line[12:16].strip()[0]
+        if element == "H":
+            continue
+        atoms.append((line[21], int(line[22:26]), line[17:20].strip(),
+                      float(line[30:38]), float(line[38:46]),
+                      float(line[46:54])))
     return atoms
 
 
-def contacts(atoms, c1, c2):
-    """Every (res1, name1, res2, name2) pair of chain c1 against chain c2 within CUT."""
-    grid, pairs = {}, set()
-    for a in atoms:
-        if a[0] == c2:
-            grid.setdefault((int(a[3] // CUT), int(a[4] // CUT), int(a[5] // CUT)), []).append(a)
-    for a in atoms:
-        if a[0] != c1:
+def cell(atom):
+    return (int(atom[3] // CUT), int(atom[4] // CUT), int(atom[5] // CUT))
+
+
+def near(a, b):
+    gap = (a[3] - b[3]) ** 2 + (a[4] - b[4]) ** 2 + (a[5] - b[5]) ** 2
+    return gap <= CUT * CUT
+
+
+def contacts(atoms, first, second):
+    grid = {}
+    for atom in atoms:
+        if atom[0] == second:
+            grid.setdefault(cell(atom), []).append(atom)
+    pairs = set()
+    for atom in atoms:
+        if atom[0] != first:
             continue
-        g = (int(a[3] // CUT), int(a[4] // CUT), int(a[5] // CUT))
+        x, y, z = cell(atom)
         for dx in (-1, 0, 1):
             for dy in (-1, 0, 1):
                 for dz in (-1, 0, 1):
-                    for b in grid.get((g[0] + dx, g[1] + dy, g[2] + dz), ()):
-                        if ((a[3] - b[3]) ** 2 + (a[4] - b[4]) ** 2
-                                + (a[5] - b[5]) ** 2) <= CUT * CUT:
-                            pairs.add((a[1], a[2], b[1], b[2]))
+                    for other in grid.get((x + dx, y + dy, z + dz), ()):
+                        if near(atom, other):
+                            pairs.add((atom[1], atom[2],
+                                       other[1], other[2]))
     return pairs
 
 
-def conf(fn):
-    """Boltz-2 writes a confidence_<name>.json beside each model; ClusPro and HDOCK do not."""
-    d, b = os.path.split(fn)
-    c = os.path.join(d, "confidence_" + b.replace(".pdb", ".json"))
-    if not os.path.exists(c):
+def confidence(path):
+    folder, name = os.path.split(path)
+    found = os.path.join(folder,
+                         "confidence_" + name.replace(".pdb", ".json"))
+    if not os.path.exists(found):
         return ""
-    j = json.load(open(c))
-    ab = j.get("pair_chains_iptm", {}).get("0", {}).get("1")
-    s = "ipTM=%.2f pLDDT=%.2f" % (j["iptm"], j["complex_plddt"])
-    return s + (" PtkA-DefA_ipTM=%.2f" % ab if ab is not None else "")
+    data = json.load(open(found))
+    text = "ipTM=%.2f pLDDT=%.2f" % (data["iptm"], data["complex_plddt"])
+    pair = data.get("pair_chains_iptm", {}).get("0", {}).get("1")
+    if pair is not None:
+        text += " pair_ipTM=%.2f" % pair
+    return text
 
 
-def fmt(pairs):
-    return "; ".join("%s%d-%s%d" % (x[1], x[0], x[3], x[2]) for x in sorted(pairs))
-
-
-for fn in sys.argv[1:]:
-    at = read(fn)
-    p = contacts(at, "B", "A")
-    defa = {x[0] for x in p}
-    ptka = {x[2] for x in p}
-
-    hit = {
-        "ATP pocket":     sorted(ptka & ATP_POCKET),
-        "substrate site": sorted(ptka & SUBSTRATE_SITE),
-        "activator site": sorted(ptka & ACTIVATOR_SITE),
-        "Tyr cluster":    sorted(ptka & TYR_CLUSTER),
+def show(path):
+    atoms = read(path)
+    pairs = contacts(atoms, "B", "A")
+    partner = {x[0] for x in pairs}
+    kinase = {x[2] for x in pairs}
+    named = {
+        "ATP pocket": sorted(kinase & ATP_POCKET),
+        "substrate site": sorted(kinase & SUBSTRATE_SITE),
+        "activator observed": sorted(kinase & ACTIVATOR_OBSERVED),
+        "Tyr cluster": sorted(kinase & TYR_CLUSTER),
+        "disordered": sorted(kinase & DISORDERED),
     }
-    overlap = []
-    for k in ("ATP pocket", "substrate site", "activator site"):
-        overlap.append("%s %d" % (k, len(hit[k])))
-    site = "%d PtkA residues touched, of them %s" % (len(ptka), ", ".join(overlap))
-    # a flag is raised only when that DefA residue itself touches a pocket residue;
-    # being somewhere in the interface while another residue touches the pocket does not count
-    in_pocket = {x[0] for x in p if x[2] in ATP_POCKET}
-    if in_pocket & CLAIM:
-        site += "  [PAPER-LIKE: a claimed DefA residue reaches the pocket]"
-    if in_pocket & TAIL:
-        site += "  [TAIL IN POCKET]"
+    counts = ", ".join("%s %d" % (k, len(named[k])) for k in named)
+    print("\n== %s  %s" % (path, confidence(path)))
+    print("  %d PtkA residues touched, of them %s" % (len(kinase), counts))
+    print("  partner interface:", ",".join(str(r) for r in sorted(partner)))
+    print("  PtkA interface:", ",".join(str(r) for r in sorted(kinase)))
+    for key in named:
+        if named[key]:
+            print("  %-20s %s"
+                  % (key + ":", ",".join(str(r) for r in named[key])))
+    reaching = {x[0] for x in pairs if x[2] in ATP_POCKET}
+    if reaching & CLAIM:
+        print("  a DefA residue named by Shi et al. reaches the pocket")
+    if reaching & TAIL:
+        print("  the DefA C terminal tail reaches the pocket")
+    if any(a[0] == "C" for a in atoms):
+        on_kinase = {x[2] for x in contacts(atoms, "C", "A")}
+        on_partner = sorted({x[2] for x in contacts(atoms, "C", "B")})
+        print("  ADP on PtkA:", sorted(on_kinase & ATP_POCKET),
+              "| ADP touches partner:", on_partner or "no")
 
-    print("\n== %s  %s  -> %s" % (fn, conf(fn), site))
-    print("  DefA interface:", ",".join(map(str, sorted(defa))))
-    print("  PtkA interface:", ",".join(map(str, sorted(ptka))))
-    for k in ("ATP pocket", "substrate site", "activator site", "Tyr cluster"):
-        if hit[k]:
-            print("  %-15s %s" % (k + ":", ",".join(map(str, hit[k]))))
-    paper = sorted(ptka & PAPER_POCKET)
-    if paper:
-        print("  %-15s %s   (only 59 and 88 of these line the nucleotide)"
-              % ("Shi et al. set:", ",".join(map(str, paper))))
-    pocket_pairs = {x for x in p if x[2] in ATP_POCKET}
-    if pocket_pairs:
-        print("  DefA->ATP pocket pairs:", fmt(pocket_pairs))
-    if any(a[0] == "C" for a in at):
-        lp, lb = contacts(at, "C", "A"), contacts(at, "C", "B")
-        print("  ADP sits on PtkA:", sorted({x[2] for x in lp} & ATP_POCKET),
-              "| ADP touches DefA:", sorted({x[2] for x in lb}) or "no")
+
+def main():
+    for path in sys.argv[1:]:
+        show(path)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,5 @@
+Scripts of the archived approach. They are not maintained and several have
+known faults. patch_groups.py and shi_pairs.py read the refined copies of a
+structure rather than the original, and is_job() in summary.py counts
+results/complexes as a docking job when it is not one. Nothing in the current
+work uses them. See archive/NOTE.md.

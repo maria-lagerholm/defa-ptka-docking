@@ -61,6 +61,17 @@ Spread in Å, from `scripts/backbone_spread.py`. The folded core is reproduced t
 
 DefA is predicted to contact PtkA 1 to 7 and 10. That is the segment with no reproducible position. A contact with a piece of chain the predictor throws in a different direction each time carries no information about where DefA binds, whatever the confidence score attached to it. The docking receptor therefore starts at residue 14.
 
+This also removes the one apparent agreement with Shi et al. Two residues of the nucleotide pocket, 10 and 11, lie in that disordered arm, and they are the reason the models seem to put DefA in the pocket at all.
+
+| Third chain | models | touches the pocket | touches its ordered part |
+| --- | --- | --- | --- |
+| DefA | 15 | 14 | 5 |
+| DefA with TkmA | 15 | 11 | 2 |
+| *E. coli* deformylase | 5 | 4 | 1 |
+| lysozyme | 5 | 0 | 0 |
+
+Counting only residues 14 and above, DefA reaches the nucleotide pocket in 7 of 30 models, and in none of them does it cover the Walker A loop 56 to 61 or the Walker B aspartate 161. The co-folding does not place DefA over the catalytic machinery.
+
 ## DefA does not displace TkmA
 
 Adding DefA throws the TkmA peptide off its site in every model. That looks like the mechanism Shi et al. propose. It is not, and two controls show why.
