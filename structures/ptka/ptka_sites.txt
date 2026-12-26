@@ -23,8 +23,24 @@ SUBSTRATE_SITE   54 55 59 83 85 86 163 164 166 167 194
 
 ACTIVATOR_SITE   1 2 3 4 5 16 25 28 29 31 32 35 36 61 62 182 185 187 188 189 190 191 192 195 196 199 209 210 211 212 213 214 215 216 217 219 220 221 224 225
 # footprint of the CapA1 activator domain (the structural equivalent of the
-# TkmA cytoplasmic activation domain) on the kinase. About 40 residues.
+# TkmA cytoplasmic activation domain) on the kinase, by homology from 2VED.
 # Overlaps the ATP pocket only at its edge (61, 215, 216).
+# This list is a homology transfer and was never measured until now.
+
+ACTIVATOR_OBSERVED   25 28 29 32 35 185 186 187 190 191 192 199 208 210 211 212 213 214 215 217 225
+# the subset contacted by the predicted TkmA peptide in at least 80 per cent
+# of 15 Boltz-2 models over 3 seeds. Measured with scripts/contacts.py.
+# 186 and 208 are contacted but absent from the homology list.
+# Residues 1 to 5 are in the homology list and are never contacted. Do not
+# treat a contact with 1 to 5 as reaching the activator site.
+
+DISORDERED   1 2 3 4 5 6 7 8 9 10 11 12 13 217 218 219 220 221 222 223 224 225 226 227 228 229 230 231 232 233 234 235 236 237
+# residues whose Ca position varies by more than 2 A across the same 15
+# models, measured with scripts/backbone_spread.py. Median spread 16.01 A over
+# 1 to 5, 9.85 A over 6 to 13 and 8.45 A over 216 to 237, against 0.15 A over
+# the folded core 20 to 215. The predictor does not place these residues, so a
+# predicted contact with any of them carries no information. The docking
+# receptor is truncated to 14 to 216 for this reason.
 
 TYR_CLUSTER   225 227 228
 # PtkA autophosphorylation sites (Mijakovic et al. 2003 for Y228; Y225/Y227
