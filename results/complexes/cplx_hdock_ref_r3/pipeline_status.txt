@@ -1,0 +1,6 @@
+2026-12-25 21:13:59  job 7336805 started on n166 for cplx_hdock_ref_r3
+2026-12-25 21:13:59  minimisation done: 
+2026-12-25 21:14:44  nvt done
+2026-12-25 21:17:02  npt done
+2026-12-26 02:55:50  production done
+2026-12-26 04:11:55  PIPELINE FINISHED for cplx_hdock_ref_r3

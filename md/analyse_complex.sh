@@ -13,6 +13,7 @@ NAME=$1
 C=$ROOT/CHARMM36m/complexes
 A=$C/$NAME/analysis
 cd $C/$NAME
+rm -f $A/rmsf.xvg $A/movie.xtc
 
 $GMX select -s $A/protein.tpr -on $A/chains.ndx \
   -select '"PtkA" resindex 1 to 232' \
@@ -46,6 +47,11 @@ echo Complex | $GMX gyrate -s $A/protein.tpr -f $A/on_ptka.xtc -n $A/chains.ndx 
 
 echo Complex | $GMX mindist -s $A/protein.tpr -f $A/on_ptka.xtc -n $A/chains.ndx \
   -pi -od $A/mindist_pbc_complex.xvg -tu ns
+
+echo C-alpha | $GMX rmsf -s $A/protein.tpr -f $A/on_ptka.xtc -o $A/rmsf.xvg -res
+
+echo Complex | $GMX trjconv -s $A/protein.tpr -f $A/on_ptka.xtc -n $A/chains.ndx \
+  -o $A/movie.xtc -dt 1000
 
 rm -f $A/prot_whole.xtc $A/nojump.xtc
 echo "ANALYSIS DONE $NAME"

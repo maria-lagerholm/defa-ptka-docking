@@ -1,0 +1,36 @@
+How often DefA 156 to 160 touches a surface of PtkA, over the 101 frames saved
+every 1 ns of each 100 ns run. Written by scripts/helix_occupancy.py from the
+frames of analysis/movie.xtc. Touching means a heavy atom pair at 4 A or less.
+Salt bridge means a charged nitrogen and a charged oxygen at 4 A or less.
+
+run                  site             frames  touching  salt_bridge  median_A
+cplx_af3             ATP_POCKET          101      0.00         0.00     35.13
+cplx_af3             ACTIVATOR_SITE      101      0.00         0.00     32.53
+cplx_af3_r2          ATP_POCKET          101      0.00         0.00     32.48
+cplx_af3_r2          ACTIVATOR_SITE      101      0.00         0.00     34.08
+cplx_af3_r3          ATP_POCKET          101      0.00         0.00     34.87
+cplx_af3_r3          ACTIVATOR_SITE      101      0.00         0.00     30.45
+cplx_boltz           ATP_POCKET          101      0.00         0.00     14.97
+cplx_boltz           ACTIVATOR_SITE      101      0.96         0.85      2.73
+cplx_boltz_r2        ATP_POCKET          101      0.00         0.00     13.65
+cplx_boltz_r2        ACTIVATOR_SITE      101      0.93         0.70      2.77
+cplx_boltz_r3        ATP_POCKET          101      0.00         0.00     19.26
+cplx_boltz_r3        ACTIVATOR_SITE      101      0.79         0.71      2.81
+cplx_boltz2          ATP_POCKET          101      0.00         0.00     17.85
+cplx_boltz2          ACTIVATOR_SITE      101      0.88         0.71      2.77
+cplx_boltz2_r2       ATP_POCKET          101      0.00         0.00     17.81
+cplx_boltz2_r2       ACTIVATOR_SITE      101      0.70         0.63      2.81
+cplx_boltz2_r3       ATP_POCKET          101      0.00         0.00     15.41
+cplx_boltz2_r3       ACTIVATOR_SITE      101      0.83         0.72      2.77
+cplx_haddock         ATP_POCKET          101      0.00         0.00     17.38
+cplx_haddock         ACTIVATOR_SITE      101      0.33         0.21      6.21
+cplx_haddock_r2      ATP_POCKET          101      0.00         0.00     16.29
+cplx_haddock_r2      ACTIVATOR_SITE      101      0.49         0.49      4.38
+cplx_haddock_r3      ATP_POCKET          101      0.00         0.00     12.85
+cplx_haddock_r3      ACTIVATOR_SITE      101      0.60         0.59      2.79
+cplx_hdock_ref       ATP_POCKET          101      0.00         0.00     22.68
+cplx_hdock_ref       ACTIVATOR_SITE      101      0.00         0.00     10.15
+cplx_hdock_ref_r2    ATP_POCKET          101      0.00         0.00     29.40
+cplx_hdock_ref_r2    ACTIVATOR_SITE      101      0.00         0.00     17.71
+cplx_hdock_ref_r3    ATP_POCKET          101      0.00         0.00     23.64
+cplx_hdock_ref_r3    ACTIVATOR_SITE      101      0.00         0.00     11.71

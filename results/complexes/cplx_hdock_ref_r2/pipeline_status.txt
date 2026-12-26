@@ -1,0 +1,6 @@
+2026-12-25 21:14:00  job 7336804 started on n104 for cplx_hdock_ref_r2
+2026-12-25 21:14:00  minimisation done: 
+2026-12-25 21:14:44  nvt done
+2026-12-25 21:16:55  npt done
+2026-12-26 02:46:06  production done
+2026-12-26 04:01:44  PIPELINE FINISHED for cplx_hdock_ref_r2

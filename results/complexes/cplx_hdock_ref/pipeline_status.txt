@@ -1,0 +1,6 @@
+2026-12-25 21:05:14  job 7335883 started on n77 for cplx_hdock_ref
+2026-12-25 21:05:24  minimisation done: Steepest Descents converged to Fmax < 1000 in 904 steps
+2026-12-25 21:06:12  nvt done
+2026-12-25 21:08:23  npt done
+2026-12-26 02:36:47  production done
+2026-12-26 03:52:56  PIPELINE FINISHED for cplx_hdock_ref

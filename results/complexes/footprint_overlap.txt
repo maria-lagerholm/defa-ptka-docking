@@ -1,0 +1,26 @@
+Share of interface residues two runs hold in common, counted as the size of the
+intersection over the size of the union, for residues touching the other chain
+in more than half the frames of the last 20 ns. PtkA first, DefA second.
+
+Within one placement, mean over its three pairs of runs.
+
+placement        PtkA  DefA
+cplx_af3         0.48  0.52
+cplx_boltz       0.33  0.57
+cplx_boltz2      0.64  0.64
+cplx_haddock     0.35  0.42
+cplx_hdock_ref   0.48  0.46
+
+Between placements, mean over all nine pairs of runs.
+
+placement        placement        PtkA  DefA
+cplx_af3         cplx_boltz       0.30  0.01
+cplx_af3         cplx_boltz2      0.43  0.02
+cplx_af3         cplx_haddock     0.01  0.05
+cplx_af3         cplx_hdock_ref   0.00  0.07
+cplx_boltz       cplx_boltz2      0.37  0.66
+cplx_boltz       cplx_haddock     0.03  0.03
+cplx_boltz       cplx_hdock_ref   0.01  0.03
+cplx_boltz2      cplx_haddock     0.00  0.03
+cplx_boltz2      cplx_hdock_ref   0.00  0.03
+cplx_haddock     cplx_hdock_ref   0.43  0.38

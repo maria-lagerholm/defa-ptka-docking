@@ -1,0 +1,6 @@
+2026-12-25 21:13:59  job 7336803 started on n100 for cplx_boltz2_r3
+2026-12-25 21:13:59  minimisation done: 
+2026-12-25 21:14:42  nvt done
+2026-12-25 21:16:49  npt done
+2026-12-26 01:54:13  production done
+2026-12-26 03:10:34  PIPELINE FINISHED for cplx_boltz2_r3
