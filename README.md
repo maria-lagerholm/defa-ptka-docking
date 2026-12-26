@@ -135,12 +135,17 @@ A single contiguous patch, away from the catalytic centre, is what a binding epi
 
 Two restrained HADDOCK3 runs put Fe bound DefA against the corrected receptor with Asn95, Tyr150 and Glu152 required to be in the interface. The first also required the PtkA nucleotide pocket. The second left the whole PtkA surface open, the pocket included, and let the search choose.
 
-| Run | PtkA side | best cluster | clusters burying all three | clusters touching the pocket |
-| --- | --- | --- | --- | --- |
-| `shi` | nucleotide pocket required | -86.9 ± 4.7 | 6 of 9 | 9 of 9 |
-| `defa` | whole surface open | -92.3 ± 7.7 | 8 of 11 | 0 of 11 |
+| Run | receptor | PtkA side | best cluster | clusters | burying all three | touching the pocket |
+| --- | --- | --- | --- | --- | --- | --- |
+| `shi` | corrected | pocket required | -86.9 ± 4.7 | 9 | 6 of 9 | 9 of 9 |
+| `defa` | corrected | whole surface open | -92.3 ± 7.7 | 11 | 8 of 11 | 0 of 11 |
+| `shiold` | archived transplant | pocket required | -109.0 ± 1.8 | 1 | 1 of 1 | 1 of 1 |
 
 A pose that satisfies the mutagenesis and keeps ADP and Mg in place does exist, so the nucleotide does not forbid the published mechanism. It is simply not preferred. Given the free choice the epitope went elsewhere in all 11 clusters, and the two scores overlap within one standard deviation, so the scores themselves decide nothing.
+
+The third run is the one to take away. The archived receptor, given the identical restraints, the identical protocol and the identical 1542 atoms, returns a single cluster holding 184 of the 200 selected models at -109.0 ± 1.8. It buries all three mutagenesis residues, covers the whole Walker A loop 55 to 61 and the Walker B aspartate 161, and scores 22 units better with a quarter of the spread of the corrected receptor. By every usual sign of a good docking result, the broken receptor gives the better answer, and that answer is the published hypothesis.
+
+A mis-built nucleotide site does not add noise. It manufactures a convergent, high scoring, apparently excellent result that agrees with whatever hypothesis the restraints encode. This is how the archived conclusion arose, and it is the reason the acceptance test above exists. Part of the explanation is measurable. The transplanted nucleotide is jammed 25 heavy atom contacts deeper into the protein than the co-folded one, 97 against 72, which is the same clash the test rejects, and it leaves the mouth of the pocket free for a partner to fill.
 
 The DefA side of the free run is reproducible and the PtkA side is not. DefA residues 94, 95, 96 and 149 to 157 lie in the interface in at least half the clusters, with Asn95 in 11 of 11, Tyr150 in 10 of 11 and Glu152 in 9 of 11. On PtkA only residue 38 survives that test. The clusters favour PtkA 22 to 43 and 185 to 214, which touches the activator groove rather than the nucleotide site, but they do not agree closely enough to name a site.
 
