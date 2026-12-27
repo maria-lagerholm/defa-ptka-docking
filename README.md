@@ -82,15 +82,14 @@ Sequence 140 to 160 is VLFTSKISKYYTEDELADMEG, which matches [UniProt P94462](htt
 
 | DefA residue | side chain atoms within 4.5 Å of residues below 140 |
 | --- | --- |
-| Asn95 | 4 of 4 |
 | Tyr149 | 4 of 8 |
 | Tyr150 | 5 of 8 |
 | Glu152 | 4 of 5 |
 | Asp153, Glu154, Ala156, Asp157, Glu159 | 0 |
 
-Measured on both `structures/defa/defa_AF.pdb` and `structures/defa/defa_fe.pdb`, which agree atom for atom here and carry a pLDDT of 92 to 98 over 140 to 156. `haddock3-restraints calc_accessibility` with a 0.15 side chain cutoff lists Glu152 as accessible and does not list Tyr150.
+Measured on both `structures/defa/defa_AF.pdb` and `structures/defa/defa_fe.pdb`, which agree atom for atom here and carry a pLDDT of 92 to 98 over 140 to 156. Asn95 is left out because residues below 140 include its own covalent neighbours, so the count means nothing for it. `haddock3-restraints calc_accessibility` with a 0.15 relative side chain cutoff lists Asn95 and Glu152 as accessible and does not list Tyr150.
 
-Two of the three mutated residues therefore pack against the DefA body. Tyr150 to Phe removes a buried hydroxyl and Glu152 to Lys reverses a charge at that packing interface, so either can act by unpacking the helix rather than by touching PtkA. Residue level NMR of wild type against the two mutants would settle it, and nothing here can. Asn95 is the one mutation that is unambiguously surface exposed.
+Tyr150 therefore packs against the DefA body and is not on the surface. Tyr150 to Phe removes a buried hydroxyl, so that mutation can act by unpacking the helix rather than by touching PtkA, and residue level NMR of wild type against the mutant is what would settle it. Glu152 both packs and stays accessible, so it can be read either way. Asn95 is exposed and lies 2.4 Å from Glu152, so the loop around 95 and the start of the C terminal helix form one surface, with the inhibitory tip projecting 11 to 17 Å further out.
 
 ## Co-folding cannot place the inhibitory element
 
@@ -166,7 +165,7 @@ ADP contacts DefA in 3 of 15 and 2 of 15 models of the two DefA systems, against
 
 Their three residues sit next to one another. The shortest heavy atom gap is 2.4 Å between Asn95 and Glu152, 4.2 Å between Tyr150 and Glu152 and 4.9 Å between Asn95 and Tyr150. All three lie 11 to 15 Å from the catalytic iron, so they are not part of the active site and a mutation there need not disturb the metal.
 
-A single contiguous patch, away from the catalytic centre, is what a binding epitope looks like. Two of the three residues are nonetheless partly buried against the DefA body, as measured above, so the patch is only partly a surface. Asn95 alone is unambiguously exposed. Tyr150 is an active restraint only in the `defa` run and is dropped from the `dual` run for that reason.
+A single contiguous patch, away from the catalytic centre, is what a binding epitope looks like. Tyr150 is nonetheless not on the surface, as measured above, so the patch is Asn95 and Glu152 with Tyr150 behind them. Tyr150 is an active restraint only in the `defa` run and is dropped from the `dual` run for that reason.
 
 ## Blind docking finds the activator groove, not the nucleotide pocket
 
@@ -244,7 +243,9 @@ Removing the restraint energy from the score does not change this. The HADDOCK s
 
 The target is the TkmA activator groove of PtkA. Its measured footprint is residues 25, 28, 29, 32, 35, 185, 186, 187, 190, 191, 192, 199, 208, 210, 211, 212, 213, 214, 215, 217 and 225, from 15 co-folded models. The residues a DefA binder should engage, from the three free surface runs, are Lys192, Lys199 and Lys208 as charge partners for the acidic DefA tail, Phe38 as the one recurrent contact outside the TkmA footprint, and Asn35 as the overlap with it. The receptor truncates at 216, so 217 and 225 are untested here.
 
-The first binder to make is the DefA C terminal peptide itself, KISKYYTEDELADMEG, residues 145 to 160. It carries the element whose deletion abolishes inhibition, it binds the target groove in 40 of 40 co-folded models, and it outscores its own composition matched scramble over 8 seeds at p equal to 0.00016. Make the scramble EYDKTGSLKEIAMYDE as the specificity control and a TkmA segment as the positive control. The construct Mijakovic et al. validated is the last 50 residues of TkmA, 199 to 248, not the 29 residue segment used in the calculations here, so the longer one is the control to synthesise.
+The first binder to make is the DefA C terminal peptide itself, KISKYYTEDELADMEG, residues 145 to 160. It carries the element whose deletion abolishes inhibition, it binds the target groove in 40 of 40 co-folded models, and it outscores its own composition matched scramble over 8 seeds at p equal to 0.00016.
+
+One argument says it will not work. Shi et al. show that Asn95 to Thr abolishes binding in a protein whose 145 to 160 is untouched, so Asn95 is needed and the peptide does not contain it. Asn95 lies 2.4 Å from Glu152, which is inside the peptide, so the full epitope is the C terminal helix plus the loop that carries Asn95, and a peptide of the helix alone presents part of it. The 16 residue peptide is cheap to make and to assay, so it is worth making as the first test of whether that part suffices. If it binds weakly or not at all, the next construct is the two segments grafted on a scaffold, or DefA 92 to 160 as a single chain. Make the scramble EYDKTGSLKEIAMYDE as the specificity control and a TkmA segment as the positive control. The construct Mijakovic et al. validated is the last 50 residues of TkmA, 199 to 248, not the 29 residue segment used in the calculations here, so the longer one is the control to synthesise.
 
 Do not target the nucleotide pocket with a peptide. No unrestrained calculation chooses it, the only calculation that does is one with the pocket left empty, and a peptide would have to displace ADP and Mg at cellular concentration.
 
