@@ -1,0 +1,17 @@
+Web server jobs submitted 2026-12-27. Ligand in every job is defa_AF.pdb,
+the AlphaFold model of DefA UniProt P94462.
+
+server   job             receptor
+ClusPro  1490930         ptka_holo_nolig.pdb
+ClusPro  1490931         ptka_old.pdb
+ClusPro  1490932         ptka_holo.pdb
+HDOCK    6b30dc1f3db5e   ptka_holo.pdb
+HDOCK    6b30dc38cfa99   ptka_old.pdb
+HDOCK    6b30dc48d332b   ptka_holo_nolig.pdb
+
+ClusPro results, https://cluspro.bu.edu/results.php?jobid=NNN
+HDOCK results, http://hdock.phys.hust.edu.cn/data/ID/
+
+ClusPro was run without an account, balanced coefficients, no attraction, no
+repulsion, no masking, no restraints. HDOCK was run template free with no
+binding site given and no restraints.
