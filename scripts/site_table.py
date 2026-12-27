@@ -1,6 +1,11 @@
-"""Rank the clusters of a HADDOCK run and say where each one sits.
+"""Rank docked models and say where each one sits on PtkA.
 
-Use: python3 site_table.py RUN_DIR [RUN_DIR ...]
+Use: python3 site_table.py "RUN_DIR_OR_GLOB" [...]
+
+A HADDOCK run directory is given as the directory, and its cluster
+representatives are ranked by HADDOCK score. A glob of model files is ranked
+in the order given, which for a web server is the server's own ranking.
+Contacts with residues listed as DISORDERED are excluded throughout.
 """
 import glob
 import os
@@ -24,21 +29,29 @@ def row(path):
     pairs = contacts(read(path), "B", "A")
     kinase = {p[2] for p in pairs} - DISORDERED
     partner = {p[0] for p in pairs}
-    return (score(path), os.path.basename(path).split("_model")[0],
+    return (score(path), os.path.basename(path).replace(".pdb", ""),
             len(kinase), len(kinase & ATP_POCKET),
             len(kinase & ACTIVATOR_OBSERVED),
             len(partner & CLAIM), len(partner & TAIL))
 
 
-def main(runs):
-    print("run cluster score ptka atp activator shi_patch defa_tail")
-    for run in runs:
-        rows = [row(p) for p in
-                sorted(glob.glob(os.path.join(run, "cluster_*_model_1.pdb")))]
-        rows.sort()
+def main(targets):
+    print("set model score ptka atp activator shi_patch defa_tail")
+    for target in targets:
+        if os.path.isdir(target):
+            paths = sorted(glob.glob(
+                os.path.join(target, "cluster_*_model_1.pdb")))
+            rank = True
+        else:
+            paths = sorted(glob.glob(target))
+            rank = False
+        rows = [row(p) for p in paths]
+        if rank:
+            rows.sort()
+        label = os.path.basename(os.path.dirname(
+            os.path.abspath(paths[0]))) if paths else target
         for r in rows:
-            print(os.path.basename(run),
-                  "%s %8.2f %4d %4d %4d %4d %4d"
+            print(label, "%s %8.2f %4d %4d %4d %4d %4d"
                   % ((r[1], r[0]) + r[2:]))
 
 
