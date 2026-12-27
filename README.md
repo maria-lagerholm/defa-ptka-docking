@@ -2,7 +2,7 @@
 
 DefA is the peptide deformylase of *Bacillus subtilis* ([UniProt P94462](https://www.uniprot.org/uniprotkb/P94462)), PtkA its tyrosine kinase ([UniProt P96716](https://www.uniprot.org/uniprotkb/P96716)), TkmA the separate protein that activates the kinase ([UniProt P96715](https://www.uniprot.org/uniprotkb/P96715)). [Shi et al. (2024)](https://doi.org/10.1073/pnas.2321890121) measured that DefA inhibits PtkA, proposed from their own docking that the DefA C terminal helix sits in the nucleotide pocket, and proposed separately that the same helix blocks access to TkmA. This repository asks which of those two sites the calculation supports.
 
-The answer is the activator groove. Four calculations place DefA or its inhibitory element there and none places it in the nucleotide pocket, while a fifth, blind docking, discriminates nothing. The route to that answer went through a broken receptor, and the broken receptor gave the opposite answer with better scores, which is the methodological result reported here. The archived approach is in `archive/`.
+The answer is the activator groove, with one reservation. Four calculations place DefA or its inhibitory element there and none places it in the nucleotide pocket, while a fifth, blind docking, discriminates nothing. Two decoy proteins land in the same groove, so the site is what these methods return for a protein partner in general, and DefA is separated from the decoys by score alone. The route to that answer went through a broken receptor, and the broken receptor gave the opposite answer with better scores, which is the methodological result reported here. The archived approach is in `archive/`.
 
 | Calculation | restraint on DefA | restraint on PtkA | clusters or models at the nucleotide pocket | at the activator groove |
 | --- | --- | --- | --- | --- |
@@ -269,7 +269,7 @@ The experiment that decides the whole question is a kinase assay with and withou
 
 ## What stands and what does not
 
-The receptor error, its cause in the Walker A lysine rotamer and its correction stand, and so does the acceptance test that anybody can rerun on any candidate. The activator footprint is measured rather than transferred by homology. The site assignment stands, because three restrained runs, one blind run and one independent server agree on the activator groove and none chooses the nucleotide pocket.
+The receptor error, its cause in the Walker A lysine rotamer and its correction stand, and so does the acceptance test that anybody can rerun on any candidate. The activator footprint is measured rather than transferred by homology. The site assignment stands in its negative half and is weaker in its positive half. Nothing chooses the nucleotide pocket, in 39 clusters of three restrained runs and 30 models of three HDOCK jobs, unless the pocket is left empty. The activator groove is chosen by DefA and also by two decoy proteins, so the groove is the generic answer of these methods and DefA is separated from the decoys only by score.
 
 The claim that DefA displaces TkmA does not stand, because two decoy proteins do the same and there is no steric overlap to do it with. The claim that DefA binds the PtkA N terminus does not stand, because that segment has no reproducible position. The reading that Tyr150 and Glu152 are interface residues does not stand on this evidence, because both pack against the DefA body. The pose of Shi et al. in the nucleotide pocket is not supported, while their own alternative proposal, that DefA blocks TkmA, is.
 
