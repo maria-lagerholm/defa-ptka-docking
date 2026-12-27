@@ -46,6 +46,14 @@ def interface():
     return out
 
 
+def median(values):
+    count = len(values)
+    middle = count // 2
+    if count % 2:
+        return values[middle]
+    return (values[middle - 1] + values[middle]) / 2.0
+
+
 def deviation(other, ring, site):
     shared = sorted(set(ring) & set(other))
     rot, origin, centre = fit([other[k] for k in shared],
@@ -56,7 +64,7 @@ def deviation(other, ring, site):
             gaps.append(math.dist(place(other[k], rot, origin, centre),
                                   ring[k]))
     gaps.sort()
-    return len(gaps), gaps[len(gaps) // 2], gaps[-1]
+    return len(gaps), median(gaps), gaps[-1]
 
 
 if __name__ == "__main__":

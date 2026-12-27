@@ -51,7 +51,7 @@ Only one BY-kinase octamer exists, [PDB 2VED](https://www.rcsb.org/structure/2VE
 
 `scripts/ring_vs_monomer.py` fits every residue number the two structures share and rejects no outlier. The receptor is closer to the ring subunit than to either monomeric crystal form.
 
-The objection says the helices a subunit uses to grip its ring neighbour are the ones that move on closing. Those helices are measurable. Taking every chain A kinase atom within 4.5 Å of another chain in the 2VED octamer gives 43 PtkA positions, 38 of which the receptor contains, and their deviation from the ring subunit after a global Cα fit is a median of 0.72 Å for the receptor, 0.45 Å for 3BFV, 0.60 Å for 4JLV and 0.75 Å for the apo 4JMP. The gripping surface of a free monomer, apo included, is the gripping surface of a ring subunit. `scripts/ring_interface.py` and `scripts/make_ring.py` produce this.
+The objection says the helices a subunit uses to grip its ring neighbour are the ones that move on closing. Those helices are measurable. Taking every chain A kinase atom within 4.5 Å of another chain in the 2VED octamer gives 43 PtkA positions, 38 of which the receptor contains, and their deviation from the ring subunit after a global Cα fit is a median of 0.70 Å for the receptor, 0.45 Å for 3BFV, 0.60 Å for 4JLV and 0.74 Å for the apo 4JMP. The gripping surface of a free monomer, apo included, is the gripping surface of a ring subunit. `scripts/ring_interface.py` and `scripts/make_ring.py` produce this.
 
 The objection also says the closed state pairs the Walker B aspartate with the Walker A hydroxyl while the open state pairs it with the Walker A lysine. The hydroxyl is Ser60 in PtkA, the residue after the Walker A lysine, which aligns to Thr541 in *E. coli* Wzc where [Hajredini et al. (2023)](https://doi.org/10.1016/j.jbc.2022.102737) describe the switch.
 
@@ -66,7 +66,35 @@ The objection also says the closed state pairs the Walker B aspartate with the W
 
 Distances in Å from `scripts/walker_switch.py`. The aspartate to hydroxyl contact is present at 2.5 to 2.7 Å in every structure, the apo ones included, so it does not distinguish states here. The apo crystal 4JMP holds that contact and the aspartate to lysine contact at the same time, so the two are not mutually exclusive in a Firmicute BY-kinase as they are in the Wzc simulation. The lysine alone moves, from 2.76 and 3.34 Å in the two apo models to 6.00 to 6.42 Å in the three holo crystals and 6.11 Å in the receptor.
 
-One consequence matters for design. Phe38 is the one PtkA residue DefA contacts that TkmA does not, and in the octamer Phe38 contacts the neighbouring subunit at residues 172, 173, 176, 204 and 205. Lys192, Lys199 and Lys208 make no ring contact. A binder that engages Phe38 would sit on the subunit to subunit interface of the ring.
+## The activator groove and the ring interface share one helix
+
+The two surfaces a partner could use are the TkmA activator groove and the subunit to subunit interface of the ring. They are not far apart. `scripts/helix_map.py` assigns the helices of the receptor by Cα i to i+4 distance and counts how much of each lies in either surface.
+
+| Helix | residues | ring interface residues | TkmA footprint residues |
+| --- | --- | --- | --- |
+| H2 | 22 to 41 | 22, 27, 28, 30, 31, 33, 34, 35, 38 | 25, 28, 29, 32, 35 |
+| H6 | 134 to 156 | 135, 136, 137, 140 | none |
+| H7 | 164 to 178 | 164, 166, 167, 168, 169, 172, 173, 176 | none |
+| H8 | 186 to 204 | 194, 197, 201, 204 | 185, 186, 187, 190, 191, 192, 199 |
+
+H2 is the helix called α2 in the Wzc and CapB literature, and it carries both surfaces, which interdigitate along it and share only residues 28 and 35. The oligomerisation motif EX2RX2R of that helix is Glu27, Arg30 and Arg33 in PtkA, and all three contact the neighbouring subunit in the octamer. None of the three is in the TkmA footprint.
+
+Two of the six PtkA residues that recur across the free surface runs lie on the ring interface and not in the TkmA footprint, Thr31 and Phe38. Asn35 lies in both. Lys192, Lys199 and Lys208 make no ring contact. Phe38 contacts the neighbouring subunit at residues 172, 173, 176, 204 and 205. So the DefA footprint straddles the two surfaces, and a binder reaching Thr31 or Phe38 would sit on the ring assembly interface rather than on the activator site.
+
+Whether DefA prefers the oligomerisation motif over a decoy is not settled, because the two methods disagree. `scripts/motif_hits.py` counts models contacting Glu27, Arg30 or Arg33.
+
+| Set | models | contacting the motif |
+| --- | --- | --- |
+| HDOCK DefA, holo receptor | 10 | 5 |
+| HDOCK DefA, ligand free receptor | 10 | 4 |
+| HDOCK DefA, archived transplant | 10 | 6 |
+| HDOCK hen lysozyme | 10 | 1 |
+| HDOCK *E. coli* deformylase | 10 | 2 |
+| HADDOCK3 blind DefA | 11 | 0 |
+| HADDOCK3 blind hen lysozyme | 11 | 2 |
+
+HDOCK enriches DefA at the motif over both decoys across three receptors. HADDOCK3 reverses it. Nearly every model of every ligand touches the 43 residue ring interface somewhere, which is expected of a surface that large. Motif contact is therefore not a reproducible discriminator as it stands, and settling it needs a matched decoy distribution rather than one decoy per method.
+
 
 ## The acceptance test
 
