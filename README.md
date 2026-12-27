@@ -8,7 +8,7 @@ The answer is the activator groove. Four calculations place DefA or its inhibito
 | --- | --- | --- | --- | --- |
 | HADDOCK3 `defa` | Asn95, Tyr150, Glu152 | none | 0 of 11 | 6 of 11 |
 | HADDOCK3 `cter` | 156 to 160 | none | 0 of 14 | 9 of 14 |
-| HADDOCK3 `dual` | Asn95, Glu152, 156 to 160 | none | 0 of 14 | 10 of 14 |
+| HADDOCK3 `dual` | Asn95, Glu152, 156 to 160 | none | 0 of 14 | 11 of 14 |
 | HADDOCK3 blind, holo receptor | none | none | 4 of 11 | 4 of 11, and its two best clusters are tied and disagree |
 | HDOCK, three receptors | none | none | top model no, 3 times | top model yes, 3 times |
 
@@ -189,7 +189,7 @@ Three HADDOCK3 runs restrained DefA and left the whole PtkA surface open, each w
 | --- | --- | --- | --- | --- | --- |
 | `defa` | 95, 150, 152 | 11 | 0 | 6 | -103.5 |
 | `cter` | 156 to 160 | 14 | 0 | 9 | -79.4 |
-| `dual` | 95, 152, 156 to 160 | 14 | 0 | 10 | -82.0 |
+| `dual` | 95, 152, 156 to 160 | 14 | 0 | 11 | -82.0 |
 | `cterold`, archived transplant | 156 to 160 | 9 | 1 | 3 | -91.6 |
 
 Scores are of the best model of the best cluster. Against the corrected receptor the nucleotide pocket is never chosen, in 39 clusters out of 39, whichever experimentally supported element is required to bind. The fourth run repeats the second against the archived transplant and also puts its best cluster in the activator groove, 8 of its 13 contacts. The broken receptor only produces the pocket answer when the restraints demand the pocket, which is the subject of the section below.
