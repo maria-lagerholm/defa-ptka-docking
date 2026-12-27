@@ -24,7 +24,9 @@ reference/           PDB 2VED, plus the neighbouring subunit's Tyr tail (chain E
 
 Why this receptor and not a transplant. See archive/NOTE.md. The acceptance test
 is in scripts/active_site.py and scripts/adenine_fit.py, and both are anchored on
-PDB 3BFV, the 1.80 A phosphorylated monomeric wild type CapAB with ADP and Mg
+PDB 3BFV, the 1.80 A monomeric wild type CapAB with ADP and Mg. No
+phosphotyrosine is modelled in 3BFV and the chain stops at 1215, before the
+tyrosine cluster, so the deposited file does not record a phosphorylation state
 (Olivares-Illana et al., PLoS Biol 2008, 6:e143).
 
 Measured for ptka_holo.pdb against 3BFV, in A.

@@ -13,7 +13,7 @@ The answer is the activator groove, with one reservation. Four calculations plac
 | HDOCK, three receptors | none | none | top model no, 3 times | top model yes, 3 times |
 | ClusPro, three receptors | none | none | largest cluster yes, with the nucleotide stripped by the server | 4 of 10 models |
 
-A cluster counts at a site if any of its contacts fall in that surface, as listed in `structures/ptka/ptka_sites.txt`. The two surfaces are contiguous and share PtkA 215, which lies 2.8 Å from the ADP, so the question is how far along one continuous surface a partner reaches rather than which of two separate sites it picks. The two calculations that do choose the pocket are blind docking against a receptor with the pocket left empty and ClusPro, which empties it itself. That is one artefact, described below. Blind docking against the correct receptor chooses nothing.
+A cluster counts at a site if any of its contacts fall in that surface, as listed in `structures/ptka/ptka_sites.txt`. The two surfaces are contiguous and share PtkA 215, whose Asn OD1 lies 2.82 Å from the adenine N6 while its nearest atom is 7.99 Å from the β phosphorus, so the question is how far along one continuous surface a partner reaches rather than which of two separate sites it picks. The two calculations that do choose the pocket are blind docking against a receptor with the pocket left empty and ClusPro, which empties it itself. That is one artefact, described below. Blind docking against the correct receptor chooses nothing.
 
 ## The receptor was broken, and the cause was one side chain
 
@@ -95,6 +95,14 @@ Whether DefA prefers the oligomerisation motif over a decoy is not settled, beca
 
 HDOCK enriches DefA at the motif over both decoys across three receptors. HADDOCK3 reverses it. Nearly every model of every ligand touches the 43 residue ring interface somewhere, which is expected of a surface that large. Motif contact is therefore not a reproducible discriminator as it stands, and settling it needs a matched decoy distribution rather than one decoy per method.
 
+
+## The nucleotide is ADP because every BY-kinase structure has ADP
+
+A reviewer asked for ATP rather than ADP, on the grounds that ADP goes with an open free monomer and ATP with the closed ring. The structural record says otherwise. `scripts/nucleotide_survey.py` runs a sequence search from PtkA at a 30 per cent identity cutoff and reads the bound components of every hit. Every BY-kinase entry carrying a nucleotide carries ADP, sixteen of them, and twelve are octamers, including the CapB ring [2VED](https://www.rcsb.org/structure/2VED), the Wzc ring [3LA6](https://www.rcsb.org/structure/3LA6) and the Wzc cryo-EM series 7NIH, 7NII, 9EXO, 9EXP, 9EXQ, 9EXR, 9I2Q, 9I2R, 9R62, 9R63, 9R64 and 9R65. No BY-kinase structure of any oligomeric state contains ATP or a non hydrolysable analogue.
+
+The simulation the objection draws on says the opposite of the objection. [Hajredini and Ghose (2021)](https://doi.org/10.1126/sciadv.abj5836) write that "unliganded monomeric WzcCDΔC exists in an open state", which is why an apo receptor is wrong, and then that "Binding of ATP·Mg2+ [or adenosine diphosphate (ADP)·Mg2+] induces partial population transfer to a closed state (CS; similar to those of the crystallographic monomers)". Their numbers, from [Hajredini et al. (2020)](https://doi.org/10.1126/sciadv.abd3718), are that the closed state "becomes the dominant state, being populated to the extent of 45 and 60% in the ATP·Mg2+ and ADP·Mg2+ complexes, respectively". ADP and Mg close the kinase more than ATP and Mg do. They also report that "Incubation of monomeric WzcCD,K540M with ADP·Mg2+ or ATP·Mg2+ results in the formation of a substantial population of the oligomeric species", so both nucleotides drive ring assembly.
+
+Two caveats are recorded rather than solved. The ring structures are Walker A lysine mutants, K55M in 2VED and K540M in the Wzc series, which is how they were trapped, so they establish that a ring is compatible with ADP and not that a wild type ring prefers it. Rebuilding the receptor with ATP has not been run as a sensitivity control. A γ phosphate would sit at the mouth of the pocket, 8 Å from residue 215, so it would occlude the pocket further rather than open it.
 
 ## The acceptance test
 
