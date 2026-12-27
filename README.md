@@ -263,7 +263,15 @@ One argument says it will not work. Shi et al. show that Asn95 to Thr abolishes 
 
 Do not target the nucleotide pocket with a peptide. No unrestrained calculation chooses it, the only calculation that does is one with the pocket left empty, and a peptide would have to displace ADP and Mg at cellular concentration.
 
-Three risks are stated rather than solved. The peptide is unstructured once cut from the DefA body against which Lys145, Ile146, Tyr149, Tyr150 and Glu152 pack, so its affinity may be far below the affinity of the whole protein, and a stapled or grafted version may be needed. A groove binder could act as an agonist rather than an antagonist, because the natural ligand of that groove activates the kinase, so any binder must be assayed for activation as well as inhibition. The groove accepts a scrambled peptide of the same composition in the same place, so co-folding does not establish specificity of site, only of score.
+Four risks are stated rather than solved.
+
+The peptide loses the DefA body against which Lys145, Ile146, Tyr149, Tyr150 and Glu152 pack, and it loses Asn95, so its affinity may be far below the affinity of the whole protein. The calculation shows only that its bound conformation matches the one it has in the protein, not that it holds that conformation free in solution, which is why a staple is the first modification.
+
+A groove binder could act as an agonist rather than an antagonist, because the natural ligand of that groove activates the kinase, so any binder must be assayed for activation as well as inhibition.
+
+The groove accepts a scrambled peptide of the same composition in the same place, and it accepts two unrelated proteins, so these methods do not establish specificity of site, only of score.
+
+No number here is an affinity. The whole case rests on predicted structures and docking scores.
 
 The experiment that decides the whole question is a kinase assay with and without TkmA. [Mijakovic et al. (2003)](https://doi.org/10.1093/emboj/cdg458) separate the two outputs, autophosphorylation of Tyr228 which needs no TkmA and substrate phosphorylation which does. A binder in the activator groove should abolish substrate phosphorylation and leave autophosphorylation alone, and should be relieved by raising TkmA and unaffected by raising ATP. The structural predictions that go with it are that PtkA Lys199 and Lys192 are required for DefA inhibition and that DefA Asp157 is required, the last being a single point mutation inside the deletion that Shi et al. already showed to be essential. Lys199 is the one PtkA residue that recurs across methods, pairing with DefA Asp157 in the protein docking and with DefA Glu159 in 26 of the 40 isolated peptide models.
 
