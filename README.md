@@ -11,8 +11,9 @@ The answer is the activator groove, with one reservation. Four calculations plac
 | HADDOCK3 `dual` | Asn95, Glu152, 156 to 160 | none | 0 of 14 | 11 of 14 |
 | HADDOCK3 blind, holo receptor | none | none | 4 of 11 | 4 of 11, and its two best clusters are tied and disagree |
 | HDOCK, three receptors | none | none | top model no, 3 times | top model yes, 3 times |
+| ClusPro, three receptors | none | none | largest cluster yes, with the nucleotide stripped by the server | 4 of 10 models |
 
-A cluster counts at a site if any of its contacts fall in that surface, as listed in `structures/ptka/ptka_sites.txt`. The two surfaces are contiguous and share PtkA 215, which lies 2.8 Å from the ADP, so the question is how far along one continuous surface a partner reaches rather than which of two separate sites it picks. The one calculation that does choose the pocket is blind docking against a receptor with the pocket left empty, which is the artefact described below. Blind docking against the correct receptor chooses nothing.
+A cluster counts at a site if any of its contacts fall in that surface, as listed in `structures/ptka/ptka_sites.txt`. The two surfaces are contiguous and share PtkA 215, which lies 2.8 Å from the ADP, so the question is how far along one continuous surface a partner reaches rather than which of two separate sites it picks. The two calculations that do choose the pocket are blind docking against a receptor with the pocket left empty and ClusPro, which empties it itself. That is one artefact, described below. Blind docking against the correct receptor chooses nothing.
 
 ## The receptor was broken, and the cause was one side chain
 
