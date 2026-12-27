@@ -74,6 +74,8 @@ The inhibitory element is therefore the C terminal tip, and the binding anchor i
 
 The same architecture holds on the activator. [Mijakovic et al. (2003)](https://doi.org/10.1093/emboj/cdg458) report that PtkA autophosphorylates on Tyr228 on its own but phosphorylates its substrates only in the presence of TkmA, that the last 50 residues of TkmA suffice, and that cutting the last 5 residues of that segment "reduced the radioactive signal by 70%" while cutting 10 reduced it by 95 per cent. Activator and inhibitor both act through their last few residues.
 
+One structural coincidence bears on this. The measured TkmA footprint and the tyrosine cluster that PtkA autophosphorylates share residue 225, so a binder in the groove could affect both outputs. Residue 225 is in the segment the predictor does not place, so this is a hypothesis and not a measurement.
+
 An apparent tension follows and may not be one. Shi et al. report that DefA inhibits PtkA autophosphorylation as well as substrate phosphorylation, and autophosphorylation does not need TkmA. Their assay contains TkmA, however, and basal autophosphorylation without it is weak, so displacing TkmA could lower both readouts. The experiment that separates the two is autophosphorylation measured with no TkmA present at all.
 
 ## The DefA C terminal helix runs from 152 to 160 and is partly buried
