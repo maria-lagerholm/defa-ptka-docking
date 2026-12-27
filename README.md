@@ -32,6 +32,42 @@ Distances in Å. 4JMP and 3BFV carry the identical CapB2 kinase and superpose at
 
 [Hajredini et al. (2023)](https://doi.org/10.1016/j.jbc.2022.102737) describe the same rearrangement in *Escherichia coli* Wzc from simulation and write that the apo arrangement "neither allows optimal coordination of Mg2+ nor the availability of K540 for chemistry". Their global open and closed states are a molecular dynamics result on a Gram negative kinase and are not asserted here as a claim about PtkA.
 
+## The receptor is already the ring conformation, and the ring does not differ from the monomer
+
+A reviewer asked for a closed ring competent subunit taken from an octamer rather than a free monomer. The receptor used here was co-folded with the TkmA activator segment, so it carries the activator bound conformation, and the measurements below show that the distinction the objection rests on is not present in this family.
+
+Only one BY-kinase octamer exists, [PDB 2VED](https://www.rcsb.org/structure/2VED), deposited as a Homo 8-mer, and it is the CapB K55M mutant that lacks the Walker A lysine. [3BFV](https://www.rcsb.org/structure/3BFV), [4JMP](https://www.rcsb.org/structure/4JMP) and [4JLV](https://www.rcsb.org/structure/4JLV) all deposit as monomeric assemblies. The kinase domain of a ring subunit superposes on the free monomers at the level of two chains in one crystal.
+
+| Comparison, kinase domain Cα | atoms | RMSD |
+| --- | --- | --- |
+| 2VED ring subunit versus 3BFV holo monomer | 215 | 0.69 |
+| 2VED ring subunit versus 4JLV holo monomer | 203 | 0.68 |
+| 2VED ring subunit versus 4JMP apo monomer | 206 | 0.85 |
+| 2VED subunit A versus subunit B | 226 | 0.41 |
+| 3BFV chain A versus chain B | 215 | 0.09 |
+| `ptka_holo.pdb` versus 2VED ring subunit | 203 | 1.10 |
+| `ptka_holo.pdb` versus 3BFV holo monomer | 203 | 1.27 |
+| `ptka_holo.pdb` versus 4JMP apo monomer | 202 | 1.29 |
+
+`scripts/ring_vs_monomer.py` fits every residue number the two structures share and rejects no outlier. The receptor is closer to the ring subunit than to either monomeric crystal form.
+
+The objection says the helices a subunit uses to grip its ring neighbour are the ones that move on closing. Those helices are measurable. Taking every chain A kinase atom within 4.5 Å of another chain in the 2VED octamer gives 43 PtkA positions, 38 of which the receptor contains, and their deviation from the ring subunit after a global Cα fit is a median of 0.72 Å for the receptor, 0.45 Å for 3BFV, 0.60 Å for 4JLV and 0.75 Å for the apo 4JMP. The gripping surface of a free monomer, apo included, is the gripping surface of a ring subunit. `scripts/ring_interface.py` and `scripts/make_ring.py` produce this.
+
+The objection also says the closed state pairs the Walker B aspartate with the Walker A hydroxyl while the open state pairs it with the Walker A lysine. The hydroxyl is Ser60 in PtkA, the residue after the Walker A lysine, which aligns to Thr541 in *E. coli* Wzc where [Hajredini et al. (2023)](https://doi.org/10.1016/j.jbc.2022.102737) describe the switch.
+
+| Structure | Asp161 to Ser60 OG | Asp161 to Thr61 OG1 | Asp161 to Lys59 NZ |
+| --- | --- | --- | --- |
+| `ptka_holo.pdb` | 2.51 | 8.27 | 6.11 |
+| AlphaFold apo PtkA | 2.56 | 8.16 | 3.34 |
+| 2VED ring subunit | 2.71 | 7.85 | no lysine |
+| 3BFV holo monomer | 2.60 | 7.97 | 6.42 |
+| 4JLV holo monomer | 2.48 | 8.20 | 6.00 |
+| 4JMP apo monomer | 2.68 | 8.32 | 2.76 |
+
+Distances in Å from `scripts/walker_switch.py`. The aspartate to hydroxyl contact is present at 2.5 to 2.7 Å in every structure, the apo ones included, so it does not distinguish states here. The apo crystal 4JMP holds that contact and the aspartate to lysine contact at the same time, so the two are not mutually exclusive in a Firmicute BY-kinase as they are in the Wzc simulation. The lysine alone moves, from 2.76 and 3.34 Å in the two apo models to 6.00 to 6.42 Å in the three holo crystals and 6.11 Å in the receptor.
+
+One consequence matters for design. Phe38 is the one PtkA residue DefA contacts that TkmA does not, and in the octamer Phe38 contacts the neighbouring subunit at residues 172, 173, 176, 204 and 205. Lys192, Lys199 and Lys208 make no ring contact. A binder that engages Phe38 would sit on the subunit to subunit interface of the ring.
+
 ## The acceptance test
 
 `scripts/active_site.py` measures six distances against 3BFV and `scripts/adenine_fit.py` fits the Walker A and Walker B backbone onto 3BFV and reports the adenine and ribose RMSD. The thresholds were fixed before any candidate was scored. Mg to Ser60 OG and Mg to the β phosphate between 1.95 and 2.30 Å, Mg to Lys59 NZ above 4.20 Å, Lys59 NZ to the β phosphate between 2.50 and 3.20 Å, Lys59 NZ to Asp161 OD1 above 5.00 Å, Lys59 NZ to Thr162 O above 4.00 Å.

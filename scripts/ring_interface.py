@@ -6,6 +6,7 @@ from ring_vs_monomer import ca, mapped
 
 CMAP = "structures/ptka/reference/cmap.json"
 VED = "structures/ptka/reference/2ved.pdb"
+RING = "structures/ptka/reference/2ved_ring.pdb"
 CUT = 4.5
 
 
@@ -25,13 +26,13 @@ def interface():
     forward = {}
     for capb, ptka in pairs.items():
         forward[int(capb) + 1000] = ptka
-    data = load(VED)
+    data = load(RING)
     first = []
     second = []
     for row in data:
         if row[0] == "A" and row[1] > 1000:
             first.append(row)
-        if row[0] == "B":
+        if row[0] != "A":
             second.append(row)
     found = set()
     for ra in first:
