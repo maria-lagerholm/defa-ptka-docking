@@ -1,8 +1,18 @@
-# Where DefA binds PtkA, and why the earlier answer could not be trusted
+# The DefA inhibitory element binds the PtkA activator groove, not the nucleotide pocket
 
-DefA is the peptide deformylase of *Bacillus subtilis* ([UniProt P94462](https://www.uniprot.org/uniprotkb/P94462)), PtkA its tyrosine kinase ([UniProt P96716](https://www.uniprot.org/uniprotkb/P96716)), TkmA the separate protein that activates the kinase ([UniProt P96715](https://www.uniprot.org/uniprotkb/P96715)). [Shi et al. (2024)](https://doi.org/10.1073/pnas.2321890121) measured that DefA inhibits PtkA and proposed, from their own docking, that DefA binds in the nucleotide pocket and so blocks TkmA. This repository asks where DefA binds.
+DefA is the peptide deformylase of *Bacillus subtilis* ([UniProt P94462](https://www.uniprot.org/uniprotkb/P94462)), PtkA its tyrosine kinase ([UniProt P96716](https://www.uniprot.org/uniprotkb/P96716)), TkmA the separate protein that activates the kinase ([UniProt P96715](https://www.uniprot.org/uniprotkb/P96715)). [Shi et al. (2024)](https://doi.org/10.1073/pnas.2321890121) measured that DefA inhibits PtkA, proposed from their own docking that the DefA C terminal helix sits in the nucleotide pocket, and proposed separately that the same helix blocks access to TkmA. This repository asks which of those two sites the calculation supports.
 
-The answer here is negative. With a receptor whose nucleotide site is correct and with the controls that decide the question, co-folding does not reproduce the interface Shi et al. propose, and it does not support any specific alternative. What the work does deliver is a receptor built to a stated standard, a test anybody can rerun, and three controls that show why the earlier reading was wrong. The archived approach is in `archive/`.
+The answer is the activator groove. Five independent calculations place DefA or its inhibitory element on the TkmA site, and none places it in the nucleotide pocket. The route to that answer went through a broken receptor, and the broken receptor gave the opposite answer with better scores, which is the methodological result reported here. The archived approach is in `archive/`.
+
+| Calculation | restraint on DefA | restraint on PtkA | clusters or models at the nucleotide pocket | at the activator groove |
+| --- | --- | --- | --- | --- |
+| HADDOCK3 `defa` | Asn95, Tyr150, Glu152 | none | 0 of 11 | 6 of 11 |
+| HADDOCK3 `cter` | 156 to 160 | none | 0 of 14 | 9 of 14 |
+| HADDOCK3 `dual` | Asn95, Glu152, 156 to 160 | none | 0 of 14 | 10 of 14 |
+| HADDOCK3 blind, holo receptor | none | none | best cluster no | best cluster yes |
+| HDOCK, three receptors | none | none | top model no, 3 times | top model yes, 3 times |
+
+A cluster counts at a site if any of its contacts fall in that surface, as listed in `structures/ptka/ptka_sites.txt`. The one calculation that does choose the pocket is blind docking against a receptor with the pocket left empty, which is the artefact described below.
 
 ## The receptor was broken, and the cause was one side chain
 
@@ -44,6 +54,36 @@ Fifteen models of PtkA with the TkmA segment, ADP and Mg, over three seeds, were
 The peptide runs antiparallel to the reference in 10 of the 15. The site is recovered and the chain direction is not, so a direction blind statistic such as median nearest Cα overstates the agreement. `scripts/activator_fit.py` reports both. The receptor was taken from one of the five models with the correct parallel register, which also passes the acceptance test.
 
 The footprint can now be corrected against measurement rather than homology. The predicted peptide contacts 21 PtkA residues in at least 80 per cent of the models. Two of them, 186 and 208, are absent from the homology list, and 21 residues of that list are never contacted. Residues 1 to 5 are among those never contacted, which matters because the archived conclusion that DefA reaches the activator site rested on them. Both lists are now in `structures/ptka/ptka_sites.txt`.
+
+## Binding and inhibition are separate, and the paper already showed it
+
+Three results in [Shi et al. (2024)](https://doi.org/10.1073/pnas.2321890121) set the target. DefA 59 to 155, which they call DefA-mini, interacts with PtkA in yeast two hybrid and does not inhibit it in vitro, and they write that "inhibition requires separate structural features in addition to the ones required for DefA-PtkA interaction". Removing only residues 156 to 160 leaves a protein that "did not inhibit PtkA in vitro" and that gives the same phenotype in vivo as deleting the gene. The catalytic mutant E133A inhibits normally, so deformylase activity is not involved.
+
+The inhibitory element is therefore the C terminal tip, and the binding anchor is the folded body. Three point mutants were made, Asn95 to Thr, Tyr150 to Phe and Glu152 to Lys, and all three abolish both the interaction and the inhibition. There is no Tyr149 mutant, contrary to an earlier reading in this repository.
+
+The same architecture holds on the activator. [Mijakovic et al. (2003)](https://doi.org/10.1093/emboj/cdg458) report that PtkA autophosphorylates on Tyr228 on its own but phosphorylates its substrates only in the presence of TkmA, that the last 50 residues of TkmA suffice, and that cutting the last 5 residues of that segment "reduced the radioactive signal by 70%" while cutting 10 reduced it by 95 per cent. Activator and inhibitor both act through their last few residues.
+
+One tension follows. Shi et al. report that DefA inhibits PtkA autophosphorylation as well as substrate phosphorylation, and autophosphorylation does not need TkmA, so blocking TkmA cannot be the whole mechanism.
+
+## The DefA C terminal helix runs from 152 to 160 and is partly buried
+
+Sequence 140 to 160 is VLFTSKISKYYTEDELADMEG, which matches [UniProt P94462](https://www.uniprot.org/uniprotkb/P94462) residues 136 to 160, HLDGVLFTSKISKYYTEDELADMEG. Tyr150 and Glu152 lie in or at the start of that helix and Asn95 does not. Backbone torsions put the regular helix at Glu152, with Tyr150 extended.
+
+| DefA residue | side chain atoms within 4.5 Å of residues below 140 |
+| --- | --- |
+| Asn95 | 4 of 4 |
+| Tyr149 | 4 of 8 |
+| Tyr150 | 5 of 8 |
+| Glu152 | 4 of 5 |
+| Asp153, Glu154, Ala156, Asp157, Glu159 | 0 |
+
+Measured on both `structures/defa/defa_AF.pdb` and `structures/defa/defa_fe.pdb`, which agree atom for atom here and carry a pLDDT of 92 to 98 over 140 to 156. `haddock3-restraints calc_accessibility` with a 0.15 side chain cutoff lists Glu152 as accessible and does not list Tyr150.
+
+Two of the three mutated residues therefore pack against the DefA body. Tyr150 to Phe removes a buried hydroxyl and Glu152 to Lys reverses a charge at that packing interface, so either can act by unpacking the helix rather than by touching PtkA. Residue level NMR of wild type against the two mutants would settle it, and nothing here can. Asn95 is the one mutation that is unambiguously surface exposed.
+
+## Co-folding cannot place the inhibitory element
+
+Across 30 Boltz-2 models of PtkA with DefA, the DefA C terminal helix touches PtkA only at residues 4 to 10, 218 and 221. The number of contacts with residues 14 to 216 is zero in 30 of 30 models. Those contacted residues have a Cα spread of 3.2 to 8.8 Å across the 15 models of PtkA with DefA, against 0.15 Å for the folded core, measured by `scripts/backbone_spread.py`. The prediction of where the inhibitory element binds carries no information, which is why the question was handed to docking.
 
 ## The predicted DefA site is on a part of PtkA the predictor cannot place
 
@@ -95,7 +135,7 @@ Two readings are open. The deformylase fold may have a real preference for this 
 
 ## The models do not satisfy the published mutagenesis
 
-[Shi et al. (2024)](https://doi.org/10.1073/pnas.2321890121) report that mutating DefA Asn95, Tyr150 or Glu152 abolishes the interaction in vivo. Over all 30 models that contain DefA, measured as the shortest heavy atom distance from each residue to PtkA.
+Over all 30 models that contain DefA, measured as the shortest heavy atom distance from each residue to PtkA. Tyr149 is measured for completeness and was never mutated.
 
 | DefA residue | min | median | max | in contact within 4 Å |
 | --- | --- | --- | --- | --- |
@@ -111,6 +151,12 @@ This does not prove the published pose wrong, and it is not offered as a refutat
 
 ADP contacts DefA in 3 of 15 and 2 of 15 models of the two DefA systems, against the contact with the ADP head group that Shi et al. predict for Asn95.
 
+## The mutagenesis of Shi et al. marks a real surface on DefA
+
+Their three residues sit next to one another. The shortest heavy atom gap is 2.4 Å between Asn95 and Glu152, 4.2 Å between Tyr150 and Glu152 and 4.9 Å between Asn95 and Tyr150. All three lie 11 to 15 Å from the catalytic iron, so they are not part of the active site and a mutation there need not disturb the metal.
+
+A single contiguous patch, away from the catalytic centre, is what a binding epitope looks like. Two of the three residues are nonetheless partly buried against the DefA body, as measured above, so the patch is only partly a surface. Asn95 alone is unambiguously exposed. Tyr150 is an active restraint only in the `defa` run and is dropped from the `dual` run for that reason.
+
 ## Blind docking finds the activator groove, not the nucleotide pocket
 
 HADDOCK3 ran blind against three receptors that differ only in coordinates, 10000 rigid body models each, and the clusters were scored against the same surfaces.
@@ -125,67 +171,115 @@ Whether DefA appears to occupy the nucleotide pocket turns on whether the nucleo
 
 No blind pose satisfies the mutagenesis. Two or more of DefA Asn95, Tyr150 and Glu152 lie in the interface in 0 of 11 clusters against the holo receptor, 1 of 16 against the ligand free one and 0 of 11 against the transplant.
 
-## The mutagenesis of Shi et al. marks a real surface on DefA
+## Where the epitope and the tip go when PtkA is free to choose
 
-Their three residues sit next to one another. The shortest heavy atom gap is 2.4 Å between Asn95 and Glu152, 4.2 Å between Tyr150 and Glu152 and 4.9 Å between Asn95 and Tyr150. All three lie 11 to 15 Å from the catalytic iron, so they are not part of the active site and a mutation there need not disturb the metal.
+Three HADDOCK3 runs restrained DefA and left the whole PtkA surface open, each with 2000 rigid body models, 200 refined and the same receptor `ptka_holo.pdb`. They differ only in which DefA residues are required to be in the interface.
 
-A single contiguous patch, away from the catalytic centre, is what a binding epitope looks like. The mutagenesis is therefore best read as marking a genuine interface on DefA, which is what Shi et al. concluded. The question this repository can address is not whether that patch binds PtkA but where on PtkA it binds.
+| Run | DefA active residues | clusters | at the nucleotide pocket | touching the activator footprint | best cluster score |
+| --- | --- | --- | --- | --- | --- |
+| `defa` | 95, 150, 152 | 11 | 0 | 6 | -103.5 |
+| `cter` | 156 to 160 | 14 | 0 | 9 | -79.4 |
+| `dual` | 95, 152, 156 to 160 | 14 | 0 | 10 | -82.0 |
 
-## Where that surface docks, when it is made to dock
+Scores are of the best model of the best cluster. The nucleotide pocket is never chosen, in 39 clusters out of 39, whichever experimentally supported element is required to bind.
 
-Two restrained HADDOCK3 runs put Fe bound DefA against the corrected receptor with Asn95, Tyr150 and Glu152 required to be in the interface. The first also required the PtkA nucleotide pocket. The second left the whole PtkA surface open, the pocket included, and let the search choose.
+The salt bridges recur. In the `dual` run PtkA Arg43 pairs with DefA Asp153 in 12 of the 14 clusters and PtkA Lys199 pairs with DefA Asp157 in 8 of them. Asp157 lies inside the 156 to 160 deletion that abolishes inhibition, and Lys199 lies in the measured TkmA footprint. PtkA residues recurring in half or more of the clusters are Thr31, Asn35, Phe38, Lys192, Lys199 and Lys208, of which Asn35, Lys192, Lys199 and Lys208 are in the TkmA footprint and Phe38 is not.
 
-| Run | receptor | PtkA side | best cluster | clusters | burying all three | touching the pocket |
-| --- | --- | --- | --- | --- | --- | --- |
-| `shi` | corrected | pocket required | -86.9 ± 4.7 | 9 | 6 of 9 | 9 of 9 |
-| `defa` | corrected | whole surface open | -92.3 ± 7.7 | 11 | 8 of 11 | 0 of 11 |
-| `shiold` | archived transplant | pocket required | -109.0 ± 1.8 | 1 | 1 of 1 | 1 of 1 |
+## An independent server agrees
 
-A pose that satisfies the mutagenesis and keeps ADP and Mg in place does exist, so the nucleotide does not forbid the published mechanism. It is simply not preferred. Given the free choice the epitope went elsewhere in all 11 clusters, and the two scores overlap within one standard deviation, so the scores themselves decide nothing.
+HDOCK ran template free with no binding site given, against the same three receptors, ligand `defa_AF.pdb` ([Yan et al. 2020](https://doi.org/10.1038/s41596-020-0312-x)).
 
-The third run is the one to take away. The archived receptor, given the identical restraints, the identical protocol and the identical 1542 atoms, returns a single cluster holding 184 of the 200 selected models at -109.0 ± 1.8. It buries all three mutagenesis residues, covers the whole Walker A loop 55 to 61 and the Walker B aspartate 161, and scores 22 units better with a quarter of the spread of the corrected receptor. By every usual sign of a good docking result, the broken receptor gives the better answer, and that answer is the published hypothesis.
+| Receptor | top model docking score | confidence | activator contacts | nucleotide pocket contacts |
+| --- | --- | --- | --- | --- |
+| `ptka_holo.pdb` | -223.1 | 0.81 | 10 of 24 | 3 |
+| `ptka_old.pdb`, archived transplant | -181.8 | 0.65 | 9 of 17 | 3 |
+| `ptka_holo_nolig.pdb` | -196.8 | 0.72 | 11 of 24 | 3 |
 
-A mis-built nucleotide site does not add noise. It manufactures a convergent, high scoring, apparently excellent result that agrees with whatever hypothesis the restraints encode. This is how the archived conclusion arose, and it is the reason the acceptance test above exists. Part of the explanation is measurable. The transplanted nucleotide is jammed 25 heavy atom contacts deeper into the protein than the co-folded one, 97 against 72, which is the same clash the test rejects, and it leaves the mouth of the pocket free for a partner to fill.
+The top ranked model lands in the activator groove for every receptor, and its DefA side carries Asn95, Glu152 and the C terminal tail. No model of the 30 reaches more than 5 pocket residues. A second search algorithm with a different scoring function and no restraints returns the same site.
 
-The DefA side of the free run is reproducible and the PtkA side is not. DefA residues 94, 95, 96 and 149 to 157 lie in the interface in at least half the clusters, with Asn95 in 11 of 11, Tyr150 in 10 of 11 and Glu152 in 9 of 11. On PtkA only residue 38 survives that test. The clusters favour PtkA 22 to 43 and 185 to 214, which touches the activator groove rather than the nucleotide site, but they do not agree closely enough to name a site.
+## The isolated C terminal peptide binds that groove, and beats its own scramble
+
+The DefA C terminal 16 residues, KISKYYTEDELADMEG, were co-folded with full length PtkA, ADP and Mg over 8 seeds and 5 diffusion samples each. The control is a peptide of identical amino acid composition in scrambled order, EYDKTGSLKEIAMYDE, run identically.
+
+| Peptide | seeds | models | PtkA to peptide ipTM, median per seed | ordered contacts, median | reproducible footprint |
+| --- | --- | --- | --- | --- | --- |
+| DefA 145 to 160 | 8 | 40 | 0.805 to 0.849 | 18 | 25, 28, 29, 32, 35, 192, 199, 209 to 216 |
+| scramble | 8 | 40 | 0.707 to 0.763 | 19 | 24, 25, 28, 29, 32, 35, 38, 39, 208 to 216 |
+| TkmA 220 to 248 | 3 | 15 | not comparable, different length | 24 | 25, 28, 29, 32, 35, 185 to 192, 199, 208 to 215 |
+
+A footprint lists the PtkA residues touched in at least 80 per cent of the models. The two peptide distributions do not overlap at all, and an exact two sided permutation test on the eight seed medians, which is the right unit because diffusion samples from one seed share a trunk, gives p equal to 0.00016 by `scripts/peptide_score.py`.
+
+The site is not sequence specific and the score is. Both peptides occupy the activator groove, so the groove accepts an acidic 16 residue peptide whatever its order, and only the interface score separates the native sequence from its scramble. Adding TkmA to the same calculation does not adjudicate competition, because the groove accommodates both peptides at once, the DefA peptide moving to PtkA 185 to 195 and TkmA keeping its own footprint.
+
+## The broken receptor gives the better looking answer
+
+Two more runs required the DefA epitope to sit in the nucleotide pocket, one against the corrected receptor and one against the archived transplant, with identical restraints, identical protocol and the identical 1542 atoms.
+
+| Run | receptor | clusters | best cluster | models in it |
+| --- | --- | --- | --- | --- |
+| `shi` | corrected | 9 | -86.9 ± 4.7 | fewer than 40 |
+| `shiold` | archived transplant | 1 | -109.0 ± 1.8 | 184 of 200 |
+
+The broken receptor converges on a single cluster, scores 22 units better with a quarter of the spread, buries all three mutagenesis residues and covers the whole Walker A loop 55 to 61 and the Walker B aspartate 161. By every usual sign of a good docking result it gives the better answer, and that answer is the hypothesis the restraints encode.
+
+A mis-built nucleotide site does not add noise. It manufactures a convergent, high scoring result that agrees with whatever the restraints ask for. Part of the explanation is measurable. The transplanted nucleotide is jammed 25 heavy atom contacts deeper into the protein than the co-folded one, 97 against 72, which is the clash the acceptance test rejects, and it leaves the mouth of the pocket free for a partner to fill.
+
+Removing the restraint energy from the score does not change this. The HADDOCK score adds 0.1 times the ambiguous restraint energy, which shifts the best model of the most heavily restrained run by 14 units and of the others by less than 1, and leaves every comparison above in the same order.
+
+## What to build
+
+The target is the TkmA activator groove of PtkA. Its measured footprint is residues 25, 28, 29, 32, 35, 185, 186, 187, 190, 191, 192, 199, 208, 210, 211, 212, 213, 214, 215, 217 and 225, from 15 co-folded models. The residues a DefA binder should engage, from the three free surface runs, are Arg43, Lys192, Lys199 and Lys208 as charge partners, Phe38 as the one recurrent hydrophobic contact outside the TkmA footprint, and Asn35 as the overlap with it. The receptor truncates at 216, so 217 and 225 are untested here.
+
+The first binder to make is the DefA C terminal peptide itself, KISKYYTEDELADMEG, residues 145 to 160. It carries the element whose deletion abolishes inhibition, it binds the target groove in 40 of 40 co-folded models, and it outscores its own composition matched scramble over 8 seeds at p equal to 0.00016. Make the scramble EYDKTGSLKEIAMYDE as the specificity control and the TkmA segment VSTIANEQKTAKTLQGFQSEKTGSGHFGA as the positive control, since that segment is a known natural binder of the same groove.
+
+Do not target the nucleotide pocket with a peptide. No unrestrained calculation chooses it, the only calculation that does is one with the pocket left empty, and a peptide would have to displace ADP and Mg at cellular concentration.
+
+Three risks are stated rather than solved. The peptide is unstructured once cut from the DefA body against which Lys145, Ile146, Tyr149, Tyr150 and Glu152 pack, so its affinity may be far below the affinity of the whole protein, and a stapled or grafted version may be needed. A groove binder could act as an agonist rather than an antagonist, because the natural ligand of that groove activates the kinase, so any binder must be assayed for activation as well as inhibition. The groove accepts a scrambled peptide of the same composition in the same place, so co-folding does not establish specificity of site, only of score.
+
+The experiment that decides the whole question is a kinase assay with and without TkmA. [Mijakovic et al. (2003)](https://doi.org/10.1093/emboj/cdg458) separate the two outputs, autophosphorylation of Tyr228 which needs no TkmA and substrate phosphorylation which does. A binder in the activator groove should abolish substrate phosphorylation and leave autophosphorylation alone, and should be relieved by raising TkmA and unaffected by raising ATP. The structural predictions that go with it are that PtkA Arg43 and Lys199 are required for DefA inhibition and that DefA Asp157 is required, the last being a single point mutation inside the deletion that Shi et al. already showed to be essential.
 
 ## What stands and what does not
 
-The receptor error, its cause and its correction stand, and so does the test that anybody can rerun on any candidate. The activator footprint is now measured rather than transferred, and residues 1 to 5 are out of it. The claim that DefA displaces TkmA does not stand, because two decoys do the same and there is no steric overlap to do it with. The claim that DefA binds the PtkA N terminus does not stand, because that segment has no reproducible position across replicate predictions of the kinase alone. Neither the interface of Shi et al. nor the one predicted here is corroborated by this calculation.
+The receptor error, its cause in the Walker A lysine rotamer and its correction stand, and so does the acceptance test that anybody can rerun on any candidate. The activator footprint is measured rather than transferred by homology. The site assignment stands, because three restrained runs, one blind run and one independent server agree on the activator groove and none chooses the nucleotide pocket.
 
-What this leaves is a well defined epitope on DefA and an unresolved site on PtkA. The epitope is worth testing directly, by mutating the PtkA residues that recur in the restrained clusters, 35, 38 and 42, and asking whether DefA still inhibits. That is an experiment, and no further calculation substitutes for it.
+The claim that DefA displaces TkmA does not stand, because two decoy proteins do the same and there is no steric overlap to do it with. The claim that DefA binds the PtkA N terminus does not stand, because that segment has no reproducible position. The reading that Tyr150 and Glu152 are interface residues does not stand on this evidence, because both pack against the DefA body. The pose of Shi et al. in the nucleotide pocket is not supported, while their own alternative proposal, that DefA blocks TkmA, is.
+
+Nothing here measures affinity or inhibition. Every number is a structure prediction or a docking score.
 
 ## Methods
 
 | Method | Principle | Role here | Reference |
 | --- | --- | --- | --- |
-| Boltz-2 | prediction of a complex from sequence | receptor construction and the co-folding tests | [Passaro et al. (2025)](https://doi.org/10.1101/2025.06.14.659707), a preprint |
+| Boltz-2 | prediction of a complex from sequence | receptor construction, the co-folding tests and the peptide runs | [Passaro et al. (2025)](https://doi.org/10.1101/2025.06.14.659707), a preprint |
 | AlphaFold 3 | prediction of a complex from sequence | archived models, scored with the same test | [Abramson et al. (2024)](https://doi.org/10.1038/s41586-024-07487-w) |
-| HADDOCK3 | flexible docking, the surfaces move where they touch | blind docking against the new receptor | [van Zundert et al. (2016)](https://doi.org/10.1016/j.jmb.2015.09.014) |
-| ClusPro | rigid shape fitting | blind docking, submitted by hand | [Kozakov et al. (2017)](https://doi.org/10.1038/nprot.2016.169) |
-| HDOCK | template search, then rigid shape fitting | blind docking, submitted by hand | [Yan et al. (2020)](https://doi.org/10.1038/s41596-020-0312-x) |
+| HADDOCK3 | flexible docking driven by ambiguous restraints | blind and restrained docking against the new receptor | [van Zundert et al. (2016)](https://doi.org/10.1016/j.jmb.2015.09.014) |
+| HDOCK | template search, then rigid shape fitting | unrestrained docking, three receptors | [Yan et al. (2020)](https://doi.org/10.1038/s41596-020-0312-x) |
+| ClusPro | rigid shape fitting | unrestrained docking, three receptors | [Kozakov et al. (2017)](https://doi.org/10.1038/nprot.2016.169) |
+| fcc clustering | contact based clustering of docked models | every HADDOCK3 run | [Rodrigues et al. (2012)](https://doi.org/10.1002/prot.24078) |
 
-Every Boltz-2 run used seed 1, 2 or 3, five diffusion samples, ten recycling steps and `use_potentials`. Diffusion samples from one seed share a trunk and are not independent trials, so the counts above are over models, not over independent draws, and the Fisher tests treat them as independent, which they are not. The two DefA systems and the two chain control have three seeds each. The two decoys have one seed each, so the decoy comparison rests on 5 models apiece and is the weakest number quoted here. Every co-folding run used full length PtkA, residues 1 to 237, and only the docking receptor is truncated. The inputs are in `docking/boltz`.
+Every Boltz-2 run used five diffusion samples, ten recycling steps and `use_potentials`. Diffusion samples from one seed share a trunk and are not independent, so every test here is run on one number per seed. The peptide comparison has 8 seeds in each arm, the DefA systems and the two chain control 3 seeds, and the two decoys 1 seed each, which makes the decoy comparison the weakest number quoted. Every co-folding run used full length PtkA, residues 1 to 237, and only the docking receptor is truncated. The inputs are in `docking/boltz`.
 
-DefA carries its catalytic Fe in every co-folding run reported here. It is held by Cys90, His132 and His136 ([UniProt P94462](https://www.uniprot.org/uniprotkb/P94462)) and was absent from every archived run.
+DefA carries its catalytic Fe in every co-folding run reported here, held by Cys90, His132 and His136 ([UniProt P94462](https://www.uniprot.org/uniprotkb/P94462)).
 
-HADDOCK3 runs blind with `ranair`, 10000 rigid body models and 400 taken forward, against three receptors that differ only in coordinates, the new one with ADP and Mg, the same coordinates without them for servers that strip hetero atoms, and the archived transplant truncated to the same residues, 14 to 216, and the same 1542 atoms. ADP and Mg sit in chain A as residues 300 and 301, because HADDOCK3 counts a separate chain as a separate molecule and then fails to find the parameters for it. The configurations are in `docking/haddock`. The web server submissions are described in `docking/upload/README.txt`.
+HADDOCK3 blind runs used `ranair` with 10000 rigid body models and 400 taken forward. Restrained runs used 2000 rigid body models and 200 taken forward, with the active and passive lists in the `.actpass` files and the restraints in the `.tbl` files. The PtkA passive list in every free surface run is the 114 residues that `haddock3-restraints calc_accessibility` returns at a 0.15 cutoff, so the whole surface including the pocket was available. ADP and Mg sit in chain A as residues 300 and 301, because HADDOCK3 counts a separate chain as a separate molecule and then fails to find parameters for it. The configurations are in `docking/haddock`. The web server jobs are listed in `docking/upload/jobs.txt`.
 
 ## Contents
 
 | Path | What it holds |
 | --- | --- |
-| `structures/ptka` | the receptor, the three surfaces and their provenance |
-| `structures/defa` | the AlphaFold model of DefA used as the ligand |
-| `docking/boltz` | the Boltz-2 inputs and the job script |
-| `docking/haddock` | the three HADDOCK3 configurations and their receptors |
-| `docking/upload` | the files for ClusPro and HDOCK, and what to ask for |
+| `structures/ptka` | the receptor, the surfaces and their provenance |
+| `structures/defa` | the DefA models used as the ligand |
+| `docking/boltz` | the Boltz-2 inputs, including `pep` for the peptide runs |
+| `docking/haddock` | the HADDOCK3 configurations, restraints and receptors |
+| `docking/upload` | the files sent to ClusPro and HDOCK, and the job ids |
 | `docking/af3` | the AlphaFold Server job file |
-| `results/holo` | the co-folding models, by seed |
+| `results/holo` | the co-folding models of PtkA with DefA and with TkmA, by seed |
+| `results/pep` | the peptide co-folding models, by seed |
+| `results/haddock` | the cluster representatives of every HADDOCK3 run |
+| `results/hdock` | the top ten models of each HDOCK job |
 | `scripts` | the Python that measures everything stated above |
-| `scripts/backbone_spread.py` | the per residue spread across replicate models |
 | `archive` | the previous approach, and `archive/NOTE.md` on why it was replaced |
 
 ## Limits
 
-The statistics are weaker than the counts suggest, because five diffusion samples from one seed are not five independent trials. A proper test would use one number per seed and five to ten seeds in every arm, compared by an exact rank test. The decoy arms have one seed each. No calculation here measures binding or inhibition. Co-folding returns a structure and a confidence, neither of which is an affinity. The activator reference is a homology placement from a *Staphylococcus aureus* chimera, not a *B. subtilis* structure. The TkmA construct is a free 29 residue peptide whereas every Firmicute crystal structure fuses the activator to the kinase, which makes it easier to dislodge in a calculation than it would be in a cell. No experimental structure of PtkA exists, so the receptor is a model throughout, and the test it passes is agreement with a homologue at 43.6 per cent identity.
+No calculation here measures binding or inhibition. Co-folding returns a structure and a confidence, neither of which is an affinity, and a docking score is not a free energy. No experimental structure of PtkA or of DefA exists, so both are models throughout, and the receptor's credential is agreement with a homologue at 43.6 per cent identity. The activator reference is a homology placement from a *Staphylococcus aureus* chimera. The TkmA construct is a free 29 residue peptide whereas every Firmicute crystal structure fuses the activator to the kinase, which makes it easier to dislodge in a calculation than in a cell. The docking receptor stops at residue 216 and so omits two residues of the measured activator footprint, 217 and 225. The decoy arms have one seed each.
