@@ -212,14 +212,15 @@ HDOCK ran template free with no binding site given, against the same three recep
 
 The top ranked model lands in the activator groove for every receptor, and its DefA side carries Asn95, Glu152 and the C terminal tail. No model of the 30 reaches more than 5 pocket residues. A second search algorithm with a different scoring function and no restraints returns the same site.
 
-The groove is partly a generic site, which this measures. Hen lysozyme, [PDB 193L](https://www.rcsb.org/structure/193L), docked to `ptka_holo.pdb` the same way, also puts its top model in the groove, 11 of 18 contacts.
+The groove is partly a generic site, which this measures. Two decoy proteins docked to `ptka_holo.pdb` the same way also put their top model there.
 
 | Ligand | top docking score | confidence | activator contacts, top model | models of 10 reaching 4 or more pocket residues |
 | --- | --- | --- | --- | --- |
 | DefA | -223.1 | 0.81 | 10 of 24 | 0 |
-| hen lysozyme | -194.2 | 0.71 | 11 of 18 | 5 |
+| hen lysozyme, [PDB 193L](https://www.rcsb.org/structure/193L) | -194.2 | 0.71 | 11 of 18 | 5 |
+| *E. coli* peptide deformylase, [PDB 1G2A](https://www.rcsb.org/structure/1G2A) chain A | -168.6 | 0.59 | 10 of 22 | 0 |
 
-Landing in the groove is therefore not by itself evidence of specificity. What separates the two is that DefA scores 29 units better with a higher confidence and never reaches the nucleotide pocket, while the decoy reaches it in half its models. One decoy is a weak comparison and the right test is a distribution over many.
+Landing in the groove is therefore not by itself evidence of specificity, and the groove is the site an unrelated protein picks as well. What separates DefA is the score, 29 units better than lysozyme and 55 better than its own *E. coli* orthologue, with the highest confidence of the three. Two decoys are a weak comparison and the right test is a distribution over many.
 
 ## The isolated C terminal peptide binds that groove, and beats its own scramble
 
