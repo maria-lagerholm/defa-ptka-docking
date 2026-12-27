@@ -231,6 +231,18 @@ The same gap appears in the other program. Hen lysozyme run blind through HADDOC
 
 Two scoring functions that share no terms both put DefA about 27 units ahead of the decoy. The site is generic and the score is not. Two decoys are still a weak comparison and the right test is a distribution over many.
 
+
+## ClusPro cannot answer this question, and that is worth knowing
+
+Three ClusPro jobs ran with balanced coefficients, no attraction, no repulsion and no masking, the same three receptors and the same ligand. The jobs against `ptka_holo.pdb` and `ptka_holo_nolig.pdb` returned byte for byte the same models, the same cluster sizes and the same scores, which proves that ClusPro deletes the nucleotide rather than docking around it.
+
+| Receptor | largest cluster | members | weighted score | where that cluster sits | models of 10 in the groove |
+| --- | --- | --- | --- | --- | --- |
+| `ptka_holo.pdb` and `ptka_holo_nolig.pdb`, identical output | 0 | 129 | -616.7 | nucleotide pocket, 4 contacts, no activator contact | 4 |
+| `ptka_old.pdb`, archived transplant | 0 | 106 | -454.3 | activator groove, 8 contacts | 7 |
+
+Against a receptor it has emptied, ClusPro puts its largest cluster in the pocket. That is the same artefact as the ligand free HADDOCK run and for the same reason. A server that strips hetero atoms cannot be used to ask whether a partner competes with the nucleotide, and any published docking that ignores this will find the pocket.
+
 ## The isolated C terminal peptide binds that groove, and beats its own scramble
 
 The DefA C terminal 16 residues, KISKYYTEDELADMEG, were co-folded with full length PtkA, ADP and Mg over 8 seeds and 5 diffusion samples each. The control is a peptide of identical amino acid composition in scrambled order, EYDKTGSLKEIAMYDE, run identically.
@@ -300,7 +312,7 @@ Nothing here measures affinity or inhibition. Every number is a structure predic
 | AlphaFold 3 | prediction of a complex from sequence | archived models, scored with the same test | [Abramson et al. (2024)](https://doi.org/10.1038/s41586-024-07487-w) |
 | HADDOCK3 | flexible docking driven by ambiguous restraints | blind and restrained docking against the new receptor | [van Zundert et al. (2016)](https://doi.org/10.1016/j.jmb.2015.09.014) |
 | HDOCK | template search, then rigid shape fitting | unrestrained docking, three receptors | [Yan et al. (2020)](https://doi.org/10.1038/s41596-020-0312-x) |
-| ClusPro | rigid shape fitting | unrestrained docking, three receptors | [Kozakov et al. (2017)](https://doi.org/10.1038/nprot.2016.169) |
+| ClusPro | rigid shape fitting | unrestrained docking, three receptors, with the nucleotide stripped by the server | [Kozakov et al. (2017)](https://doi.org/10.1038/nprot.2016.169) |
 | fcc clustering | contact based clustering of docked models | every HADDOCK3 run | [Rodrigues et al. (2012)](https://doi.org/10.1002/prot.24078) |
 
 Every Boltz-2 run used five diffusion samples, ten recycling steps and `use_potentials`. Diffusion samples from one seed share a trunk and are not independent, so every test here is run on one number per seed. The peptide comparison has 8 seeds in each arm, the DefA systems and the two chain control 3 seeds, and the two decoys 1 seed each, which makes the decoy comparison the weakest number quoted. Every co-folding run used full length PtkA, residues 1 to 237, and only the docking receptor is truncated. The inputs are in `docking/boltz`.
