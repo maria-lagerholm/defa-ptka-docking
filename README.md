@@ -2,17 +2,17 @@
 
 DefA is the peptide deformylase of *Bacillus subtilis* ([UniProt P94462](https://www.uniprot.org/uniprotkb/P94462)), PtkA its tyrosine kinase ([UniProt P96716](https://www.uniprot.org/uniprotkb/P96716)), TkmA the separate protein that activates the kinase ([UniProt P96715](https://www.uniprot.org/uniprotkb/P96715)). [Shi et al. (2024)](https://doi.org/10.1073/pnas.2321890121) measured that DefA inhibits PtkA, proposed from their own docking that the DefA C terminal helix sits in the nucleotide pocket, and proposed separately that the same helix blocks access to TkmA. This repository asks which of those two sites the calculation supports.
 
-The answer is the activator groove. Five independent calculations place DefA or its inhibitory element on the TkmA site, and none places it in the nucleotide pocket. The route to that answer went through a broken receptor, and the broken receptor gave the opposite answer with better scores, which is the methodological result reported here. The archived approach is in `archive/`.
+The answer is the activator groove. Four calculations place DefA or its inhibitory element there and none places it in the nucleotide pocket, while a fifth, blind docking, discriminates nothing. The route to that answer went through a broken receptor, and the broken receptor gave the opposite answer with better scores, which is the methodological result reported here. The archived approach is in `archive/`.
 
 | Calculation | restraint on DefA | restraint on PtkA | clusters or models at the nucleotide pocket | at the activator groove |
 | --- | --- | --- | --- | --- |
 | HADDOCK3 `defa` | Asn95, Tyr150, Glu152 | none | 0 of 11 | 6 of 11 |
 | HADDOCK3 `cter` | 156 to 160 | none | 0 of 14 | 9 of 14 |
 | HADDOCK3 `dual` | Asn95, Glu152, 156 to 160 | none | 0 of 14 | 10 of 14 |
-| HADDOCK3 blind, holo receptor | none | none | best cluster no | best cluster yes |
+| HADDOCK3 blind, holo receptor | none | none | 4 of 11 | 4 of 11, and its two best clusters are tied and disagree |
 | HDOCK, three receptors | none | none | top model no, 3 times | top model yes, 3 times |
 
-A cluster counts at a site if any of its contacts fall in that surface, as listed in `structures/ptka/ptka_sites.txt`. The two surfaces are contiguous and share PtkA 215, which lies 2.8 Å from the ADP, so the question is how far along one continuous surface a partner reaches rather than which of two separate sites it picks. The one calculation that does choose the pocket is blind docking against a receptor with the pocket left empty, which is the artefact described below.
+A cluster counts at a site if any of its contacts fall in that surface, as listed in `structures/ptka/ptka_sites.txt`. The two surfaces are contiguous and share PtkA 215, which lies 2.8 Å from the ADP, so the question is how far along one continuous surface a partner reaches rather than which of two separate sites it picks. The one calculation that does choose the pocket is blind docking against a receptor with the pocket left empty, which is the artefact described below. Blind docking against the correct receptor chooses nothing.
 
 ## The receptor was broken, and the cause was one side chain
 
@@ -167,17 +167,17 @@ Their three residues sit next to one another. The shortest heavy atom gap is 2.4
 
 A single contiguous patch, away from the catalytic centre, is what a binding epitope looks like. Tyr150 is nonetheless not on the surface, as measured above, so the patch is Asn95 and Glu152 with Tyr150 behind them. Tyr150 is an active restraint only in the `defa` run and is dropped from the `dual` run for that reason.
 
-## Blind docking finds the activator groove, not the nucleotide pocket
+## Blind docking decides nothing, and shows why an empty pocket misleads
 
 HADDOCK3 ran blind against three receptors that differ only in coordinates, 10000 rigid body models each, and the clusters were scored against the same surfaces.
 
-| Receptor | best cluster score | where its best cluster sits | clusters touching the pocket |
+| Receptor | best two cluster scores | where those two sit | clusters touching the pocket |
 | --- | --- | --- | --- |
-| `ptka_holo.pdb`, with ADP and Mg | -113.1 | activator groove, 7 of 12 contacts | 4 of 11 |
-| `ptka_holo_nolig.pdb`, same coordinates, no ligand | -113.1 | nucleotide pocket, residues 14, 55, 56, 88 | 10 of 16 |
-| `ptka_old.pdb`, the archived transplant | -79.0 | activator groove, 4 of 8 contacts | 4 of 11 |
+| `ptka_holo.pdb`, with ADP and Mg | -117.70 and -117.65 | activator groove with 7 of 12 contacts, and neither site with 2 pocket contacts | 4 of 11 |
+| `ptka_holo_nolig.pdb`, same coordinates, no ligand | -135.70 and -121.33 | nucleotide pocket with 10 of 23 contacts, and neither site | 10 of 16 |
+| `ptka_old.pdb`, the archived transplant | -81.93 and -73.81 | activator groove, then neither site | 4 of 11 |
 
-Whether DefA appears to occupy the nucleotide pocket turns on whether the nucleotide is in the receptor. Leave the pocket empty and the best scoring pose moves into it. Fill it with ADP and Mg and the best scoring pose moves to the activator groove instead. A docking run against an apo kinase is therefore not evidence that an inhibitor competes with ATP, and the archived transplant scores 34 units worse than the corrected receptor for the same reason the acceptance test rejects it.
+The two best clusters of the holo run are tied to within 0.05 units and sit in different places, so blind docking against the correct receptor does not choose a site. What it does show is the cost of an empty pocket. Emptying the pocket of ADP and Mg raises the best score by 18 units and moves that cluster into the pocket, where it makes 10 pocket contacts. A docking run against an apo kinase is therefore not evidence that an inhibitor competes with ATP. This is the one calculation here in which the nucleotide pocket wins, and it wins because nothing is in it.
 
 No blind pose satisfies the mutagenesis. Two or more of DefA Asn95, Tyr150 and Glu152 lie in the interface in 0 of 11 clusters against the holo receptor, 1 of 16 against the ligand free one and 0 of 11 against the transplant.
 
