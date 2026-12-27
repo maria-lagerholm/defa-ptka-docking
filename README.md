@@ -220,7 +220,16 @@ The groove is partly a generic site, which this measures. Two decoy proteins doc
 | hen lysozyme, [PDB 193L](https://www.rcsb.org/structure/193L) | -194.2 | 0.71 | 11 of 18 | 5 |
 | *E. coli* peptide deformylase, [PDB 1G2A](https://www.rcsb.org/structure/1G2A) chain A | -168.6 | 0.59 | 10 of 22 | 0 |
 
-Landing in the groove is therefore not by itself evidence of specificity, and the groove is the site an unrelated protein picks as well. What separates DefA is the score, 29 units better than lysozyme and 55 better than its own *E. coli* orthologue, with the highest confidence of the three. Two decoys are a weak comparison and the right test is a distribution over many.
+Landing in the groove is therefore not by itself evidence of specificity, and the groove is the site an unrelated protein picks as well. What separates DefA is the score, 29 units better than lysozyme and 55 better than its own *E. coli* orthologue, with the highest confidence of the three.
+
+The same gap appears in the other program. Hen lysozyme run blind through HADDOCK3 against `ptka_holo.pdb`, 10000 rigid body models, the same protocol as the blind DefA run, gives a best cluster of -91.25 against -117.70 for DefA, and touches the nucleotide pocket in 6 of its 11 clusters against 4 of 11.
+
+| Ligand | HDOCK top score | HADDOCK3 blind best cluster |
+| --- | --- | --- |
+| DefA | -223.1 | -117.7 |
+| hen lysozyme | -194.2 | -91.3 |
+
+Two scoring functions that share no terms both put DefA about 27 units ahead of the decoy. The site is generic and the score is not. Two decoys are still a weak comparison and the right test is a distribution over many.
 
 ## The isolated C terminal peptide binds that groove, and beats its own scramble
 
