@@ -99,6 +99,14 @@ def coordination(atoms, metal, cutoff=2.6):
     return sorted(shell)
 
 
+def nearest(point, others):
+    found = [gap(point, other) for other in others]
+    found = [x for x in found if x is not None]
+    if not found:
+        return None
+    return min(found)
+
+
 def measure(path, numbering):
     atoms = read_model(path)
     metal = pick_het(atoms, "MG", "MG")
@@ -110,14 +118,17 @@ def measure(path, numbering):
     ser = pick(atoms, numbering["ser"], "OG")
     asp = pick(atoms, numbering["asp"], "OD1")
     thr = pick(atoms, numbering["thr"], "O")
-    o2b = pick_het(atoms, "ADP", "O2B")
-    o3b = pick_het(atoms, "ADP", "O3B")
+    beta = []
+    for name in ("O1B", "O2B", "O3B"):
+        found = pick_het(atoms, "ADP", name)
+        if found is not None:
+            beta.append(found)
     shell = coordination(atoms, metal)
     return {
         "mg_ser_og": gap(metal, ser),
         "mg_lys_nz": gap(metal, lys),
-        "mg_adp_o3b": gap(metal, o3b),
-        "lys_nz_adp_o2b": gap(lys, o2b),
+        "mg_adp_o3b": nearest(metal, beta),
+        "lys_nz_adp_o2b": nearest(lys, beta),
         "lys_nz_asp_od1": gap(lys, asp),
         "lys_nz_thr_o": gap(lys, thr),
         "mg_ligands": len(shell),

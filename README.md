@@ -12,7 +12,7 @@ The answer is the activator groove. Five independent calculations place DefA or 
 | HADDOCK3 blind, holo receptor | none | none | best cluster no | best cluster yes |
 | HDOCK, three receptors | none | none | top model no, 3 times | top model yes, 3 times |
 
-A cluster counts at a site if any of its contacts fall in that surface, as listed in `structures/ptka/ptka_sites.txt`. The one calculation that does choose the pocket is blind docking against a receptor with the pocket left empty, which is the artefact described below.
+A cluster counts at a site if any of its contacts fall in that surface, as listed in `structures/ptka/ptka_sites.txt`. The two surfaces are contiguous and share PtkA 215, which lies 2.8 Å from the ADP, so the question is how far along one continuous surface a partner reaches rather than which of two separate sites it picks. The one calculation that does choose the pocket is blind docking against a receptor with the pocket left empty, which is the artefact described below.
 
 ## The receptor was broken, and the cause was one side chain
 
@@ -33,19 +33,30 @@ Distances in Å. 4JMP and 3BFV carry the identical CapB2 kinase and superpose at
 
 ## The acceptance test
 
-`scripts/active_site.py` measures six distances against 3BFV and `scripts/adenine_fit.py` fits the Walker A and Walker B backbone onto 3BFV and reports the adenine and ribose RMSD. The thresholds were fixed before any candidate was scored. Mg to Ser60 OG and Mg to ADP O3B between 1.95 and 2.30 Å, Mg to Lys59 NZ above 4.20 Å, Lys59 NZ to ADP O2B between 2.50 and 3.20 Å, Lys59 NZ to Asp161 OD1 above 5.00 Å, Lys59 NZ to Thr162 O above 4.00 Å.
+`scripts/active_site.py` measures six distances against 3BFV and `scripts/adenine_fit.py` fits the Walker A and Walker B backbone onto 3BFV and reports the adenine and ribose RMSD. The thresholds were fixed before any candidate was scored. Mg to Ser60 OG and Mg to the β phosphate between 1.95 and 2.30 Å, Mg to Lys59 NZ above 4.20 Å, Lys59 NZ to the β phosphate between 2.50 and 3.20 Å, Lys59 NZ to Asp161 OD1 above 5.00 Å, Lys59 NZ to Thr162 O above 4.00 Å.
+
+The three terminal oxygens of the β phosphate, O1B, O2B and O3B, are chemically equivalent and a predictor numbers them arbitrarily, so each β phosphate distance is taken to the nearest of the three. Taking the names literally, as an earlier version of the script did, fails models whose site is correct and whose oxygens happen to be labelled the other way round.
 
 The number of atoms coordinating Mg is reported and is not a threshold, because four of the six ligands in 3BFV are waters and a co-folded model has none.
 
 | Receptor | Mg–S60 | Mg–O3B | Mg–K59 | K59–O2B | K59–D161 | K59–T162 | adenine | pass |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 3BFV, the reference | 2.18 | 2.13 | 5.03 | 2.69 | 6.42 | 4.65 | 0 | yes |
-| archived transplant | 2.00 | 4.54 | 2.08 | 3.61 | 3.34 | 2.79 | 0.84 | no |
+| archived transplant | 2.00 | 2.32 | 2.08 | 3.61 | 3.34 | 2.79 | 0.84 | no |
 | `ptka_holo.pdb` | 2.04 | 2.10 | 4.70 | 2.93 | 6.11 | 4.37 | 0.60 | yes |
 
-The transplant fails four of the six. The new receptor is Boltz-2 model 4 of seed 3, PtkA co-folded with the TkmA activator segment, ADP and Mg, with TkmA deleted afterwards. It keeps residues 14 to 216, the stretch the predictor places reproducibly, for the reason given below. Its provenance is in `structures/ptka/README.txt`.
+The transplant fails three of the six, all of them on the lysine. The new receptor is Boltz-2 model 4 of seed 3, PtkA co-folded with the TkmA activator segment, ADP and Mg, with TkmA deleted afterwards. It keeps residues 14 to 216, the stretch the predictor places reproducibly, for the reason given below. Its provenance is in `structures/ptka/README.txt`.
 
-Co-folding PtkA alone with ADP and Mg never bridges Mg to the β phosphate, 0 of 5 models passing, while the adenine still lands within 1.33 Å. The activator segment is therefore kept during folding and removed afterwards.
+The activator segment is kept during folding and removed afterwards, because it improves the site.
+
+| Co-folded system | models | passing |
+| --- | --- | --- |
+| PtkA, ADP, Mg | 5 | 3 |
+| PtkA, TkmA segment, ADP, Mg | 15 | 15 |
+| PtkA, DefA, ADP, Mg, Fe | 15 | 14 |
+| PtkA, TkmA segment, DefA, ADP, Mg, Fe | 15 | 11 |
+
+Without the activator the failures are all on one distance, Mg to Lys59 NZ falling to 4.02 to 4.10 Å against a threshold of 4.20 Å. The site is nearly right without the activator and exactly right with it.
 
 ## The activator control works, in position but not in direction
 
@@ -63,7 +74,7 @@ The inhibitory element is therefore the C terminal tip, and the binding anchor i
 
 The same architecture holds on the activator. [Mijakovic et al. (2003)](https://doi.org/10.1093/emboj/cdg458) report that PtkA autophosphorylates on Tyr228 on its own but phosphorylates its substrates only in the presence of TkmA, that the last 50 residues of TkmA suffice, and that cutting the last 5 residues of that segment "reduced the radioactive signal by 70%" while cutting 10 reduced it by 95 per cent. Activator and inhibitor both act through their last few residues.
 
-One tension follows. Shi et al. report that DefA inhibits PtkA autophosphorylation as well as substrate phosphorylation, and autophosphorylation does not need TkmA, so blocking TkmA cannot be the whole mechanism.
+An apparent tension follows and may not be one. Shi et al. report that DefA inhibits PtkA autophosphorylation as well as substrate phosphorylation, and autophosphorylation does not need TkmA. Their assay contains TkmA, however, and basal autophosphorylation without it is weak, so displacing TkmA could lower both readouts. The experiment that separates the two is autophosphorylation measured with no TkmA present at all.
 
 ## The DefA C terminal helix runs from 152 to 160 and is partly buried
 
@@ -180,10 +191,13 @@ Three HADDOCK3 runs restrained DefA and left the whole PtkA surface open, each w
 | `defa` | 95, 150, 152 | 11 | 0 | 6 | -103.5 |
 | `cter` | 156 to 160 | 14 | 0 | 9 | -79.4 |
 | `dual` | 95, 152, 156 to 160 | 14 | 0 | 10 | -82.0 |
+| `cterold`, archived transplant | 156 to 160 | 9 | 1 | 3 | -91.6 |
 
-Scores are of the best model of the best cluster. The nucleotide pocket is never chosen, in 39 clusters out of 39, whichever experimentally supported element is required to bind.
+Scores are of the best model of the best cluster. Against the corrected receptor the nucleotide pocket is never chosen, in 39 clusters out of 39, whichever experimentally supported element is required to bind. The fourth run repeats the second against the archived transplant and also puts its best cluster in the activator groove, 8 of its 13 contacts. The broken receptor only produces the pocket answer when the restraints demand the pocket, which is the subject of the section below.
 
-The salt bridges recur. In the `dual` run PtkA Arg43 pairs with DefA Asp153 in 12 of the 14 clusters and PtkA Lys199 pairs with DefA Asp157 in 8 of them. Asp157 lies inside the 156 to 160 deletion that abolishes inhibition, and Lys199 lies in the measured TkmA footprint. PtkA residues recurring in half or more of the clusters are Thr31, Asn35, Phe38, Lys192, Lys199 and Lys208, of which Asn35, Lys192, Lys199 and Lys208 are in the TkmA footprint and Phe38 is not.
+One salt bridge recurs. Counting each residue pair once per cluster with `scripts/salt_bridges.py`, PtkA Lys199 pairs with DefA Asp157 in 5 of the 14 `dual` clusters and PtkA Lys192 pairs with the same aspartate in 3, and Lys192 to Asp157 recurs in 4 of the 14 `cter` clusters. Asp157 lies inside the 156 to 160 deletion that abolishes inhibition, and both lysines lie in the measured TkmA footprint. No single pair is present in most clusters, so this is a tendency and not a pose.
+
+PtkA residues recurring in half or more of the `dual` clusters are Thr31, Asn35, Phe38, Lys192, Lys199 and Lys208. Asn35, Lys192, Lys199 and Lys208 are in the TkmA footprint and Phe38 is not, which makes Phe38 the one candidate for a contact that an inhibitor makes and the activator does not.
 
 ## An independent server agrees
 
@@ -228,15 +242,15 @@ Removing the restraint energy from the score does not change this. The HADDOCK s
 
 ## What to build
 
-The target is the TkmA activator groove of PtkA. Its measured footprint is residues 25, 28, 29, 32, 35, 185, 186, 187, 190, 191, 192, 199, 208, 210, 211, 212, 213, 214, 215, 217 and 225, from 15 co-folded models. The residues a DefA binder should engage, from the three free surface runs, are Arg43, Lys192, Lys199 and Lys208 as charge partners, Phe38 as the one recurrent hydrophobic contact outside the TkmA footprint, and Asn35 as the overlap with it. The receptor truncates at 216, so 217 and 225 are untested here.
+The target is the TkmA activator groove of PtkA. Its measured footprint is residues 25, 28, 29, 32, 35, 185, 186, 187, 190, 191, 192, 199, 208, 210, 211, 212, 213, 214, 215, 217 and 225, from 15 co-folded models. The residues a DefA binder should engage, from the three free surface runs, are Lys192, Lys199 and Lys208 as charge partners for the acidic DefA tail, Phe38 as the one recurrent contact outside the TkmA footprint, and Asn35 as the overlap with it. The receptor truncates at 216, so 217 and 225 are untested here.
 
-The first binder to make is the DefA C terminal peptide itself, KISKYYTEDELADMEG, residues 145 to 160. It carries the element whose deletion abolishes inhibition, it binds the target groove in 40 of 40 co-folded models, and it outscores its own composition matched scramble over 8 seeds at p equal to 0.00016. Make the scramble EYDKTGSLKEIAMYDE as the specificity control and the TkmA segment VSTIANEQKTAKTLQGFQSEKTGSGHFGA as the positive control, since that segment is a known natural binder of the same groove.
+The first binder to make is the DefA C terminal peptide itself, KISKYYTEDELADMEG, residues 145 to 160. It carries the element whose deletion abolishes inhibition, it binds the target groove in 40 of 40 co-folded models, and it outscores its own composition matched scramble over 8 seeds at p equal to 0.00016. Make the scramble EYDKTGSLKEIAMYDE as the specificity control and a TkmA segment as the positive control. The construct Mijakovic et al. validated is the last 50 residues of TkmA, 199 to 248, not the 29 residue segment used in the calculations here, so the longer one is the control to synthesise.
 
 Do not target the nucleotide pocket with a peptide. No unrestrained calculation chooses it, the only calculation that does is one with the pocket left empty, and a peptide would have to displace ADP and Mg at cellular concentration.
 
 Three risks are stated rather than solved. The peptide is unstructured once cut from the DefA body against which Lys145, Ile146, Tyr149, Tyr150 and Glu152 pack, so its affinity may be far below the affinity of the whole protein, and a stapled or grafted version may be needed. A groove binder could act as an agonist rather than an antagonist, because the natural ligand of that groove activates the kinase, so any binder must be assayed for activation as well as inhibition. The groove accepts a scrambled peptide of the same composition in the same place, so co-folding does not establish specificity of site, only of score.
 
-The experiment that decides the whole question is a kinase assay with and without TkmA. [Mijakovic et al. (2003)](https://doi.org/10.1093/emboj/cdg458) separate the two outputs, autophosphorylation of Tyr228 which needs no TkmA and substrate phosphorylation which does. A binder in the activator groove should abolish substrate phosphorylation and leave autophosphorylation alone, and should be relieved by raising TkmA and unaffected by raising ATP. The structural predictions that go with it are that PtkA Arg43 and Lys199 are required for DefA inhibition and that DefA Asp157 is required, the last being a single point mutation inside the deletion that Shi et al. already showed to be essential.
+The experiment that decides the whole question is a kinase assay with and without TkmA. [Mijakovic et al. (2003)](https://doi.org/10.1093/emboj/cdg458) separate the two outputs, autophosphorylation of Tyr228 which needs no TkmA and substrate phosphorylation which does. A binder in the activator groove should abolish substrate phosphorylation and leave autophosphorylation alone, and should be relieved by raising TkmA and unaffected by raising ATP. The structural predictions that go with it are that PtkA Lys199 and Lys192 are required for DefA inhibition and that DefA Asp157 is required, the last being a single point mutation inside the deletion that Shi et al. already showed to be essential. Lys199 is the one PtkA residue that recurs across methods, pairing with DefA Asp157 in the protein docking and with DefA Glu159 in 26 of the 40 isolated peptide models.
 
 ## What stands and what does not
 
